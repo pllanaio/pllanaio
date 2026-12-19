@@ -9,6 +9,7 @@ import { OfferSelectionProvider } from "@/components/offer-selection-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 import "@/components/home/home.css";
+import "@/components/interior.css";
 
 const inter = Inter({ subsets: ["latin"], preload: false, variable: "--font-sans", display: "swap" });
 
@@ -168,7 +169,7 @@ const structuredData = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="de" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className={`${inter.variable} noise font-sans antialiased`}>
+      <body className={`${inter.variable} font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <LocaleProvider>
             <div className="homepage" id="start">

@@ -57,7 +57,7 @@ export const servicesUiCopy = {
   },
   sq: {
     home: "Faqja kryesore", services: "Shërbimet", details: "Shërbimi në detaje", overview: "Shikoni të gjitha shërbimet",
-    heading: "IT për punën", accent: "tuaj të përditshme.",
+    heading: "IT për punën", accent: "e përditshme.",
     intro: "Nga faqja juaj e internetit te vendi digjital i punës. Ne konfigurojmë sistemet tuaja dhe kujdesemi që të funksionojnë.",
     discover: "Zbuloni shërbimet",
     packages: "Paketat dhe mirëmbajtja", packageTitle: "Mirëmbajtje", packageAccent: "e IT-së.",

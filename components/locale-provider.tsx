@@ -5,6 +5,7 @@ import { defaultLocale, dictionary, getLocale, type Locale } from "@/lib/i18n";
 import { pushDataLayer } from "@/lib/tracking";
 
 type LocaleContextValue = {
+  initialized: boolean;
   locale: Locale;
   setLocale: (locale: Locale) => void;
   t: typeof dictionary[Locale];
@@ -13,7 +14,8 @@ type LocaleContextValue = {
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(defaultLocale);
+  const [preferredLocale, setLocaleState] = useState<Locale | null>(null);
+  const locale = preferredLocale ?? defaultLocale;
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -36,6 +38,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
       initial = browser;
       source = "browser";
     } else {
+      startTransition(() => setLocaleState(defaultLocale));
       return;
     }
 
@@ -62,8 +65,8 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   };
 
   const value = useMemo(
-    () => ({ locale, setLocale, t: dictionary[locale] }),
-    [locale],
+    () => ({ initialized: preferredLocale !== null, locale, setLocale, t: dictionary[locale] }),
+    [locale, preferredLocale],
   );
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;

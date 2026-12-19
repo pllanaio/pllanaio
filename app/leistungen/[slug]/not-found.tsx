@@ -4,7 +4,7 @@ import { PageHero, PageShell } from "@/components/interior";
 
 export default function ServiceNotFound() {
   return (
-    <PageShell>
+    <PageShell lang="de">
       <PageHero
         preload={false}
         label="Fehler 404"

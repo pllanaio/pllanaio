@@ -3,13 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button } from "@/components/button";
 import { useLocale } from "@/components/locale-provider";
 import { hasAnalyticsConsent } from "@/lib/tracking";
 
 type Consent = "accepted" | "declined";
 
 const CONSENT_KEY = "pllana-cookie-consent";
+const choiceStyle = "min-h-11 rounded-full border border-foreground/30 px-5 text-sm font-medium hover:border-foreground focus-visible:border-foreground";
+const explanations = {
+  de: ["Erforderlich für Sicherheit, Sprache und Grundfunktionen.", "Hilft uns, die Nutzung anonymisiert auszuwerten und die Website zu verbessern."],
+  en: ["Required for security, language and basic functions.", "Helps us analyse anonymous usage data and improve the website."],
+  sq: ["Nevojiten për sigurinë, gjuhën dhe funksionet bazë.", "Na ndihmojnë të analizojmë të dhënat anonime të përdorimit dhe të përmirësojmë faqen."],
+};
 
 export function CookieBanner({ home = false }: { home?: boolean }) {
   // On the homepage the panel follows the hero. Other pages share a slot above the footer.
@@ -18,7 +23,8 @@ export function CookieBanner({ home = false }: { home?: boolean }) {
 }
 
 function ConsentPanel() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const [necessaryText, analyticsText] = explanations[locale];
   const cookie = t.cookie;
   const [visible, setVisible] = useState(false);
   const [reopened, setReopened] = useState(false);
@@ -85,14 +91,14 @@ function ConsentPanel() {
                 <label className="flex items-start justify-between gap-4 text-sm">
                   <span>
                     <span className="font-medium">{cookie.necessary}</span>
-                    <span className="mt-1 block text-muted-foreground">Erforderlich für Sicherheit, Sprache und Grundfunktionen.</span>
+                    <span className="mt-1 block text-muted-foreground">{necessaryText}</span>
                   </span>
                   <input type="checkbox" checked readOnly className="mt-1" />
                 </label>
                 <label className="flex items-start justify-between gap-4 text-sm">
                   <span>
                     <span className="font-medium">{cookie.analytics}</span>
-                    <span className="mt-1 block text-muted-foreground">Hilft uns, Nutzung anonymisiert auszuwerten und die Website zu verbessern.</span>
+                    <span className="mt-1 block text-muted-foreground">{analyticsText}</span>
                   </span>
                   <input ref={preferenceRef} type="checkbox" checked={analytics} onChange={(event) => setAnalytics(event.target.checked)} className="mt-1" />
                 </label>
@@ -100,13 +106,13 @@ function ConsentPanel() {
             ) : null}
           </div>
           <div className={inFlow ? "flex flex-wrap gap-2" : "grid grid-cols-1 gap-2 sm:flex sm:flex-row lg:flex-col"}>
-            <Button onClick={() => saveConsent("accepted")}>{cookie.accept}</Button>
+            <button type="button" className={choiceStyle} onClick={() => saveConsent("accepted")}>{cookie.accept}</button>
             {settingsOpen ? (
-              <Button variant="outline" onClick={() => saveConsent(analytics ? "accepted" : "declined")}>{cookie.save}</Button>
+              <button type="button" className={choiceStyle} onClick={() => saveConsent(analytics ? "accepted" : "declined")}>{cookie.save}</button>
             ) : (
-              <Button variant="outline" onClick={() => setSettingsOpen(true)}>{cookie.settings}</Button>
+              <button type="button" className={choiceStyle} onClick={() => setSettingsOpen(true)}>{cookie.settings}</button>
             )}
-            <Button variant="ghost" onClick={() => saveConsent("declined")}>{cookie.decline}</Button>
+            <button type="button" className={choiceStyle} onClick={() => saveConsent("declined")}>{cookie.decline}</button>
           </div>
         </div>
       </div>

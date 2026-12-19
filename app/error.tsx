@@ -10,7 +10,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }, [error]);
 
   return (
-    <PageShell>
+    <PageShell lang="de">
       <PageHero
         label="Systemhinweis"
         title="Fehler beim"

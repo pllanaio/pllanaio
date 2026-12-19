@@ -3,15 +3,16 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
+import type { Locale } from "@/lib/i18n";
 import { PageHero, PageShell } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
 import "./legal.css";
 
-type LegalSection = {
-  id: string;
+export type LegalContent = {
   title: string;
-  children: ReactNode;
+  description: string;
+  sections: { id: string; title: string; paragraphs: string[] }[];
 };
 
 const legalChrome = {
@@ -44,29 +45,19 @@ function legalArtwork(pathname: string) {
   }
 }
 
-export function LegalPage({
-  eyebrow,
-  title,
-  description,
-  updatedAt,
-  sections,
-}: {
-  eyebrow?: string;
-  title: string;
-  description: string;
-  updatedAt?: string;
-  sections: LegalSection[];
-}) {
-  const { locale } = useLocale();
+export function LegalPage({ content, initialLocale }: { content: Record<Locale, LegalContent>; initialLocale: Locale }) {
+  const preference = useLocale();
+  const locale = preference.initialized ? preference.locale : initialLocale;
+  const { title, description, sections } = content[locale];
   const chrome = legalChrome[locale];
   const pathname = usePathname();
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <PageShell>
+    <PageShell lang={locale}>
       <div className="legal-heading" data-document={pathname}>
-        <PageHero compact label={eyebrow ?? chrome.eyebrow} title={title} description={description} art={legalArtwork(pathname)}>
-          <p className="legal-date">{updatedAt ?? chrome.updatedAt}</p>
+        <PageHero compact label={chrome.eyebrow} title={title} description={description} art={legalArtwork(pathname)}>
+          <p className="legal-date">{chrome.updatedAt}</p>
         </PageHero>
       </div>
 
@@ -96,7 +87,11 @@ export function LegalPage({
             <section key={section.id} id={section.id} tabIndex={-1}>
               <span className="page-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <h2>{section.title}</h2>
-              <div>{section.children}</div>
+              <div>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="whitespace-pre-line">{paragraph}</p>
+                ))}
+              </div>
             </section>
           ))}
           <Link prefetch={false} href="/" className="home-more">

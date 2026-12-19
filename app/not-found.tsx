@@ -5,7 +5,7 @@ import { NotFoundTracker } from "@/components/not-found-tracker";
 
 export default function NotFound() {
   return (
-    <PageShell>
+    <PageShell lang="de">
       <NotFoundTracker />
       <PageHero
         preload={false}

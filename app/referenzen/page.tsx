@@ -60,7 +60,7 @@ export default function ReferencesPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <PageShell>
+      <PageShell lang="de">
         <PageHero
           label="Referenzen"
           title="Mit wem wir"

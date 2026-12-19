@@ -22,7 +22,7 @@ function Sculpture({ index }: { index: number }) {
   return (
     <picture>
       <source media="(max-width: 640px)" srcSet="/home/loop-small.avif" />
-      <Image alt="" src="/home/loop.avif" width={1060} height={1060} unoptimized fetchPriority="high" loading="eager" />
+      <Image alt="" src="/home/loop.avif" width={1060} height={1060} unoptimized fetchPriority="high" decoding="sync" loading="eager" />
     </picture>
   );
 }

@@ -26,7 +26,7 @@ export default async function WebsiteCheckReportPage({ params }: { params: Promi
   const pdfUrl = `/website-check/report/${encodeURIComponent(token)}/pdf`;
 
   return (
-    <PageShell>
+    <PageShell lang="de">
       <PageHero
         label="Ausführlicher Website-Report"
         title="Technische Auswertung für"

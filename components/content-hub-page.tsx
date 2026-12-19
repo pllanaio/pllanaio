@@ -6,7 +6,7 @@ import type { HubContent } from "@/lib/content-hubs";
 
 export function ContentHubPage({ content }: { content: HubContent }) {
   return (
-    <PageShell>
+    <PageShell lang="de">
       <PageHero
         label={content.eyebrow}
         title={content.title}

@@ -15,7 +15,7 @@ export default async function ConfirmMarketingPage({ searchParams }: { searchPar
   const { invalid } = await searchParams;
 
   return (
-    <PageShell>
+    <PageShell lang="de">
       <PageHero
         titleId="confirm-marketing-title"
         label="Double-Opt-in"

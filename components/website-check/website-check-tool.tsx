@@ -174,7 +174,11 @@ export function WebsiteCheckTool() {
         )}
       </PageHero>
 
-      <Suspense fallback={<div className="page-dark pb-8"><div className="home-width"><AnalysisProgress activeStep={progressSteps.length - 1} /></div></div>}>
+      <Suspense fallback={
+        <div className="page-dark pb-8">
+          <div className="home-width"><AnalysisProgress activeStep={progressSteps.length - 1} /></div>
+        </div>
+      }>
         {state === "success" && preview && analysisToken && !result && (
           <ReportLeadForm
             preview={preview}

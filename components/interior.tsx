@@ -3,11 +3,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { NorthEast } from "@/components/home/icons";
 import { ScrollMotion } from "@/components/home/scroll-motion";
-import "./interior.css";
 
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({ children, lang }: { children: ReactNode; lang?: string }) {
   return (
-    <main className="interior">
+    <main className="interior" lang={lang}>
       <ScrollMotion />
       {children}
     </main>
@@ -57,6 +56,7 @@ export function PageHero({ label, title, titleId, accent, description, art, comp
             height={456}
             unoptimized
             fetchPriority="high"
+            decoding="sync"
             loading="eager"
           />
         </picture>

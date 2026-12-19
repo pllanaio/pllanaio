@@ -57,7 +57,7 @@ export default function FAQPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <PageShell>
+      <PageShell lang="de">
         <PageHero
           label="FAQ"
           title="Häufige Fragen"
