@@ -59,6 +59,11 @@ export function ScrollMotion() {
       requestUpdate();
     }
 
+    // A client navigation may resolve the hash before the loading view has
+    // been replaced by the route containing the actual destination.
+    if (location.hash && window.scrollY === 0) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    }
     const observer = new ResizeObserver(requestUpdate);
     observer.observe(document.body);
     window.addEventListener("scroll", requestUpdate, { passive: true });

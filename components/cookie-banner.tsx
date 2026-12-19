@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/button";
 import { useLocale } from "@/components/locale-provider";
 import { hasAnalyticsConsent } from "@/lib/tracking";
@@ -11,14 +11,13 @@ type Consent = "accepted" | "declined";
 
 const CONSENT_KEY = "pllana-cookie-consent";
 
-export function CookieBanner({ inline = false }: { inline?: boolean }) {
-  // The homepage includes the initial choice in its flow so it never covers the hero.
-  const home = usePathname() === "/";
-  if (home !== inline) return null;
-  return <ConsentPanel inline={inline} />;
+export function CookieBanner({ home = false }: { home?: boolean }) {
+  // On the homepage the panel follows the hero. Other pages share a slot above the footer.
+  const isHome = usePathname() === "/";
+  return home === isHome ? <ConsentPanel /> : null;
 }
 
-function ConsentPanel({ inline }: { inline: boolean }) {
+function ConsentPanel() {
   const { t } = useLocale();
   const cookie = t.cookie;
   const [visible, setVisible] = useState(false);
@@ -37,7 +36,7 @@ function ConsentPanel({ inline }: { inline: boolean }) {
     let timer: number | undefined;
 
     if (current !== "accepted" && current !== "declined") {
-      timer = window.setTimeout(() => setVisible(true), inline ? 0 : 2200);
+      timer = window.setTimeout(() => setVisible(true), 0);
     }
 
     const openSettings = () => {
@@ -54,7 +53,7 @@ function ConsentPanel({ inline }: { inline: boolean }) {
       if (timer) window.clearTimeout(timer);
       window.removeEventListener("pllana-open-cookie-settings", openSettings);
     };
-  }, [inline]);
+  }, []);
 
   function saveConsent(value: Consent) {
     window.localStorage.setItem(CONSENT_KEY, value);
@@ -65,7 +64,7 @@ function ConsentPanel({ inline }: { inline: boolean }) {
 
   if (!visible) return null;
 
-  const inFlow = inline && !reopened;
+  const inFlow = !reopened;
   return (
     <div className={inFlow ? "home-consent" : "fixed inset-x-0 bottom-0 z-[80] max-h-[90dvh] overflow-y-auto px-3 pb-3 sm:px-6 sm:pb-6"}>
       <div className={inFlow ? "home-width" : "mx-auto max-w-4xl rounded-[1.5rem] border border-border bg-background/95 p-4 shadow-premium sm:rounded-[2rem] sm:p-6 sm:backdrop-blur-xl"}>

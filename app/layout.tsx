@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { Analytics } from "@/components/analytics";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { CookieBanner } from "@/components/cookie-banner";
-import { GlobalPreferences } from "@/components/global-preferences";
+import { Analytics } from "@/components/analytics";
 import { LocaleProvider } from "@/components/locale-provider";
 import { OfferSelectionProvider } from "@/components/offer-selection-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
+import "@/components/home/home.css";
 
 const inter = Inter({ subsets: ["latin"], preload: false, variable: "--font-sans", display: "swap" });
 
@@ -77,7 +79,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Leon Pllana IT-Solutions – Innovation in every Step.",
+        alt: "Leon Pllana IT-Solutions – Digitale Systeme. Klare Prozesse.",
       },
     ],
   },
@@ -165,13 +167,22 @@ const structuredData = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" suppressHydrationWarning>
+    <html lang="de" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${inter.variable} noise font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <LocaleProvider>
-            <OfferSelectionProvider>{children}</OfferSelectionProvider>
-            <GlobalPreferences />
-            <CookieBanner />
+            <div className="homepage" id="start">
+              <a
+                href="#main-content"
+                className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-foreground px-5 py-3 font-medium text-background shadow-premium transition-transform focus:translate-y-0"
+              >
+                Zum Hauptinhalt springen
+              </a>
+              <SiteHeader />
+              <OfferSelectionProvider>{children}</OfferSelectionProvider>
+              <CookieBanner />
+              <SiteFooter />
+            </div>
             <Analytics />
           </LocaleProvider>
         </ThemeProvider>

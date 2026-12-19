@@ -1,0 +1,138 @@
+/* Leave room for the localized introduction before the browser preference resolves. */
+.legal-heading[data-document="/agb"] h1 { min-height: 2lh; }
+.legal-heading[data-document="/agb"] h1:is(:lang(en), :lang(sq)) { max-width: 9em; }
+.legal-heading:not([data-document="/impressum"]) .page-intro { min-height: 3lh; }
+@media (max-width: 600px) {
+  .legal-heading[data-document="/agb"] .page-intro { min-height: 5lh; }
+  .legal-heading[data-document="/datenschutz"] .page-intro { min-height: 6lh; }
+  .legal-heading[data-document="/cookie-richtlinie"] .page-intro { min-height: 4lh; }
+}
+@media (max-width: 375px) {
+  .legal-heading[data-document="/agb"] .page-intro { min-height: 6lh; }
+  .legal-heading[data-document="/datenschutz"] .page-intro { min-height: 7lh; }
+  .legal-heading[data-document="/cookie-richtlinie"] .page-intro { min-height: 5lh; }
+}
+
+.legal-date {
+  margin-top: 1.4rem;
+  color: #bfc6dc;
+  font-size: clamp(.9rem, 1.05vw, 1.1rem);
+  line-height: 1.5;
+}
+
+.legal-layout {
+  --legal-blue: var(--cobalt);
+  --legal-rule: 1px solid hsl(var(--foreground) / .23);
+  display: grid;
+  grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+  column-gap: 8%;
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+
+.dark .legal-layout { --legal-blue: #95aaff; }
+
+.legal-contents {
+  position: sticky;
+  top: 6rem;
+  max-height: calc(100svh - 8rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border-top: var(--legal-rule);
+  padding-top: 1.8rem;
+}
+
+.legal-contents button { display: none; }
+.legal-contents ol { margin-top: 1.2rem; }
+.legal-contents li { border-bottom: 1px solid hsl(var(--foreground) / .12); }
+
+.legal-contents a {
+  display: grid;
+  grid-template-columns: 2.45em 1fr;
+  align-content: center;
+  min-height: 44px;
+  padding: .7em .5em .7em 0;
+  color: var(--muted-copy);
+  font-size: clamp(.9rem, 1.02vw, 1.08rem);
+  line-height: 1.4;
+  letter-spacing: -.012em;
+  font-weight: 520;
+  transition: color .2s;
+}
+
+.legal-contents a span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--legal-blue);
+}
+
+.legal-contents a:hover, .legal-contents a:focus-visible { color: var(--legal-blue); }
+.legal-contents a:focus-visible { outline-offset: -2px; }
+
+.legal-text section[id] {
+  display: grid;
+  grid-template-columns: clamp(3.5rem, 5vw, 5.5rem) minmax(0, 1fr);
+  align-items: baseline;
+  border-top: var(--legal-rule);
+  padding-block: clamp(1.5rem, 2vw, 2rem) clamp(2.6rem, 4vw, 4.5rem);
+  scroll-margin-top: 6rem;
+}
+
+.legal-text section:target { border-color: var(--legal-blue); }
+
+.legal-text .page-index,
+.legal-text h2 {
+  font-size: clamp(1.65rem, 2.55vw, 2.8rem);
+  font-weight: 690;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+}
+
+.legal-text .page-index { color: var(--legal-blue); }
+.legal-text h2 { text-wrap: balance; }
+
+.legal-text section > div {
+  grid-column: 2;
+  max-width: 70ch;
+  margin-top: 1.2em;
+  color: var(--muted-copy);
+  font-size: clamp(1.05rem, 1.24vw, 1.28rem);
+  line-height: 1.72;
+  hyphens: auto;
+}
+
+.legal-text p + p { margin-top: 1em; }
+.legal-text .home-more { color: var(--legal-blue); }
+.legal-text .home-more:hover svg { transform: translateX(-3px); }
+
+@media (max-width: 56rem) {
+  .legal-layout { grid-template-columns: minmax(0, 1fr); }
+
+  .legal-contents {
+    position: static;
+    max-height: none;
+    padding-top: 0;
+    overflow: visible;
+  }
+
+  .legal-contents > p { display: none; }
+
+  .legal-contents button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 4rem;
+  }
+
+  .legal-contents button[aria-expanded="false"] + ol { display: none; }
+  .legal-contents button[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .legal-contents ol { margin: 0 0 2rem; }
+  .legal-contents a { font-size: 1rem; min-height: 48px; }
+}
+
+@media (max-width: 38rem) {
+  .legal-text section[id] { grid-template-columns: 3rem minmax(0, 1fr); }
+  .legal-text section > div { grid-column: 1 / -1; }
+  .legal-text h2 { hyphens: auto; }
+}

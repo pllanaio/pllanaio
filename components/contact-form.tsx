@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
@@ -335,7 +335,11 @@ export function ContactForm({ home = false }: { home?: boolean }) {
         <p className="mx-auto mt-3 max-w-xl leading-7 text-muted-foreground">{t.intro}</p>
       </div>
 
-      {selectedOffers.length > 0 && <OfferSelectionSummary />}
+      {selectedOffers.length > 0 && (
+        <Suspense fallback={<div className="mt-8 min-h-80" aria-busy="true" />}>
+          <OfferSelectionSummary />
+        </Suspense>
+      )}
 
       <div className={home && !selectedOffers.length ? undefined : "mt-8"} aria-live="polite">
         <div className={home ? "font-semibold" : "flex items-center justify-between gap-4 text-sm text-muted-foreground"}>

@@ -10,6 +10,9 @@ export type HubContent = {
   slug: string;
   eyebrow: string;
   title: string;
+  accent: string;
+  art: "helix" | "knot" | "cube" | "arch";
+  introLink: string;
   description: string;
   summary: string;
   sections: readonly HubSection[];
@@ -24,29 +27,32 @@ export const hubs = {
   "strategische-digitalisierung": {
     slug: "strategische-digitalisierung",
     eyebrow: "Strategische Digitalisierung",
-    title: "Digitalisierung beginnt nicht mit Software, sondern mit dem richtigen Problem.",
+    title: "Abläufe einfach",
+    accent: "gestalten.",
+    art: "helix",
+    introLink: "Vorgehen ansehen",
     description: "Strategische Digitalisierung: Prozesse verstehen, Potenziale priorisieren und passende Technologien nachhaltig umsetzen.",
-    summary: "Strategische Digitalisierung verbindet Geschäftsziele, Prozesse und Technologie. Erst wird verstanden, wo Zeit, Transparenz oder Sicherheit verloren gehen. Danach werden Abläufe vereinfacht und nur die Technologien eingesetzt, die einen klaren Beitrag leisten.",
+    summary: "Wir schauen mit Ihrem Team, wo Zeit verloren geht. Gemeinsam vereinfachen wir die Abläufe und automatisieren wiederkehrende Aufgaben.",
     sections: [
       {
-        title: "Unsere Denkweise",
+        title: "Wo Abläufe ins Stocken geraten",
         items: [
           { title: "Historisch gewachsene Prozesse", text: "Was heute komplex wirkt, war oft einmal die richtige Entscheidung. Über Jahre entstehen Ausnahmen, zusätzliche Werkzeuge und manuelle Zwischenschritte." },
           { title: "Tools, die nicht miteinander sprechen", text: "Informationen werden mehrfach erfasst, kopiert oder per E-Mail weitergegeben. Dadurch entstehen Medienbrüche, Zeitverluste und Fehler." },
           { title: "Entscheidungen ohne Transparenz", text: "Wenn aktuelle Daten fehlen, werden Entscheidungen langsamer und unsicherer. Transparenz schafft Orientierung." },
-          { title: "IT löst Symptome, aber nicht automatisch Ursachen", text: "Neue Software macht einen schlechten Prozess nicht besser. Technologie schafft erst dann Mehrwert, wenn der Ablauf verstanden ist." },
+          { title: "Die Ursache liegt im Ablauf", text: "Neue Software macht einen schlechten Prozess nicht besser. Technologie schafft erst dann Mehrwert, wenn der Ablauf verstanden ist." },
         ],
       },
       {
         title: "So gehen wir vor",
         intro: "Ein klarer Ablauf verhindert, dass Digitalisierung zu einer Sammlung einzelner Tools wird.",
         items: [
-          { title: "01 · Verstehen", text: "Geschäftsmodell, Menschen, Prozesse und bestehende Systeme werden ganzheitlich betrachtet." },
-          { title: "02 · Analysieren", text: "Ineffizienzen, Risiken, Medienbrüche und Potenziale werden sichtbar gemacht." },
-          { title: "03 · Optimieren", text: "Bevor Technologie eingesetzt wird, werden Abläufe vereinfacht und Entscheidungen klarer." },
-          { title: "04 · Digitalisieren", text: "Die passende Architektur entsteht aus Microsoft 365, Cloud, Software, Schnittstellen oder anderen geeigneten Bausteinen." },
-          { title: "05 · Automatisieren", text: "Wiederkehrende Arbeit wird reduziert und Datenflüsse werden sauber verbunden." },
-          { title: "06 · Begleiten", text: "Nach der Umsetzung folgen Betrieb, Verbesserung und Skalierung statt eines abrupten Projektendes." },
+          { title: "Verstehen", text: "Geschäftsmodell, Menschen, Prozesse und bestehende Systeme werden ganzheitlich betrachtet." },
+          { title: "Analysieren", text: "Ineffizienzen, Risiken, Medienbrüche und Potenziale werden sichtbar gemacht." },
+          { title: "Optimieren", text: "Bevor Technologie eingesetzt wird, werden Abläufe vereinfacht und Entscheidungen klarer." },
+          { title: "Digitalisieren", text: "Die passende Architektur entsteht aus Microsoft 365, Cloud, Software, Schnittstellen oder anderen geeigneten Bausteinen." },
+          { title: "Automatisieren", text: "Wiederkehrende Arbeit wird reduziert und Datenflüsse werden sauber verbunden." },
+          { title: "Begleiten", text: "Nach der Umsetzung folgen Betrieb, Verbesserung und Skalierung statt eines abrupten Projektendes." },
         ],
       },
       {
@@ -72,9 +78,12 @@ export const hubs = {
   kompetenzen: {
     slug: "kompetenzen",
     eyebrow: "Kompetenzen",
-    title: "Beratung, Architektur und Umsetzung aus einer Hand.",
+    title: "Von der Idee",
+    accent: "zum Betrieb.",
+    art: "knot",
+    introLink: "Kompetenzen ansehen",
     description: "Kompetenzen von Leon Pllana IT-Solutions: Prozessanalyse, Microsoft 365, Cloud, Cyber Security, Automatisierung, Software und KI.",
-    summary: "Unsere Kompetenzen decken die Verbindung zwischen Geschäftsprozess und technischer Umsetzung ab. Entscheidend ist nicht, möglichst viele Technologien einzusetzen, sondern die richtige Kombination für den konkreten Ablauf und den laufenden Betrieb zu wählen.",
+    summary: "Wir planen Ihre IT, verbinden Anwendungen und betreuen die Systeme. Dabei arbeiten wir mit Ihrer bestehenden Infrastruktur.",
     sections: [
       {
         title: "Unsere Kernkompetenzen",
@@ -109,9 +118,12 @@ export const hubs = {
   "it-risiken": {
     slug: "it-risiken",
     eyebrow: "IT-Risiken & Betriebssicherheit",
-    title: "Die kritischsten IT-Risiken sind oft die, die im Alltag unsichtbar bleiben.",
+    title: "Wie sicher ist",
+    accent: "Ihre IT?",
+    art: "cube",
+    introLink: "Risiken erkennen",
     description: "IT-Risiken für Unternehmen erkennen: Backups, Wiederherstellung, Berechtigungen, E-Mail, Endgeräte, Prozesse und Website-Betrieb.",
-    summary: "IT-Risiken entstehen nicht nur durch Angriffe. Häufiger fehlen getestete Wiederherstellungen, klare Berechtigungen, dokumentierte Zuständigkeiten oder ein verlässlicher Ablauf für Änderungen. Entscheidend ist, Risiken sichtbar und Verantwortlichkeiten überprüfbar zu machen.",
+    summary: "Wer kann auf Ihre Daten zugreifen? Wie schnell läuft Ihr Betrieb nach einem Ausfall wieder? Wir prüfen mit Ihnen, wo es Lücken gibt.",
     sections: [
       {
         title: "Typische Risikofelder",
@@ -125,16 +137,16 @@ export const hubs = {
         ],
       },
       {
-        title: "Fragen, die jedes Unternehmen beantworten können sollte",
+        title: "Vier Fragen für den Ernstfall",
         items: [
-          { title: "Wann wurde zuletzt ein Restore getestet?", text: "Nicht wann das letzte Backup erstellt wurde, sondern wann Daten oder ein System tatsächlich erfolgreich wiederhergestellt wurden." },
+          { title: "Wann wurde zuletzt ein Restore getestet?", text: "Ein Test zeigt, ob sich die gesicherten Daten tatsächlich wiederherstellen lassen und wie lange das dauert." },
           { title: "Wer hat heute worauf Zugriff?", text: "Berechtigungen sollten nachvollziehbar sein und beim Ein- oder Austritt von Mitarbeitern zuverlässig angepasst werden." },
           { title: "Was muss zuerst wieder laufen?", text: "Kritische Systeme und akzeptable Ausfallzeiten sollten vor einem Vorfall festgelegt sein." },
           { title: "Wer übernimmt im Störungsfall?", text: "Zuständigkeiten, Zugänge und Dokumentation dürfen nicht nur im Kopf einer einzelnen Person existieren." },
         ],
       },
       {
-        title: "Risiken reduzieren statt Angst verkaufen",
+        title: "So senken wir das Risiko",
         items: [
           { title: "Priorisieren", text: "Nicht jedes Thema ist gleich kritisch. Wir unterscheiden zwischen unmittelbaren Risiken, betrieblichen Schwächen und langfristigen Verbesserungen." },
           { title: "Testen", text: "Wiederherstellung, Zugriffe und technische Schutzmaßnahmen sollten überprüfbar sein statt nur auf Konfigurationen zu vertrauen." },
@@ -142,8 +154,8 @@ export const hubs = {
         ],
       },
     ],
-    ctaTitle: "Wie belastbar ist Ihre aktuelle IT wirklich?",
-    ctaText: "Wir können die wichtigsten Risikofelder gemeinsam priorisieren – ohne daraus ein künstliches Großprojekt zu machen.",
+    ctaTitle: "Welche Systeme sind für Sie unverzichtbar?",
+    ctaText: "Gemeinsam prüfen wir, was ein Ausfall für Ihren Betrieb bedeutet und wo Sie zuerst ansetzen sollten.",
     ctaLabel: "IT-Situation besprechen",
     ctaHref: "/#kontakt",
     related: [
@@ -154,31 +166,34 @@ export const hubs = {
   },
   "ueber-uns": {
     slug: "ueber-uns",
-    eyebrow: "Über uns & Vertrauen",
-    title: "Unternehmerisches Denken, technische Tiefe und klare Verantwortung.",
+    eyebrow: "Über uns",
+    title: "Leon Pllana",
+    accent: "IT-Solutions.",
+    art: "arch",
+    introLink: "Über uns",
     description: "Über Leon Pllana IT-Solutions: strategische Digitalisierung, IT-Architektur, Software, Cloud, Security, Automatisierung und langfristige Betreuung.",
-    summary: "Leon Pllana IT-Solutions verbindet strategische Digitalisierung mit technischer Umsetzung. Der Fokus liegt auf nachvollziehbaren Entscheidungen, dokumentierten Prozessen und Lösungen, die nicht nur eingeführt, sondern langfristig betrieben und weiterentwickelt werden können.",
+    summary: "Wir entwickeln und betreuen digitale Lösungen für Unternehmen. Unser Standort ist Fürstenfeldbruck bei München.",
     sections: [
       {
-        title: "Wofür wir stehen",
+        title: "Wie wir zusammenarbeiten",
         items: [
-          { title: "Experience", text: "Erfahrung aus realen Unternehmensprozessen, Infrastrukturprojekten, digitalen Arbeitsumgebungen und Softwarelösungen." },
-          { title: "Expertise", text: "Kompetenz in Prozessanalyse, IT-Strategie, Microsoft 365, Cloud, Security, Automatisierung, Schnittstellen und Softwareentwicklung." },
-          { title: "Authority", text: "Klare Positionierung als strategischer Digitalisierungspartner statt als reiner Produkt- oder Lizenzverkäufer." },
-          { title: "Trust", text: "Transparente Kommunikation, dokumentierte Entscheidungen und Lösungen, die zum tatsächlichen Bedarf des Unternehmens passen." },
+          { title: "Erfahrung", text: "Erfahrung aus realen Unternehmensprozessen, Infrastrukturprojekten, digitalen Arbeitsumgebungen und Softwarelösungen." },
+          { title: "Fachwissen", text: "Kompetenz in Prozessanalyse, IT-Strategie, Microsoft 365, Cloud, Security, Automatisierung, Schnittstellen und Softwareentwicklung." },
+          { title: "Beratung", text: "Wir klären mit Ihnen, welche Investitionen sinnvoll sind und welche vorhandenen Systeme Sie weiter nutzen können." },
+          { title: "Vertrauen", text: "Transparente Kommunikation, dokumentierte Entscheidungen und Lösungen, die zum tatsächlichen Bedarf des Unternehmens passen." },
         ],
       },
       {
-        title: "Unser Grundsatz",
+        title: "Unsere Grundsätze",
         items: [
-          { title: "Process first. Technology second.", text: "Technologie folgt dem Prozess. Ein Tool ist kein Ziel, sondern ein Baustein für einen besseren Ablauf." },
+          { title: "Der Prozess gibt die Richtung vor.", text: "Wir begleiten Ihr Team bei der Arbeit und wählen gemeinsam die Technik aus, die den Ablauf vereinfacht." },
           { title: "Innovation In Every Step.", text: "Verbesserung muss nicht immer aus einem großen Transformationsprojekt bestehen. Viele kleine, sinnvolle Schritte erzeugen langfristig die robustere Organisation." },
-          { title: "Langfristig statt einmalig", text: "Betrieb, Pflege und Weiterentwicklung werden früh mitgedacht, damit aus einem Projekt keine neue technische Baustelle entsteht." },
+          { title: "Nach dem Projekt", text: "Betrieb, Pflege und Weiterentwicklung werden früh mitgedacht, damit aus einem Projekt keine neue technische Baustelle entsteht." },
         ],
       },
     ],
-    ctaTitle: "Sie suchen keinen weiteren Tool-Verkäufer?",
-    ctaText: "Dann beginnen wir mit Ihrem Geschäftsprozess, Ihrer aktuellen Situation und dem Ergebnis, das erreicht werden soll.",
+    ctaTitle: "Was möchten Sie in Ihrem Unternehmen verändern?",
+    ctaText: "Erzählen Sie uns, wie Ihr Team heute arbeitet und welches Ergebnis Sie erreichen möchten.",
     ctaLabel: "Gespräch starten",
     ctaHref: "/#kontakt",
     related: [
@@ -222,7 +237,7 @@ export function getHubStructuredData(content: HubContent) {
         "@type": content.slug === "ueber-uns" ? "AboutPage" : "WebPage",
         "@id": `${url}#webpage`,
         url,
-        name: content.title,
+        name: `${content.title} ${content.accent}`,
         description: content.description,
         inLanguage: "de",
         publisher: { "@id": organizationId },
