@@ -1,16 +1,8 @@
+import { offerIds, type OfferId } from "./offer-validation";
 import { projectOffers } from "./project-offers";
 import { servicePackages } from "./service-packages";
 
-export const offerIds = [
-  "web-care",
-  "website-setup",
-  "workplace-care",
-  "workplace-setup",
-  "cloud-care",
-  "individual-care",
-] as const;
-
-export type OfferId = (typeof offerIds)[number];
+export { isOfferMessageValid, offerIds, parseOfferSelection, type OfferId } from "./offer-validation";
 
 export type OfferSummaryItem = {
   id: OfferId;
@@ -46,16 +38,6 @@ const offers: Record<OfferId, OfferSummaryItem> = {
   },
 };
 
-/** Treat IDs as the only client-supplied offer data. Prices always come from this catalogue. */
-export function parseOfferSelection(value: unknown): OfferId[] | null {
-  if (value === undefined) return [];
-  if (!Array.isArray(value) || value.length > 32) return null;
-  if (!value.every((id) => typeof id === "string" && offerIds.includes(id as OfferId))) return null;
-
-  // Canonical ordering also removes duplicates, so a package is never charged twice.
-  return offerIds.filter((id) => value.includes(id));
-}
-
 export function getOfferSummary(ids: readonly OfferId[]) {
   const items = offerIds.filter((id) => ids.includes(id)).map((id) => ({ ...offers[id] }));
   return {
@@ -64,12 +46,4 @@ export function getOfferSummary(ids: readonly OfferId[]) {
     monthlyTotal: items.reduce((total, item) => total + (item.monthly ?? 0), 0),
     hasIndividual: items.some((item) => item.onRequest),
   };
-}
-
-/** An individual request needs a brief description; a priced selection can stand on its own. */
-export function isOfferMessageValid(message: string, ids: readonly OfferId[]) {
-  const length = message.trim().length;
-  if (length > 2000) return false;
-  if (length >= 10) return true;
-  return length === 0 && ids.length > 0 && !ids.includes("individual-care");
 }

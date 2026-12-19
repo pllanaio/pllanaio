@@ -166,9 +166,24 @@ img, svg, video, canvas {
   mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
 }
 
-.marquee-track {
-  animation: marquee 44s linear infinite;
-  will-change: transform;
+/* Keep all four links visible with reduced motion or keyboard focus. */
+@media (min-width: 48rem) {
+  .marquee-track > * { flex: 1; min-width: 0; padding-inline: 12px; }
+  .partner-strip :is(.pointer-events-none, [aria-hidden="true"]) { display: none; }
+}
+
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .partner-strip:not(:has(:focus-visible)) {
+    & .marquee-track {
+      width: max-content;
+      gap: 3.5rem;
+      padding-right: 3.5rem;
+      animation: marquee 22s linear infinite;
+    }
+    & .marquee-track:hover { animation-play-state: paused; }
+    & .marquee-track > * { display: flex; min-width: 20rem; flex: none; padding-inline: 2.5rem; }
+    & .pointer-events-none { display: block; }
+  }
 }
 
 [class*="aspect-square"] > div:nth-child(3) {

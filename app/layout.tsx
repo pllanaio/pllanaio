@@ -8,7 +8,7 @@ import { OfferSelectionProvider } from "@/components/offer-selection-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const inter = Inter({ subsets: ["latin"], preload: false, variable: "--font-sans", display: "swap" });
 
 const siteUrl = "https://pllana.io";
 const businessName = "Leon Pllana IT-Solutions";

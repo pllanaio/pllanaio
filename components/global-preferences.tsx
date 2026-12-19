@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/cookie-banner";
 import { DarkVeilBackground } from "@/components/dark-veil-background";
@@ -9,6 +10,8 @@ import "@/components/mobile-performance.css";
 
 export function GlobalPreferences() {
   const { t } = useLocale();
+
+  if (usePathname() === "/") return null;
 
   return (
     <>

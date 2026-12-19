@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { parseOfferSelection, type OfferId } from "@/lib/offer-selection";
+import { parseOfferSelection, type OfferId } from "@/lib/offer-validation";
 
 type SelectionContext = {
   selectedOffers: OfferId[];
