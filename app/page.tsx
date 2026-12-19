@@ -124,7 +124,8 @@ function Contact() {
 export default function Home() {
   return (
     <main>
-      <link rel="preload" as="image" href="/home/loop-small.avif" media="(width <= 640px)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/home/loop-mobile.avif" media="(width <= 480px)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/home/loop-small.avif" media="(480px < width <= 640px)" fetchPriority="high" />
       <link rel="preload" as="image" href="/home/loop.avif" media="(width > 640px)" fetchPriority="high" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} />
       <ScrollMotion />
