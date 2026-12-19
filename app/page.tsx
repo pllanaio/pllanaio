@@ -1,266 +1,142 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
-import { Button } from "@/components/button";
 import { ContactForm } from "@/components/contact-form";
-import { FadeIn } from "@/components/motion";
-import { PartnerLogoMarquee } from "@/components/partner-logo-marquee";
+import { CookieBanner } from "@/components/cookie-banner";
+import { homeCopy } from "@/components/home/copy";
+import { GlassStack, Hero } from "@/components/home/hero";
+import { NorthEast, Refresh, Search, Team } from "@/components/home/icons";
+import { ScrollMotion } from "@/components/home/scroll-motion";
+import { useLocale } from "@/components/locale-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { SectionEyebrow } from "@/components/ui/section";
-import { useLocale } from "@/components/locale-provider";
 import { homeStructuredData } from "@/lib/home-structured-data";
-
-const homepageCopy = {
-  de: {
-    heroKicker: "Strategische Digitalisierung",
-    heroTitle: "Digitale Systeme, die Ihr Unternehmen einfacher machen.",
-    heroText: "Wir vereinfachen Prozesse, verbinden Systeme und schaffen eine IT, die sicher, skalierbar und im Alltag nachvollziehbar funktioniert.",
-    primary: "Potenziale besprechen",
-    secondary: "Website kostenlos prüfen",
-    motto: "Innovation In Every Step.",
-    proofEyebrow: "Referenzen",
-    proofTitle: "Vertrauen entsteht durch Zusammenarbeit.",
-    servicesEyebrow: "Was wir lösen",
-    servicesTitle: "Von Strategie bis Umsetzung – ohne Tool-Zirkus.",
-    servicesText: "Wir verbinden Beratung und technische Umsetzung. Damit nicht mehr Systeme entstehen, sondern bessere Abläufe.",
-    services: [
-      ["Strategie & Prozesse", "Abläufe verstehen, Prioritäten setzen und Digitalisierung dort starten, wo sie messbar entlastet."],
-      ["IT & Security", "Microsoft 365, Cloud, Backup und Betrieb so aufstellen, dass Verantwortung und Risiken klar bleiben."],
-      ["Software & Automatisierung", "Schnittstellen, individuelle Software, Automatisierung und KI dort einsetzen, wo Standardlösungen nicht reichen."],
-    ],
-    whyEyebrow: "Warum Pllana",
-    whyTitle: "Strategische Digitalisierung statt isolierter IT-Projekte.",
-    why: [
-      ["Process first.", "Wir beginnen mit dem Geschäftsablauf – nicht mit einem Produkt."],
-      ["Ein Partner.", "Beratung, technische Umsetzung und laufende Betreuung greifen ineinander."],
-      ["Verantwortung statt Stunden.", "Sie wissen, was wir übernehmen, was das Ziel ist und was der nächste sinnvolle Schritt ist."],
-    ],
-    checkEyebrow: "Website-Check",
-    checkTitle: "Wo steht Ihre Website technisch?",
-    checkText: "Der kostenlose Check analysiert öffentlich sichtbare Performance-, SEO-, Security- und technische Signale und zeigt konkrete Verbesserungspotenziale.",
-    checkCta: "Website prüfen",
-    contactEyebrow: "Nächster Schritt",
-    contactTitle: "Lassen Sie uns konkret werden.",
-    contactText: "Beschreiben Sie kurz, was heute Zeit kostet, nicht sauber funktioniert oder verbessert werden soll. Wir ordnen die Situation ein und sprechen über sinnvolle nächste Schritte.",
-  },
-  en: {
-    heroKicker: "Strategic digitalisation",
-    heroTitle: "Digital systems that make your business easier to run.",
-    heroText: "We simplify processes, connect systems and create IT that works securely, scales with you and remains understandable in day-to-day operations.",
-    primary: "Discuss your potential",
-    secondary: "Check your website for free",
-    motto: "Innovation In Every Step.",
-    proofEyebrow: "References",
-    proofTitle: "Trust grows through collaboration.",
-    servicesEyebrow: "What we solve",
-    servicesTitle: "From strategy to implementation – without tool chaos.",
-    servicesText: "We combine consulting with technical delivery. The goal is not more systems, but better ways of working.",
-    services: [
-      ["Strategy & processes", "Understand workflows, set priorities and start digitalisation where it creates measurable relief."],
-      ["IT & security", "Structure Microsoft 365, cloud, backup and operations so ownership and risk stay clear."],
-      ["Software & automation", "Use integrations, custom software, automation and AI where standard tools are not enough."],
-    ],
-    whyEyebrow: "Why Pllana",
-    whyTitle: "Strategic digitalisation instead of isolated IT projects.",
-    why: [
-      ["Process first.", "We start with the business workflow, not with a product."],
-      ["One partner.", "Consulting, technical implementation and ongoing support work together."],
-      ["Ownership instead of hours.", "You know what we take responsibility for, what the goal is and what the next sensible step looks like."],
-    ],
-    checkEyebrow: "Website check",
-    checkTitle: "How strong is your website technically?",
-    checkText: "The free check analyses publicly visible performance, SEO, security and technical signals and highlights concrete improvement opportunities.",
-    checkCta: "Check your website",
-    contactEyebrow: "Next step",
-    contactTitle: "Let’s get specific.",
-    contactText: "Tell us what currently costs time, does not work cleanly or should improve. We will structure the situation and discuss sensible next steps.",
-  },
-  sq: {
-    heroKicker: "Digjitalizim strategjik",
-    heroTitle: "Sisteme digjitale që e bëjnë biznesin tuaj më të thjeshtë.",
-    heroText: "Ne thjeshtojmë proceset, lidhim sistemet dhe ndërtojmë IT që funksionon në mënyrë të sigurt, shkallëzohet dhe mbetet e kuptueshme në përditshmëri.",
-    primary: "Diskuto potencialin",
-    secondary: "Kontrollo faqen falas",
-    motto: "Innovation In Every Step.",
-    proofEyebrow: "Referenca",
-    proofTitle: "Besimi krijohet përmes bashkëpunimit.",
-    servicesEyebrow: "Çfarë zgjidhim",
-    servicesTitle: "Nga strategjia te zbatimi – pa kaos mjetesh.",
-    servicesText: "Ne lidhim këshillimin me zbatimin teknik. Qëllimi nuk është më shumë sisteme, por mënyra më të mira pune.",
-    services: [
-      ["Strategji & procese", "Kuptojmë rrjedhat, vendosim prioritete dhe nisemi aty ku digjitalizimi sjell lehtësim të matshëm."],
-      ["IT & siguri", "Organizojmë Microsoft 365, cloud, backup dhe operim që përgjegjësia dhe rreziqet të mbeten të qarta."],
-      ["Softuer & automatizim", "Përdorim integrime, softuer të personalizuar, automatizim dhe AI kur zgjidhjet standarde nuk mjaftojnë."],
-    ],
-    whyEyebrow: "Pse Pllana",
-    whyTitle: "Digjitalizim strategjik në vend të projekteve të izoluara IT.",
-    why: [
-      ["Process first.", "Fillojmë me procesin e biznesit, jo me një produkt."],
-      ["Një partner.", "Këshillimi, zbatimi teknik dhe mirëmbajtja e vazhdueshme lidhen me njëra-tjetrën."],
-      ["Përgjegjësi në vend të orëve.", "E dini çfarë marrim përsipër, cili është qëllimi dhe cili është hapi tjetër i arsyeshëm."],
-    ],
-    checkEyebrow: "Kontrolli i faqes",
-    checkTitle: "Sa e fortë është teknikisht faqja juaj?",
-    checkText: "Kontrolli falas analizon sinjale publike të performancës, SEO-së, sigurisë dhe teknikës dhe tregon potenciale konkrete për përmirësim.",
-    checkCta: "Kontrollo faqen",
-    contactEyebrow: "Hapi tjetër",
-    contactTitle: "Le të bëhemi konkretë.",
-    contactText: "Përshkruani shkurt çfarë ju kushton kohë, nuk funksionon mirë ose duhet përmirësuar. Ne e strukturojmë situatën dhe diskutojmë hapat e arsyeshëm.",
-  },
-};
-
-function Hero() {
-  const { locale } = useLocale();
-  const copy = homepageCopy[locale];
-
-  return (
-    <section className="relative overflow-hidden px-6 pb-20 pt-32 sm:pb-24 sm:pt-40">
-      <div className="gradient-grid absolute inset-0 -z-10 opacity-40" />
-      <div className="mx-auto max-w-7xl">
-        <FadeIn>
-          <div>
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">{copy.heroKicker}</p>
-            <h1 className="mt-6 max-w-5xl text-5xl font-semibold tracking-[-0.065em] sm:text-6xl lg:text-7xl">{copy.heroTitle}</h1>
-            <p className="mt-7 max-w-2xl text-xl leading-8 text-muted-foreground">{copy.heroText}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button asChild size="lg"><Link href="#kontakt">{copy.primary}<ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
-              <Button asChild size="lg" variant="outline"><Link href="/website-check">{copy.secondary}</Link></Button>
-            </div>
-            <p className="mt-8 text-sm font-medium text-muted-foreground">{copy.motto}</p>
-          </div>
-        </FadeIn>
-      </div>
-    </section>
-  );
-}
+import { contactEmail, partnerCompanies } from "@/lib/site-content";
+import "@/components/home/home.css";
 
 function References() {
-  const { locale } = useLocale();
-  const copy = homepageCopy[locale];
-
+  const { locale, t } = useLocale();
   return (
-    <section id="referenzen" className="border-y border-border bg-muted/25 px-6 py-16">
-      <div className="mx-auto max-w-7xl">
-        <FadeIn>
-          <SectionEyebrow>{copy.proofEyebrow}</SectionEyebrow>
-          <h2 className="max-w-3xl text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">{copy.proofTitle}</h2>
-        </FadeIn>
-        <div className="mt-8"><PartnerLogoMarquee /></div>
+    <section id="referenzen" className="home-clients">
+      <div className="home-width">
+        <Link href="/referenzen" prefetch={false}>
+          <p className="home-label">{t.nav[1]}</p>
+          <h2>{homeCopy[locale].clients}</h2>
+        </Link>
+        {partnerCompanies.map((partner) => (
+          <a key={partner.name} href={partner.url} target="_blank" rel="noreferrer" aria-label={`${partner.name} – Website öffnen`}>
+            {partner.logo && <Image src={partner.logo} alt={partner.name} width={280} height={150} sizes="(max-width: 700px) 30vw, 185px" />}
+          </a>
+        ))}
       </div>
     </section>
   );
 }
+
+const servicePages = ["/strategische-digitalisierung", "/leistungen/cloud-app-care", "/leistungen/individual-care"];
+const approachIcons = [Search, Team, Refresh];
 
 function Services() {
-  const { locale } = useLocale();
-  const copy = homepageCopy[locale];
+  const { locale, t } = useLocale();
+  const copy = homeCopy[locale];
 
   return (
-    <section id="leistungen" className="px-6 py-24">
-      <div className="mx-auto max-w-7xl">
-        <FadeIn>
-          <SectionEyebrow>{copy.servicesEyebrow}</SectionEyebrow>
-          <h2 className="max-w-4xl text-4xl font-semibold tracking-[-0.055em] sm:text-5xl">{copy.servicesTitle}</h2>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">{copy.servicesText}</p>
-        </FadeIn>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {copy.services.map(([title, text], index) => (
-            <FadeIn key={title} delay={index * 0.04}>
-              <article className="h-full rounded-3xl border border-border bg-card p-7 shadow-premium">
-                <Check className="h-5 w-5" aria-hidden="true" />
-                <h3 className="mt-6 text-2xl font-semibold tracking-[-0.035em]">{title}</h3>
-                <p className="mt-4 leading-7 text-muted-foreground">{text}</p>
-              </article>
-            </FadeIn>
-          ))}
+    <section id="leistungen" className="home-services">
+      <div className="home-width">
+        <div className="service-heading">
+          <p className="home-label">{t.nav[0]}</p>
+          <h2>{copy.servicesTitle}</h2>
         </div>
-        <FadeIn><div className="mt-8 flex flex-wrap gap-3"><Button asChild variant="outline"><Link href="/leistungen">Alle Leistungen ansehen<ArrowRight className="ml-2 h-4 w-4" /></Link></Button><Button asChild variant="ghost"><Link href="/strategische-digitalisierung">Unser Ansatz<ArrowRight className="ml-2 h-4 w-4" /></Link></Button></div></FadeIn>
+        <div className="service-story" data-scene="services">
+          <div className="service-visual"><GlassStack /></div>
+          <div className="service-list">
+            {copy.services.map(([title, text], index) => (
+              <Link key={title} className="service-line" href={servicePages[index]} prefetch={false}>
+                <span aria-hidden="true">0{index + 1}</span>
+                <div><h3>{title}</h3><p>{text}</p></div>
+                <NorthEast />
+              </Link>
+            ))}
+          </div>
+        </div>
+        <Link href="/leistungen" prefetch={false} className="home-action home-outline">{copy.allServices}<NorthEast /></Link>
       </div>
     </section>
   );
 }
 
-function WhyPllana() {
+function Approach() {
   const { locale } = useLocale();
-  const copy = homepageCopy[locale];
-
+  const copy = homeCopy[locale];
   return (
-    <section className="border-y border-border bg-muted/30 px-6 py-24">
-      <div className="mx-auto max-w-7xl">
-        <FadeIn>
-          <SectionEyebrow>{copy.whyEyebrow}</SectionEyebrow>
-          <h2 className="max-w-4xl text-4xl font-semibold tracking-[-0.055em] sm:text-5xl">{copy.whyTitle}</h2>
-        </FadeIn>
-        <div className="mt-10 divide-y divide-border rounded-3xl border border-border bg-card">
-          {copy.why.map(([title, text], index) => (
-            <FadeIn key={title} delay={index * 0.04}>
-              <div className="grid gap-3 p-7 md:grid-cols-[220px_1fr] md:gap-8">
-                <h3 className="text-xl font-semibold tracking-[-0.03em]">{title}</h3>
-                <p className="leading-7 text-muted-foreground">{text}</p>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-        <div className="mt-7"><Button asChild variant="ghost"><Link href="/ueber-uns">Mehr über Arbeitsweise & Vertrauen<ArrowRight className="ml-2 h-4 w-4" /></Link></Button></div>
+    <section id="denkweise" className="home-width home-approach">
+      <p className="home-label">{copy.why}</p>
+      <h2>{copy.approachTitle}</h2>
+      <div className="approach-steps">
+        {copy.approach.map(([title, text], index) => {
+          const Icon = approachIcons[index];
+          return (
+            <article key={index} data-scene="reveal">
+              <div><Icon /><h3>{title}</h3><p>{text}</p></div>
+            </article>
+          );
+        })}
       </div>
+      <Link href="/ueber-uns" prefetch={false} className="home-more">{copy.more}<NorthEast /></Link>
     </section>
   );
 }
 
 function WebsiteCheck() {
   const { locale } = useLocale();
-  const copy = homepageCopy[locale];
-
+  const copy = homeCopy[locale];
   return (
-    <section className="px-6 py-24">
-      <div className="mx-auto max-w-7xl">
-        <FadeIn>
-          <div className="rounded-[2rem] bg-foreground p-8 text-background shadow-premium sm:p-12">
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-background/60">{copy.checkEyebrow}</p>
-            <h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.05em] sm:text-5xl">{copy.checkTitle}</h2>
-            <p className="mt-5 max-w-3xl text-lg leading-8 text-background/70">{copy.checkText}</p>
-            <Button asChild size="lg" variant="secondary" className="mt-8"><Link href="/website-check">{copy.checkCta}<ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
-          </div>
-        </FadeIn>
+    <section className="home-check" data-scene="check">
+      <div className="home-width">
+        <div>
+          <h2>{copy.checkTitle}</h2>
+          <p>{copy.checkText}</p>
+          <Link className="home-action" href="/website-check" prefetch={false}>{copy.checkCta}<NorthEast /></Link>
+        </div>
+        <Image src="/home/orb.avif" width={896} height={896} alt="" unoptimized />
       </div>
     </section>
   );
 }
 
 function Contact() {
-  const { locale } = useLocale();
-  const copy = homepageCopy[locale];
-
+  const { locale, t } = useLocale();
+  const copy = homeCopy[locale];
   return (
-    <section id="kontakt" className="border-t border-border px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-        <FadeIn>
-          <div className="text-center">
-            <SectionEyebrow>{copy.contactEyebrow}</SectionEyebrow>
-            <h2 className="text-4xl font-semibold tracking-[-0.055em] sm:text-5xl">{copy.contactTitle}</h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">{copy.contactText}</p>
-          </div>
-          <div className="mt-10"><ContactForm /></div>
-        </FadeIn>
+    <section id="kontakt" className="home-width home-contact">
+      <div data-scene="reveal">
+        <div>
+          <p className="home-label">{t.nav[3]}</p>
+          <h2>{copy.contactTitle}</h2>
+          <p>{copy.contactText}</p>
+          <a className="home-more" href={`mailto:${contactEmail}`}>{contactEmail}<NorthEast /></a>
+        </div>
       </div>
+      <ContactForm home />
     </section>
   );
 }
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground">
+    <main id="start" className="homepage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} />
+      <ScrollMotion />
       <SiteHeader />
       <Hero />
+      <CookieBanner inline />
       <References />
       <Services />
-      <WhyPllana />
+      <Approach />
       <WebsiteCheck />
       <Contact />
-      <SiteFooter />
+      <SiteFooter home />
     </main>
   );
 }

@@ -4,6 +4,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { NorthEast } from "@/components/home/icons";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { Button } from "@/components/button";
 import { useLocale } from "@/components/locale-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -14,8 +16,18 @@ const linkClass = "rounded-lg text-sm text-muted-foreground transition hover:tex
 const iconButtonClass = "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 export function SiteHeader() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const pathname = usePathname();
+  const home = pathname === "/";
+  const items = home
+    ? [
+        { href: "#leistungen", label: t.nav[0] },
+        { href: "/referenzen", label: t.nav[1] },
+        { href: "/ueber-uns", label: { de: "Über uns", en: "About us", sq: "Rreth nesh" }[locale] },
+        { href: "/website-check", label: t.nav[2] },
+      ]
+    : siteNav.map((item, index) => ({ href: item.href, label: t.nav[index] }));
+  const servicesHref = home ? "#leistungen" : "/leistungen";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -46,7 +58,8 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/95 backdrop-blur-xl"
+      className={home ? "home-header fixed inset-x-0 top-0 z-50" : "fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/95 backdrop-blur-xl"}
+      data-open={mobileOpen || servicesOpen}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) closeNavigation();
       }}
@@ -59,19 +72,28 @@ export function SiteHeader() {
       }}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link href="/" onClick={closeNavigation} className="flex min-w-0 items-center gap-2 rounded-lg text-xs font-semibold tracking-[-0.02em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:gap-3 sm:text-sm">
-          <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-xl" priority />
-          <span>Leon Pllana IT-Solutions</span>
+        <Link prefetch={false} href={home ? "#start" : "/"} onClick={closeNavigation} className="flex min-w-0 items-center gap-2 rounded-lg text-xs font-semibold tracking-[-0.02em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:gap-3 sm:text-sm">
+          {home ? (
+            <span className="home-brand">
+              <span><Image src="/logo.png" alt="" width={96} height={96} /></span>
+              <span>Leon Pllana <small>IT-Solutions</small></span>
+            </span>
+          ) : (
+            <>
+              <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-xl" priority />
+              <span>Leon Pllana IT-Solutions</span>
+            </>
+          )}
         </Link>
 
         <nav className="hidden xl:block" aria-label={t.navigation.main}>
           <ul className="flex items-center gap-4">
-            {siteNav.map((item, index) => (
-              <li key={item.href} className={item.href === "/leistungen" ? "relative flex items-center" : undefined}>
-                <Link href={item.href} onClick={closeNavigation} aria-current={pathname === item.href ? "page" : undefined} className={linkClass}>
-                  {t.nav[index]}
+            {items.map((item) => (
+              <li key={item.href} className={item.href === servicesHref ? "relative flex items-center" : undefined}>
+                <Link prefetch={home ? false : null} href={item.href} onClick={closeNavigation} aria-current={pathname === item.href ? "page" : undefined} className={linkClass}>
+                  {item.label}
                 </Link>
-                {item.href === "/leistungen" ? (
+                {item.href === servicesHref ? (
                   <>
                     <button
                       ref={servicesButtonRef}
@@ -101,8 +123,17 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <div className="hidden md:block"><ThemeToggle /></div>
-          <div className="hidden md:block"><Button asChild size="sm"><Link href="/#kontakt" onClick={closeNavigation}>{t.headerCta}</Link></Button></div>
+          {home ? (
+            <>
+              <LanguageSwitcher compact />
+              <a href="#kontakt" onClick={closeNavigation} className="home-nav-cta">{t.headerCta}<NorthEast /></a>
+            </>
+          ) : (
+            <>
+              <div className="hidden md:block"><ThemeToggle /></div>
+              <div className="hidden md:block"><Button asChild size="sm"><Link href="/#kontakt" onClick={closeNavigation}>{t.headerCta}</Link></Button></div>
+            </>
+          )}
           <button
             ref={mobileButtonRef}
             type="button"
@@ -124,12 +155,12 @@ export function SiteHeader() {
 
       <nav id={mobileId} hidden={!mobileOpen} aria-label={t.navigation.main} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border px-4 py-4 sm:px-6 xl:hidden">
         <ul className="mx-auto max-w-7xl space-y-1">
-          {siteNav.map((item, index) => (
+          {items.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} onClick={closeNavigation} aria-current={pathname === item.href ? "page" : undefined} className={`${linkClass} block px-3 py-3 hover:bg-muted`}>
-                {t.nav[index]}
+              <Link prefetch={home ? false : null} href={item.href} onClick={closeNavigation} aria-current={pathname === item.href ? "page" : undefined} className={`${linkClass} block px-3 py-3 hover:bg-muted`}>
+                {item.label}
               </Link>
-              {item.href === "/leistungen" ? (
+              {item.href === servicesHref ? (
                 <ul aria-label={t.navigation.serviceList} className="mb-2 ml-3 border-l border-border pl-2">
                   {serviceLinks.map((service) => (
                     <li key={service.slug}>

@@ -27,8 +27,9 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const saved = getLocale(window.localStorage.getItem("pllana-locale"));
-    if (saved !== defaultLocale) {
+    const preference = window.localStorage.getItem("pllana-locale");
+    const saved = getLocale(preference);
+    if (preference === saved) {
       setLocaleState(saved);
       document.documentElement.lang = saved;
       pushDataLayer("language_init", { language: saved, source: "saved" });
