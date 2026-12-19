@@ -225,11 +225,15 @@ body:has(.homepage)::before { display: none; }
   .home-consent-inner { grid-template-columns: 1fr auto; }
 }
 .home-clients { background: white; color: #080915; }
-.home-clients > div { display: grid; grid-template-columns: 1.25fr 1fr 1.15fr .9fr; align-items: center; gap: 5vw; padding-block: 15px; }
+.home-clients > div { display: grid; grid-template-columns: 1.4fr 1fr 1.15fr .9fr 1fr; align-items: center; column-gap: min(4vw, 74px); padding-block: 15px; }
 .home-clients .home-label { font-size: clamp(10px, .82vw, 14px); }
 .home-clients h2 { font-size: clamp(21px, 2vw, 36px); }
+.home-clients a:first-child { min-height: 44px; }
+.home-clients a:not(:first-child) { display: grid; justify-items: center; align-content: center; min-height: 80px; }
 .home-clients img { height: clamp(95px, 8vw, 148px); width: 100%; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .3s, opacity .3s; }
-.home-clients a:hover img { filter: none; opacity: 1; }
+.home-clients img:has(+ small) { height: auto; max-width: 168px; }
+.home-clients small { margin-top: 5px; font-size: clamp(10px, .82vw, 13px); font-weight: 500; text-align: center; }
+.home-clients a:is(:hover, :focus-visible) img { filter: none; opacity: 1; }
 
 /* Each glass layer lights up as its corresponding service passes through the viewport. */
 .home-services, .home-check { color: white; background: var(--night); padding-block: var(--section-pad); }
@@ -382,7 +386,7 @@ body:has(.homepage)::before { display: none; }
   .hero-switch button:first-of-type { margin-left: .4em; }
   .hero-switch button { width: 42px; height: 42px; }
   .hero-meter { width: 12vw; }
-  .home-clients > div { grid-template-columns: repeat(3, 1fr); gap: 0 4vw; padding-block: 30px 12px; }
+  .home-clients > div { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 4vw; padding-block: 16px 24px; }
   .home-clients a:first-child { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
   .home-clients h2 { margin: 0; font-size: 20px; }
   .home-clients img { height: clamp(80px, 17vw, 128px); }
@@ -433,7 +437,9 @@ body:has(.homepage)::before { display: none; }
   .hero-switch svg { width: 18px; }
   .hero-description { font-size: clamp(15px, 4vw, 18px); }
   .home-label + h2, .home-check h2 { font-size: 10.1vw; }
+  .home-clients > div { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8vw; }
   .home-clients h2 { font-size: 19px; }
+  .home-clients img:has(+ small) { width: 88%; max-width: 142px; }
   .home-consent-inner button { font-size: 12px; height: 40px; }
   .service-line { font-size: max(18px, 5.25vw); }
   .service-line p { font-size: 15px; }

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { PartnerSwipeHint } from "@/components/partner-swipe-hint";
 import { partnerCompanies, type PartnerCompany } from "@/lib/site-content";
 
-function PartnerItem({ partner }: { partner: PartnerCompany }) {
+function PartnerItem({ partner, duplicate = false }: { partner: PartnerCompany; duplicate?: boolean }) {
   const logoWidth = partner.width ?? 280;
   const logoHeight = partner.height ?? 80;
   const offsetY = partner.offsetY ?? 0;
@@ -28,16 +28,19 @@ function PartnerItem({ partner }: { partner: PartnerCompany }) {
           {partner.name}
         </span>
       )}
+      {partner.credit && <small className="mt-1 text-xs text-muted-foreground">{partner.credit}</small>}
     </>
   );
 
   const className =
-    "group flex h-32 min-w-72 snap-center items-center justify-center px-8 transition sm:min-w-80 sm:px-10";
+    "group flex h-32 min-w-72 scroll-mb-28 snap-center flex-col items-center justify-center px-8 transition sm:min-w-80 sm:px-10";
 
   if (partner.url) {
     return (
       <a
         href={partner.url}
+        aria-hidden={duplicate || undefined}
+        tabIndex={duplicate ? -1 : undefined}
         target="_blank"
         rel="noreferrer"
         className={className}
@@ -52,17 +55,10 @@ function PartnerItem({ partner }: { partner: PartnerCompany }) {
 }
 
 export function PartnerLogoMarquee() {
-  const desktopPartners = [
-    ...partnerCompanies,
-    ...partnerCompanies,
-    ...partnerCompanies,
-    ...partnerCompanies,
-  ];
-
   return (
-    <div className="relative overflow-hidden border-y border-border/70 bg-background py-10">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-background via-background/90 to-transparent sm:w-32" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-background via-background/90 to-transparent sm:w-32" />
+    <div className="partner-strip relative overflow-clip border-y border-border/70 bg-background py-10">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-background via-background/90 to-transparent sm:w-32" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-background via-background/90 to-transparent sm:w-32" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
@@ -79,9 +75,13 @@ export function PartnerLogoMarquee() {
         <PartnerSwipeHint />
       </div>
 
-      <div className="marquee-track hidden w-max gap-14 md:flex" aria-hidden="true">
-        {desktopPartners.map((partner, index) => (
-          <PartnerItem key={`${partner.name}-${index}`} partner={partner} />
+      <div className="marquee-track hidden md:flex">
+        {partnerCompanies.map((partner) => (
+          <PartnerItem key={partner.name} partner={partner} />
+        ))}
+        {/* The second pass makes the loop seamless without repeating tab stops. */}
+        {partnerCompanies.map((partner) => (
+          <PartnerItem key={`copy-${partner.name}`} partner={partner} duplicate />
         ))}
       </div>
     </div>

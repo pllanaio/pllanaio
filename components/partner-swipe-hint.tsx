@@ -13,7 +13,7 @@ export function PartnerSwipeHint() {
   const [lineOne, lineTwo] = hintText[locale];
 
   return (
-    <p className="mx-auto mt-5 max-w-xs px-6 text-center text-sm leading-6 text-muted-foreground/80 md:hidden">
+    <p className="mx-auto mt-5 max-w-xs px-6 text-center text-sm leading-6 text-muted-foreground md:hidden">
       {lineOne}
       <br />
       {lineTwo}

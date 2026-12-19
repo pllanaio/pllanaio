@@ -5,8 +5,8 @@ import dynamic from "next/dynamic";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 import { useOfferSelection } from "@/components/offer-selection-provider";
-import { isOfferMessageValid } from "@/lib/offer-selection";
-import { selectionCopy } from "@/lib/offer-selection-copy";
+import { isOfferMessageValid } from "@/lib/offer-validation";
+import { offerMessageCopy } from "@/lib/offer-message-copy";
 import { trackEvent } from "@/components/analytics";
 
 const OfferSelectionSummary = dynamic(() =>
@@ -396,7 +396,7 @@ export function ContactForm({ home = false }: { home?: boolean }) {
 
             <label className="block text-sm font-medium">
               {t.message}
-              {selectedOffers.length > 0 && <span id="message-hint" className="mt-2 block text-sm font-normal leading-6 text-muted-foreground">{messageRequired ? selectionCopy[locale].messageIndividual : selectionCopy[locale].messageOptional}</span>}
+              {selectedOffers.length > 0 && <span id="message-hint" className="mt-2 block text-sm font-normal leading-6 text-muted-foreground">{messageRequired ? offerMessageCopy[locale].messageIndividual : offerMessageCopy[locale].messageOptional}</span>}
               <textarea name="message" required={messageRequired} aria-describedby={selectedOffers.length > 0 ? "message-hint" : undefined} rows={5} value={values.message} onChange={(event) => setValues((current) => ({ ...current, message: event.target.value }))} maxLength={2000} aria-invalid={Boolean(errors.message)} className={`${fieldClass} resize-y`} placeholder={locale === "de" ? "Zum Beispiel: Angebote werden heute mehrfach übertragen, Freigaben laufen per E-Mail und niemand sieht den aktuellen Stand …" : undefined} />
               <span className="mt-2 flex justify-between gap-4 text-sm text-muted-foreground"><span>{errors.message && <span className="text-red-600">{errors.message}</span>}</span><span>{values.message.length}/2000</span></span>
             </label>

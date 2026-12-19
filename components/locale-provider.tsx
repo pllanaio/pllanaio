@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, startTransition, useContext, useEffect, useMemo, useState } from "react";
 import { defaultLocale, dictionary, getLocale, type Locale } from "@/lib/i18n";
 import { pushDataLayer } from "@/lib/tracking";
 
@@ -19,35 +19,30 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     const params = new URLSearchParams(window.location.search);
     const requestedLocale = params.get("lang");
 
-    if (requestedLocale === "de" || requestedLocale === "en" || requestedLocale === "sq") {
-      setLocaleState(requestedLocale);
-      window.localStorage.setItem("pllana-locale", requestedLocale);
-      document.documentElement.lang = requestedLocale;
-      pushDataLayer("language_init", { language: requestedLocale, source: "url" });
-      return;
-    }
-
     const preference = window.localStorage.getItem("pllana-locale");
     const saved = getLocale(preference);
-    if (preference === saved) {
-      setLocaleState(saved);
-      document.documentElement.lang = saved;
-      pushDataLayer("language_init", { language: saved, source: "saved" });
+    const browser = window.navigator.language.toLowerCase().split("-")[0];
+
+    let initial: Locale;
+    let source: "url" | "saved" | "browser";
+    if (requestedLocale === "de" || requestedLocale === "en" || requestedLocale === "sq") {
+      initial = requestedLocale;
+      source = "url";
+      window.localStorage.setItem("pllana-locale", initial);
+    } else if (preference === saved) {
+      initial = saved;
+      source = "saved";
+    } else if (browser === "en" || browser === "sq") {
+      initial = browser;
+      source = "browser";
+    } else {
       return;
     }
 
-    const browserLanguage = window.navigator.language.toLowerCase();
-    if (browserLanguage.startsWith("en")) {
-      setLocaleState("en");
-      document.documentElement.lang = "en";
-      pushDataLayer("language_init", { language: "en", source: "browser" });
-      return;
-    }
-    if (browserLanguage.startsWith("sq")) {
-      setLocaleState("sq");
-      document.documentElement.lang = "sq";
-      pushDataLayer("language_init", { language: "sq", source: "browser" });
-    }
+    // Let input and navigation take priority over the initial translation.
+    startTransition(() => setLocaleState(initial));
+    document.documentElement.lang = initial;
+    pushDataLayer("language_init", { language: initial, source });
   }, []);
 
   const setLocale = (nextLocale: Locale) => {

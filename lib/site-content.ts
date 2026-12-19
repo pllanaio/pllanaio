@@ -13,6 +13,7 @@ export const socialLinks = {
 export type PartnerCompany = {
   name: string;
   logo?: string;
+  credit?: string;
   url?: string;
   width?: number;
   height?: number;
@@ -23,6 +24,14 @@ export const partnerCompanies: PartnerCompany[] = [
   { name: "Segnitz Bau", logo: "/partners/segnitz-bau.png", url: "https://segnitzbau.de", width: 260, height: 150, offsetY: 0 },
   { name: "HVAC Chicago LLC", logo: "/partners/hvac-chicago.jpg", url: "https://chicago-hvac.biz", width: 300, height: 150, offsetY: 0 },
   { name: "LeCom Sh.p.k", logo: "/partners/lecom.png", url: "https://lecom-ks.com", width: 250, height: 150, offsetY: 0 },
+  {
+    name: "Night62 by SB Plotting Solutions",
+    logo: "/partners/night62.svg",
+    credit: "by SB Plotting Solutions",
+    url: "https://night62.com/",
+    width: 192,
+    height: 77,
+  },
 ];
 
 export const siteNav = [

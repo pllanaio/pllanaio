@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
-import type { OfferId } from "@/lib/offer-selection";
+import type { OfferId } from "./offer-validation";
+import { offerMessageCopy } from "./offer-message-copy";
 
 export type OfferMode = "care" | "bundle" | "setup";
 type SelectionCopy = {
@@ -26,8 +27,7 @@ export const selectionCopy = {
     oneTimeTotal: "Einmalig gesamt", monthlyTotal: "Monatlich gesamt",
     individualExtra: "Individual Care kommt nach Abstimmung hinzu: einmalige und laufende Kosten auf Anfrage.",
     costsNote: "Alle Preise netto. Monatsbeträge sind Einstiegspreise für den beschriebenen Umfang. Domain, Hosting, Lizenzen und weitere Fremdkosten separat; Umsatzsteuer gemäß Angebot. Verbindlicher Umfang und Betreuungsbeginn werden im Angebot vereinbart.",
-    messageOptional: "Optional: Ergänzen Sie Ihre Wünsche oder Fragen. Die ausgewählten Leistungen werden automatisch mitgesendet.",
-    messageIndividual: "Beschreiben Sie kurz Ihr Vorhaben, zum Beispiel eine Anwendung oder einen Shopify-Shop mit gewünschter Pflege.",
+    ...offerMessageCopy.de,
     individualAudience: "Für Ihr individuelles Vorhaben",
     individualOutcome: "Software, Shopify-Shops und digitale Lösungen, die zu Ihrem Unternehmen passen.",
     individualScope: "Einmalige Umsetzung, laufende Pflege oder beides: Wir stimmen Leistungen, Zeitplan und Preise auf Ihr Projekt ab.",
@@ -46,8 +46,7 @@ export const selectionCopy = {
     oneTimeTotal: "One-off total", monthlyTotal: "Monthly total",
     individualExtra: "Individual Care is quoted separately: one-off and recurring costs on request.",
     costsNote: "All prices are net. Monthly fees are starting prices for the stated scope. Domain, hosting, licences and other third-party costs are separate; VAT as stated in your quote. Final scope and support start date are agreed in the quote.",
-    messageOptional: "Optional: add your wishes or questions. Selected services are included automatically.",
-    messageIndividual: "Briefly describe your project, such as an application or a Shopify shop and the support you need.",
+    ...offerMessageCopy.en,
     individualAudience: "For your individual project",
     individualOutcome: "Software, Shopify shops and digital solutions built around your business.",
     individualScope: "One-off delivery, ongoing maintenance or both: scope, schedule and prices are tailored to your project.",
@@ -66,8 +65,7 @@ export const selectionCopy = {
     oneTimeTotal: "Totali një herë", monthlyTotal: "Totali mujor",
     individualExtra: "Individual Care ofertohet veçmas: kostot fillestare dhe periodike sipas kërkesës.",
     costsNote: "Të gjitha çmimet janë neto. Tarifat mujore janë çmime fillestare për fushën e përshkruar. Domaini, hostimi, licencat dhe kostot e palëve të treta llogariten veçmas; TVSH-ja sipas ofertës. Fusha përfundimtare dhe fillimi i mirëmbajtjes dakordohen në ofertë.",
-    messageOptional: "Opsionale: shtoni dëshirat ose pyetjet tuaja. Shërbimet e zgjedhura përfshihen automatikisht.",
-    messageIndividual: "Përshkruani shkurt projektin tuaj, për shembull një aplikacion ose dyqan Shopify dhe mirëmbajtjen e dëshiruar.",
+    ...offerMessageCopy.sq,
     individualAudience: "Për projektin tuaj individual",
     individualOutcome: "Softuer, dyqane Shopify dhe zgjidhje digjitale sipas biznesit tuaj.",
     individualScope: "Realizim një herë, mirëmbajtje periodike ose të dyja: shërbimet, afatet dhe çmimet përshtaten sipas projektit.",

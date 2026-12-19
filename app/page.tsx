@@ -26,7 +26,8 @@ function References() {
         </Link>
         {partnerCompanies.map((partner) => (
           <a key={partner.name} href={partner.url} target="_blank" rel="noreferrer" aria-label={`${partner.name} – Website öffnen`}>
-            {partner.logo && <Image src={partner.logo} alt={partner.name} width={280} height={150} sizes="(max-width: 700px) 30vw, 185px" />}
+            {partner.logo && <Image src={partner.logo} alt={partner.name} width={partner.width} height={partner.height} sizes="(max-width: 600px) 40vw, 185px" />}
+            {partner.credit && <small>{partner.credit}</small>}
           </a>
         ))}
       </div>
@@ -126,6 +127,8 @@ function Contact() {
 export default function Home() {
   return (
     <main id="start" className="homepage">
+      <link rel="preload" as="image" href="/home/loop-small.avif" media="(width <= 640px)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/home/loop.avif" media="(width > 640px)" fetchPriority="high" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} />
       <ScrollMotion />
       <SiteHeader />
