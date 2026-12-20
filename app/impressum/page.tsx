@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { LocalizedLegalPage } from "@/components/localized-legal-page";
 
 export const metadata: Metadata = {
-  title: "Impressum | Leon Pllana IT-Solutions",
+  alternates: { canonical: "/impressum" },
+  title: "Impressum",
   description: "Impressum von Leon Pllana IT-Solutions.",
 };
 

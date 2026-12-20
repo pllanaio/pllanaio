@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { LocalizedLegalPage } from "@/components/localized-legal-page";
 
 export const metadata: Metadata = {
-  title: "AGB | Leon Pllana IT-Solutions",
+  alternates: { canonical: "/agb" },
+  title: "AGB",
   description: "Allgemeine Geschäftsbedingungen von Leon Pllana IT-Solutions.",
 };
 

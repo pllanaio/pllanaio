@@ -9,11 +9,8 @@ import { GlassStack, Hero } from "@/components/home/hero";
 import { NorthEast, Refresh, Search, Team } from "@/components/home/icons";
 import { ScrollMotion } from "@/components/home/scroll-motion";
 import { useLocale } from "@/components/locale-provider";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { homeStructuredData } from "@/lib/home-structured-data";
 import { contactEmail, partnerCompanies } from "@/lib/site-content";
-import "@/components/home/home.css";
 
 function References() {
   const { locale, t } = useLocale();
@@ -126,20 +123,19 @@ function Contact() {
 
 export default function Home() {
   return (
-    <main id="start" className="homepage">
-      <link rel="preload" as="image" href="/home/loop-small.avif" media="(width <= 640px)" fetchPriority="high" />
+    <main>
+      <link rel="preload" as="image" href="/home/loop-mobile.avif" media="(width <= 480px)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/home/loop-small.avif" media="(480px < width <= 640px)" fetchPriority="high" />
       <link rel="preload" as="image" href="/home/loop.avif" media="(width > 640px)" fetchPriority="high" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} />
       <ScrollMotion />
-      <SiteHeader />
       <Hero />
-      <CookieBanner inline />
+      <CookieBanner home />
       <References />
       <Services />
       <Approach />
       <WebsiteCheck />
       <Contact />
-      <SiteFooter home />
     </main>
   );
 }

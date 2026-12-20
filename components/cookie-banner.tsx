@@ -1,25 +1,30 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Button } from "@/components/button";
+import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/locale-provider";
 import { hasAnalyticsConsent } from "@/lib/tracking";
 
 type Consent = "accepted" | "declined";
 
 const CONSENT_KEY = "pllana-cookie-consent";
+const choiceStyle = "min-h-11 rounded-full border border-foreground/30 px-5 text-sm font-medium hover:border-foreground focus-visible:border-foreground";
+const explanations = {
+  de: ["Erforderlich für Sicherheit, Sprache und Grundfunktionen.", "Hilft uns, die Nutzung anonymisiert auszuwerten und die Website zu verbessern."],
+  en: ["Required for security, language and basic functions.", "Helps us analyse anonymous usage data and improve the website."],
+  sq: ["Nevojiten për sigurinë, gjuhën dhe funksionet bazë.", "Na ndihmojnë të analizojmë të dhënat anonime të përdorimit dhe të përmirësojmë faqen."],
+};
 
-export function CookieBanner({ inline = false }: { inline?: boolean }) {
-  // The homepage includes the initial choice in its flow so it never covers the hero.
-  const home = usePathname() === "/";
-  if (home !== inline) return null;
-  return <ConsentPanel inline={inline} />;
+export function CookieBanner({ home = false }: { home?: boolean }) {
+  // On the homepage the panel follows the hero. Other pages share a slot above the footer.
+  const isHome = usePathname() === "/";
+  return home === isHome ? <ConsentPanel /> : null;
 }
 
-function ConsentPanel({ inline }: { inline: boolean }) {
-  const { t } = useLocale();
+function ConsentPanel() {
+  const { t, locale } = useLocale();
+  const [necessaryText, analyticsText] = explanations[locale];
   const cookie = t.cookie;
   const [visible, setVisible] = useState(false);
   const [reopened, setReopened] = useState(false);
@@ -37,7 +42,7 @@ function ConsentPanel({ inline }: { inline: boolean }) {
     let timer: number | undefined;
 
     if (current !== "accepted" && current !== "declined") {
-      timer = window.setTimeout(() => setVisible(true), inline ? 0 : 2200);
+      timer = window.setTimeout(() => setVisible(true), 0);
     }
 
     const openSettings = () => {
@@ -54,7 +59,7 @@ function ConsentPanel({ inline }: { inline: boolean }) {
       if (timer) window.clearTimeout(timer);
       window.removeEventListener("pllana-open-cookie-settings", openSettings);
     };
-  }, [inline]);
+  }, []);
 
   function saveConsent(value: Consent) {
     window.localStorage.setItem(CONSENT_KEY, value);
@@ -65,7 +70,7 @@ function ConsentPanel({ inline }: { inline: boolean }) {
 
   if (!visible) return null;
 
-  const inFlow = inline && !reopened;
+  const inFlow = !reopened;
   return (
     <div className={inFlow ? "home-consent" : "fixed inset-x-0 bottom-0 z-[80] max-h-[90dvh] overflow-y-auto px-3 pb-3 sm:px-6 sm:pb-6"}>
       <div className={inFlow ? "home-width" : "mx-auto max-w-4xl rounded-[1.5rem] border border-border bg-background/95 p-4 shadow-premium sm:rounded-[2rem] sm:p-6 sm:backdrop-blur-xl"}>
@@ -86,14 +91,14 @@ function ConsentPanel({ inline }: { inline: boolean }) {
                 <label className="flex items-start justify-between gap-4 text-sm">
                   <span>
                     <span className="font-medium">{cookie.necessary}</span>
-                    <span className="mt-1 block text-muted-foreground">Erforderlich für Sicherheit, Sprache und Grundfunktionen.</span>
+                    <span className="mt-1 block text-muted-foreground">{necessaryText}</span>
                   </span>
                   <input type="checkbox" checked readOnly className="mt-1" />
                 </label>
                 <label className="flex items-start justify-between gap-4 text-sm">
                   <span>
                     <span className="font-medium">{cookie.analytics}</span>
-                    <span className="mt-1 block text-muted-foreground">Hilft uns, Nutzung anonymisiert auszuwerten und die Website zu verbessern.</span>
+                    <span className="mt-1 block text-muted-foreground">{analyticsText}</span>
                   </span>
                   <input ref={preferenceRef} type="checkbox" checked={analytics} onChange={(event) => setAnalytics(event.target.checked)} className="mt-1" />
                 </label>
@@ -101,13 +106,13 @@ function ConsentPanel({ inline }: { inline: boolean }) {
             ) : null}
           </div>
           <div className={inFlow ? "flex flex-wrap gap-2" : "grid grid-cols-1 gap-2 sm:flex sm:flex-row lg:flex-col"}>
-            <Button onClick={() => saveConsent("accepted")}>{cookie.accept}</Button>
+            <button type="button" className={choiceStyle} onClick={() => saveConsent("accepted")}>{cookie.accept}</button>
             {settingsOpen ? (
-              <Button variant="outline" onClick={() => saveConsent(analytics ? "accepted" : "declined")}>{cookie.save}</Button>
+              <button type="button" className={choiceStyle} onClick={() => saveConsent(analytics ? "accepted" : "declined")}>{cookie.save}</button>
             ) : (
-              <Button variant="outline" onClick={() => setSettingsOpen(true)}>{cookie.settings}</Button>
+              <button type="button" className={choiceStyle} onClick={() => setSettingsOpen(true)}>{cookie.settings}</button>
             )}
-            <Button variant="ghost" onClick={() => saveConsent("declined")}>{cookie.decline}</Button>
+            <button type="button" className={choiceStyle} onClick={() => saveConsent("declined")}>{cookie.decline}</button>
           </div>
         </div>
       </div>

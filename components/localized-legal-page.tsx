@@ -1,34 +1,10 @@
-"use client";
+import { headers } from "next/headers";
+import { LegalPage, type LegalContent } from "@/components/legal-page";
+import { getLocale, type Locale } from "@/lib/i18n";
 
-import { LegalPage } from "@/components/legal-page";
-import { useLocale } from "@/components/locale-provider";
-import type { Locale } from "@/lib/i18n";
-
-type LocalizedLegalSection = {
-  id: string;
-  title: string;
-  paragraphs: string[];
-};
-
-type LocalizedLegalContent = {
-  title: string;
-  description: string;
-  sections: LocalizedLegalSection[];
-};
-
-export function LocalizedLegalPage({ content }: { content: Record<Locale, LocalizedLegalContent> }) {
-  const { locale } = useLocale();
-  const page = content[locale];
-
-  return (
-    <LegalPage
-      title={page.title}
-      description={page.description}
-      sections={page.sections.map((section) => ({
-        id: section.id,
-        title: section.title,
-        children: section.paragraphs.map((paragraph) => <p key={paragraph} className="whitespace-pre-line">{paragraph}</p>),
-      }))}
-    />
-  );
+export async function LocalizedLegalPage({ content }: { content: Record<Locale, LegalContent> }) {
+  // Start with the browser's primary language so the document does not
+  // reflow on first visit. A manual or saved choice takes precedence.
+  const language = (await headers()).get("accept-language")?.split(/[-,;]/, 1)[0].trim().toLowerCase();
+  return <LegalPage content={content} initialLocale={getLocale(language)} />;
 }

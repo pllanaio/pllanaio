@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { LocalizedLegalPage } from "@/components/localized-legal-page";
 
 export const metadata: Metadata = {
-  title: "Datenschutzerklärung | Leon Pllana IT-Solutions",
+  alternates: { canonical: "/datenschutz" },
+  title: "Datenschutzerklärung",
   description: "Datenschutzerklärung für die Website von Leon Pllana IT-Solutions.",
 };
 

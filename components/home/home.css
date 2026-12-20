@@ -12,7 +12,6 @@
   color: hsl(var(--foreground));
 }
 
-body:has(.homepage)::before { display: none; }
 .home-width, .home-header > div { width: var(--gutter); margin-inline: auto; }
 .homepage section[id] { scroll-margin-top: 68px; }
 .homepage button { cursor: pointer; }
@@ -78,6 +77,7 @@ body:has(.homepage)::before { display: none; }
 
 /* Navigation */
 .home-header {
+  --cobalt: #234bff;
   --background: 231 48% 6%;
   --foreground: 0 0% 100%;
   --muted-foreground: 0 0% 95%;

@@ -6,16 +6,22 @@ import { projectOffers } from "@/lib/project-offers";
 import { servicesUiCopy } from "@/lib/services/ui-copy";
 import type { ServicePackageId } from "@/lib/services/types";
 
-export function ServicePricePreview({ packageId }: { packageId: ServicePackageId }) {
+export function ServicePricePreview({ packageId, compact }: { packageId: ServicePackageId; compact?: boolean }) {
   const { locale } = useLocale();
   const copy = servicesUiCopy[locale];
   const service = servicePackages.find((item) => item.id === packageId);
-  const setup = projectOffers.find((item) => item.id === (packageId === "web" ? "website" : packageId === "workplace" ? "microsoft365" : ""));
   const euro = (value: number) => `${new Intl.NumberFormat(locale).format(value)} €`;
+  const price = service ? `${copy.from} ${euro(service.monthlyPrice)} ${copy.monthly}` : copy.onRequest;
+  if (compact) return <span className="service-entry-price">{price}</span>;
 
-  return <div className="mt-6 border-t border-border pt-5">
-    {service ? <p className="text-xl font-semibold">{copy.from} {euro(service.monthlyPrice)} <span className="text-sm font-normal text-muted-foreground">{copy.monthly}</span></p> : <p className="text-xl font-semibold">{copy.onRequest}</p>}
-    {setup?.fixedPrice != null && <p className="mt-2 text-sm text-muted-foreground">{copy.setupOptional}: {euro(setup.fixedPrice)} {copy.once}</p>}
-    <p className="mt-2 text-xs leading-5 text-muted-foreground">{copy.net}</p>
-  </div>;
+  const projectId = packageId === "web" ? "website" : packageId === "workplace" ? "microsoft365" : null;
+  const setup = projectOffers.find((item) => item.id === projectId);
+
+  return (
+    <div className="mt-6">
+      <p className="text-xl font-semibold">{price}</p>
+      {setup?.fixedPrice != null && <p className="mt-2 text-sm text-white/85">{copy.setupOptional} · {euro(setup.fixedPrice)} {copy.once}</p>}
+      <p className="mt-2 text-xs leading-5 text-white/75">{copy.net}</p>
+    </div>
+  );
 }

@@ -21,8 +21,9 @@ function Sculpture({ index }: { index: number }) {
   if (index === 1) return <Image alt="" src="/home/orb.avif" width={896} height={896} unoptimized loading="eager" />;
   return (
     <picture>
+      <source media="(max-width: 480px)" srcSet="/home/loop-mobile.avif" />
       <source media="(max-width: 640px)" srcSet="/home/loop-small.avif" />
-      <Image alt="" src="/home/loop.avif" width={1060} height={1060} unoptimized fetchPriority="high" loading="eager" />
+      <Image alt="" src="/home/loop.avif" width={1060} height={1060} unoptimized fetchPriority="high" decoding="sync" loading="eager" />
     </picture>
   );
 }

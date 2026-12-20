@@ -48,11 +48,10 @@ const pageSchema = {
   },
 };
 
-export default async function WebsiteCheckPage({ searchParams }: { searchParams: Promise<{ marketing?: string }> }) {
-  const { marketing } = await searchParams;
+export default function WebsiteCheckPage() {
   return (
     <>
-      <WebsiteCheckPageContent marketing={marketing} />
+      <WebsiteCheckPageContent />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }} />
     </>
   );

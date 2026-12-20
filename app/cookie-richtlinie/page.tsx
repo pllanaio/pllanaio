@@ -1,6 +1,7 @@
 import { LocalizedLegalPage } from "@/components/localized-legal-page";
 
 export const metadata = {
+  alternates: { canonical: "/cookie-richtlinie" },
   title: "Cookie-Richtlinie",
   description: "Informationen zum Einsatz von Cookies, Google Analytics und Einwilligungen auf pllana.io.",
 };

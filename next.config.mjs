@@ -29,6 +29,9 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   experimental: { optimizePackageImports: ["lucide-react"] },
+  async rewrites() {
+    return [{ source: "/og-image.png", destination: "/opengraph-image" }];
+  },
   async headers() {
     return [
       {

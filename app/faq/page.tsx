@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/button";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { Accordion, Callout, PageHero, PageShell, SectionLabel } from "@/components/interior";
 
 const siteUrl = "https://pllana.io";
 const url = `${siteUrl}/faq`;
@@ -60,30 +57,29 @@ export default function FAQPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <SiteHeader />
-      <main className="min-h-screen bg-background text-foreground">
-        <section className="px-6 pb-12 pt-28 sm:pt-36">
-          <div className="mx-auto max-w-4xl">
-            <nav aria-label="Breadcrumb" className="mb-10 text-sm text-muted-foreground"><ol className="flex gap-2"><li><Link href="/" className="underline underline-offset-4">Startseite</Link></li><li aria-hidden="true">/</li><li aria-current="page">FAQ</li></ol></nav>
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">FAQ</p>
-            <h1 className="mt-6 text-4xl font-semibold tracking-[-0.055em] sm:text-6xl">Antworten auf häufige Fragen zu Digitalisierung und IT.</h1>
-            <p className="mt-7 text-lg leading-8 text-muted-foreground">Kurze, direkte Antworten zu unserer Arbeitsweise, laufender Betreuung, Security, Backups, Automatisierung und dem Website-Check.</p>
-          </div>
+      <PageShell lang="de">
+        <PageHero
+          label="FAQ"
+          title="Häufige Fragen"
+          accent="zu IT-Projekten."
+          description="Wie läuft ein Projekt ab? Was gehört zur Betreuung? Hier finden Sie Antworten zu unserer Arbeit und zum Website-Check."
+          art="helix"
+          actions={<a className="home-action" href="#fragen">Zu den Fragen <ArrowRight className="rotate-90" /></a>}
+        />
+        <section id="fragen" className="page-section home-width page-columns">
+          <header>
+            <SectionLabel>Zusammenarbeit</SectionLabel>
+            <h2 className="page-title">Das fragen uns Unternehmen.</h2>
+          </header>
+          <Accordion items={faqs} />
         </section>
-        <section className="px-6 pb-20">
-          <div className="mx-auto max-w-4xl divide-y divide-border rounded-3xl border border-border bg-card">
-            {faqs.map((faq) => <details key={faq.question} className="p-7 open:bg-muted/25"><summary className="cursor-pointer text-lg font-semibold">{faq.question}</summary><p className="mt-4 leading-8 text-muted-foreground">{faq.answer}</p></details>)}
-          </div>
-        </section>
-        <section className="border-t border-border px-6 py-20">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="text-3xl font-semibold tracking-[-0.045em]">Ihre Frage ist nicht dabei?</h2>
-            <p className="mx-auto mt-5 max-w-2xl leading-8 text-muted-foreground">Dann beschreiben Sie kurz Ihre Ausgangslage. Ein konkretes Problem ist für den Einstieg hilfreicher als eine fertige technische Lösung.</p>
-            <Button asChild size="lg" className="mt-7"><Link href="/#kontakt">Frage stellen<ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
-          </div>
-        </section>
-      </main>
-      <SiteFooter />
+        <Callout
+          title="Ihre Frage ist noch offen?"
+          text="Schildern Sie uns kurz, woran Sie gerade arbeiten und wo Sie Unterstützung brauchen."
+          label="Frage stellen"
+          href="/#kontakt"
+        />
+      </PageShell>
     </>
   );
 }

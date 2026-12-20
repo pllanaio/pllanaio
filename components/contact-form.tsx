@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
@@ -315,6 +315,9 @@ export function ContactForm({ home = false }: { home?: boolean }) {
   const radioClass = home ? "size-4 shrink-0 cursor-pointer accent-[#304ffe]" : "sr-only";
   const primaryButton = `inline-flex min-h-12 items-center justify-center rounded-full px-7 transition disabled:pointer-events-none disabled:opacity-50 ${home ? "cursor-pointer bg-[#304ffe] font-semibold text-white hover:bg-[#243ad1]" : "bg-foreground text-sm font-medium text-background shadow-premium hover:opacity-90"}`;
 
+  // A new selection after a completed inquiry starts another request.
+  if (status === "success" && selectedOffers.length) setStatus("idle");
+
   if (status === "success") {
     return (
       <section ref={successRef} id="angebotsanfrage" tabIndex={-1} className="mx-auto max-w-3xl scroll-mt-24 rounded-[2rem] border border-emerald-500/30 bg-emerald-500/8 p-8 text-left shadow-premium outline-none sm:p-12">
@@ -335,7 +338,11 @@ export function ContactForm({ home = false }: { home?: boolean }) {
         <p className="mx-auto mt-3 max-w-xl leading-7 text-muted-foreground">{t.intro}</p>
       </div>
 
-      {selectedOffers.length > 0 && <OfferSelectionSummary />}
+      {selectedOffers.length > 0 && (
+        <Suspense fallback={<div className="mt-8 min-h-80" aria-busy="true" />}>
+          <OfferSelectionSummary />
+        </Suspense>
+      )}
 
       <div className={home && !selectedOffers.length ? undefined : "mt-8"} aria-live="polite">
         <div className={home ? "font-semibold" : "flex items-center justify-between gap-4 text-sm text-muted-foreground"}>

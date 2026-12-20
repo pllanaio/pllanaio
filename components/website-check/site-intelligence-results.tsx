@@ -1,4 +1,5 @@
 import { Check, Code2, ShieldCheck, Sparkles } from "lucide-react";
+import { SectionLabel } from "@/components/interior";
 import type { IntelligenceItem, IntelligenceSection, SiteIntelligenceResult } from "@/lib/website-check/types";
 
 function statusIcon(status: IntelligenceItem["status"]) {
@@ -18,18 +19,19 @@ function scoreLabel(score: number | null) {
 
 function IntelligenceCard({ section }: { section: IntelligenceSection }) {
   return (
-    <details className="group overflow-hidden rounded-3xl border border-border bg-card/80 shadow-sm open:bg-card">
-      <summary className="flex cursor-pointer list-none items-start justify-between gap-5 p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:p-7">
+    <details className="check-analysis group">
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-6">
         <div className="min-w-0">
-          <h4 className="text-xl font-semibold tracking-[-0.03em]">{section.title}</h4>
+          <span className="text-xl font-semibold tracking-tight">{section.title}</span>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">{section.description}</p>
         </div>
-        <div className="shrink-0 text-right">
+        <div className="text-right">
           <div className="text-sm font-medium">{section.score === null ? "–" : `${section.score}/100`}</div>
           <div className="mt-1 text-xs text-muted-foreground">{scoreLabel(section.score)}</div>
         </div>
+        <span aria-hidden="true" className="page-index text-2xl motion-safe:transition-transform group-open:rotate-45">+</span>
       </summary>
-      <div className="border-t border-border px-6 pb-7 pt-2 sm:px-7">
+      <div className="border-t border-border pb-7 pt-2">
         <div className="divide-y divide-border">
           {section.items.map((entry, index) => (
             <div key={`${entry.label}-${index}`} className="grid gap-2 py-4 sm:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] sm:gap-6">
@@ -50,22 +52,23 @@ function IntelligenceCard({ section }: { section: IntelligenceSection }) {
   );
 }
 
-export function SiteIntelligenceResults({ intelligence }: { intelligence: SiteIntelligenceResult }) {
+export function SiteIntelligenceResults({ intelligence, standalone }: { intelligence: SiteIntelligenceResult; standalone: boolean }) {
+  const SectionTitle = standalone ? "h2" : "h3";
   return (
-    <section className="mt-8 rounded-[2.5rem] border border-border bg-background/80 p-6 shadow-premium backdrop-blur-xl sm:p-10 lg:p-14" aria-labelledby="site-intelligence-title">
+    <section className="mt-16" aria-labelledby="site-intelligence-title">
       <div className="max-w-4xl">
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">Erweiterte Website-Analyse</p>
-        <h3 id="site-intelligence-title" className="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">Alles, was öffentlich über die Website erkennbar ist</h3>
-        <p className="mt-5 text-lg leading-8 text-muted-foreground">Technologie, Hosting-Indikatoren, DNS, Sicherheit, SEO, AEO, GEO, Tracking, Rechtliches und weitere öffentlich sichtbare Signale.</p>
+        <SectionLabel>Erweiterte Website-Analyse</SectionLabel>
+        <SectionTitle id="site-intelligence-title" className="check-heading mt-4">Alles, was öffentlich über die Website erkennbar ist</SectionTitle>
+        <p className="page-copy">Technologie, Hosting-Indikatoren, DNS, Sicherheit, SEO, AEO, GEO, Tracking, Rechtliches und weitere öffentlich sichtbare Signale.</p>
       </div>
 
       {intelligence.notes.length > 0 && (
-        <div className="mt-8 rounded-2xl border border-amber-500/25 bg-amber-500/8 p-5 text-sm leading-6 text-amber-900 dark:text-amber-100">
+        <div className="mt-8 border-l-2 border-amber-500 pl-5 text-sm leading-6">
           {intelligence.notes.map((note) => <p key={note}>{note}</p>)}
         </div>
       )}
 
-      <div className="mt-8 grid gap-4 xl:grid-cols-2">
+      <div className="mt-8 divide-y divide-border border-y border-border">
         {intelligence.sections.map((entry) => <IntelligenceCard key={entry.key} section={entry} />)}
       </div>
     </section>
