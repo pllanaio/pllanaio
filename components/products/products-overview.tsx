@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero, PageShell } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
@@ -24,9 +23,9 @@ export function ProductsOverview() {
             Werkfolio
           </h2>
           <p className="page-copy">{copy.description}</p>
-          <Link className="home-action" href="/produkte/werkfolio" prefetch={false}>
+          <a className="home-action" href="/produkte/werkfolio">
             {copy.discover}<ArrowRight aria-hidden="true" />
-          </Link>
+          </a>
         </div>
         <figure>
           <div className="product-devices">

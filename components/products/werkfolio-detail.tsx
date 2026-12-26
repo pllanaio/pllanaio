@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { NorthEast } from "@/components/home/icons";
 import { PageShell, SectionLabel } from "@/components/interior";
@@ -30,9 +29,9 @@ export function WerkfolioDetail() {
       <section className="page-dark werkfolio-hero">
         <div className="home-width">
           <div className="page-message">
-            <Link href="/produkte" className="product-back" prefetch={false}>
+            <a href="/produkte" className="product-back">
               <ArrowLeft aria-hidden="true" />{t.products}
-            </Link>
+            </a>
             <h1>Werkfolio</h1>
             <p className="page-intro">{copy.intro}</p>
             <div className="page-actions">

@@ -59,7 +59,7 @@ function Services() {
           </div>
         </div>
         <p className="home-product">
-          {copy.werkfolio[0]} <Link href="/produkte/werkfolio" prefetch={false}>{copy.werkfolio[1]}</Link> {copy.werkfolio[2]}
+          {copy.werkfolio[0]} <a href="/produkte/werkfolio">{copy.werkfolio[1]}</a> {copy.werkfolio[2]}
         </p>
         <Link href="/leistungen" prefetch={false} className="home-action home-outline">{copy.allServices}<NorthEast /></Link>
       </div>
