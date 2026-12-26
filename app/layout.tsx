@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { homeDescription, homeTitle } from "@/lib/home-structured-data";
+import { socialLinks } from "@/lib/site-content";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CookieBanner } from "@/components/cookie-banner";
@@ -22,55 +24,25 @@ const businessDescription =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Strategische Digitalisierung & IT | Leon Pllana IT-Solutions",
+    default: homeTitle,
     template: "%s | Leon Pllana IT-Solutions",
   },
-  description:
-    "Strategische Digitalisierung von Prozessen und IT: Microsoft 365, Automatisierung, Cloud, Security, Software und Schnittstellen aus einer Hand.",
+  description: homeDescription,
   applicationName: businessName,
   manifest: "/manifest.webmanifest",
   authors: [{ name: "Leon Pllana", url: siteUrl }],
   creator: businessName,
   publisher: businessName,
   category: "Technology Consulting",
-  keywords: [
-    "Leon Pllana IT-Solutions",
-    "Digitalisierungsberatung Fürstenfeldbruck",
-    "IT-Beratung München",
-    "Digitalisierung Mittelstand",
-    "strategischer Digitalisierungspartner",
-    "IT-Strategie",
-    "Prozessoptimierung",
-    "Automatisierung",
-    "Microsoft 365 Beratung",
-    "Cloud Beratung",
-    "Cyber Security Beratung",
-    "KI im Unternehmen",
-    "Digital Workplace",
-    "Softwareentwicklung",
-    "API Integration",
-    "Fürstenfeldbruck",
-    "München",
-    "Bayern",
-  ],
-  alternates: {
-    canonical: siteUrl,
-    languages: {
-      de: siteUrl,
-      en: `${siteUrl}/?lang=en`,
-      sq: `${siteUrl}/?lang=sq`,
-      "x-default": siteUrl,
-    },
-  },
+  alternates: { canonical: siteUrl },
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",
     apple: "/logo.png",
   },
   openGraph: {
-    title: "Strategische Digitalisierung | Leon Pllana IT-Solutions",
-    description:
-      "Prozesse vereinfachen, Systeme verbinden und digitale Lösungen nachhaltig umsetzen – von Microsoft 365 bis Automatisierung, Cloud, Security und Software.",
+    title: homeTitle,
+    description: homeDescription,
     url: siteUrl,
     siteName: businessName,
     locale: "de_DE",
@@ -86,9 +58,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ihre IT sollte Probleme lösen – nicht neue schaffen. | Leon Pllana IT-Solutions",
-    description:
-      "Digitalisierung und IT: Prozessoptimierung, Microsoft 365, Automatisierung, Cloud, Security und Software aus einer Hand.",
+    title: homeTitle,
+    description: homeDescription,
     images: ["/og-image.png"],
   },
   robots: {
@@ -112,7 +83,7 @@ const personSchema = {
   url: siteUrl,
   email: "info@pllana.io",
   worksFor: { "@id": `${siteUrl}/#organization` },
-  sameAs: ["https://www.linkedin.com/in/leon-pllana/", "https://instagram.com/pllanaio"],
+  sameAs: ["https://www.linkedin.com/in/leon-pllana/"],
   knowsAbout: [
     "Unternehmensberatung",
     "Digitalisierungsstrategie",
@@ -158,12 +129,22 @@ const organizationSchema = {
     },
   ],
   areaServed: ["Deutschland", "Bayern", "München", "Fürstenfeldbruck", "Österreich", "Schweiz", "Europa"],
-  sameAs: ["https://instagram.com/pllanaio", "https://www.linkedin.com/in/leon-pllana/"],
+  sameAs: [socialLinks.linkedin, socialLinks.instagram, socialLinks.tiktok],
+};
+
+const websiteSchema = {
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  url: siteUrl,
+  name: businessName,
+  alternateName: "pllana.io",
+  publisher: { "@id": `${siteUrl}/#organization` },
+  inLanguage: ["de-DE", "en", "sq"],
 };
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [personSchema, organizationSchema],
+  "@graph": [personSchema, organizationSchema, websiteSchema],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

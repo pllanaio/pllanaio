@@ -5,7 +5,7 @@ import { Instagram, Linkedin, MessageCircle, Music2 } from "lucide-react";
 import { CookieSettingsButton } from "@/components/cookie-banner";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useLocale } from "@/components/locale-provider";
-import { socialLinks } from "@/lib/site-content";
+import { socialLinks, werkfolioUrls } from "@/lib/site-content";
 
 const footerHeadings = {
   de: { settings: "Einstellungen", topics: "Themen", legal: "Rechtliches", social: "Direkt Kontakt aufnehmen" },
@@ -90,6 +90,7 @@ export function SiteFooter() {
               {pageLabels[locale].map(([label, href]) => (
                 <Link key={href} href={href} prefetch={false} className={linkClass}>{label}</Link>
               ))}
+              <a href={werkfolioUrls[locale]} className={linkClass}>Werkfolio</a>
               <Link href="/website-check" prefetch={false} className={linkClass}>{t.websiteCheck.footer}</Link>
             </div>
           </nav>

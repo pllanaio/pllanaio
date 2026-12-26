@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
+import { legalMetadata } from "@/lib/legal-metadata";
 import { LocalizedLegalPage } from "@/components/localized-legal-page";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/agb" },
-  title: "AGB",
-  description: "Allgemeine Geschäftsbedingungen von Leon Pllana IT-Solutions.",
-};
+export const metadata = legalMetadata("/agb", "AGB", "Allgemeine Geschäftsbedingungen von Leon Pllana IT-Solutions.");
 
 const deSections = [
   ["geltungsbereich", "Geltungsbereich", "Diese Allgemeinen Geschäftsbedingungen gelten für Leistungen von Leon Pllana IT-Solutions gegenüber Unternehmen, Selbstständigen, Freiberuflern und sonstigen geschäftlichen Auftraggebern. Abweichende Bedingungen des Auftraggebers gelten nur, wenn sie ausdrücklich schriftlich bestätigt wurden. Individuelle Vereinbarungen, Angebote oder Projektverträge haben Vorrang vor diesen Bedingungen."],

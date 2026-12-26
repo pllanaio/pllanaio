@@ -9,15 +9,7 @@ const pageDescription = "Prüfen Sie kostenlos Performance, SEO, Barrierefreihei
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
   description: pageDescription,
-  alternates: {
-    canonical: pageUrl,
-    languages: {
-      de: pageUrl,
-      en: `${pageUrl}?lang=en`,
-      sq: `${pageUrl}?lang=sq`,
-      "x-default": pageUrl,
-    },
-  },
+  alternates: { canonical: pageUrl },
   openGraph: {
     title: pageTitle,
     description: pageDescription,
@@ -38,7 +30,7 @@ const pageSchema = {
   url: pageUrl,
   description: pageDescription,
   inLanguage: ["de-DE", "en", "sq"],
-  isPartOf: { "@type": "WebSite", name: "Leon Pllana IT-Solutions", url: siteUrl },
+  isPartOf: { "@id": `${siteUrl}/#website` },
   mainEntity: {
     "@type": "WebApplication",
     name: "Kostenloser Website-Check",

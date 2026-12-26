@@ -3,6 +3,12 @@ import { Code2, Layers3, Network, ShieldCheck, Sparkles, Workflow } from "lucide
 
 export const contactEmail = "info@pllana.io";
 
+export const werkfolioUrls = {
+  de: "https://werkfolio.pllana.io/",
+  en: "https://werkfolio.pllana.io/en/",
+  sq: "https://werkfolio.pllana.io/sq/",
+} as const;
+
 export const socialLinks = {
   instagram: "https://instagram.com/pllanaio",
   tiktok: "https://www.tiktok.com/@pllanaio",

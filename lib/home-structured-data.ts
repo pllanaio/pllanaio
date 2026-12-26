@@ -1,7 +1,9 @@
+import { werkfolioUrls } from "./site-content";
+
 const siteUrl = "https://pllana.io";
-const founderId = `${siteUrl}/#leon-pllana`;
-const businessDescription =
-  "Leon Pllana IT-Solutions ist ein strategischer Digitalisierungspartner aus Fürstenfeldbruck bei München. Das Unternehmen unterstützt B2B-Kunden bei Digitalisierungsberatung, Prozessoptimierung, IT-Strategie, Microsoft 365, Cloud, Cyber Security, Automatisierung, Softwareentwicklung, API-Integration und KI. Technologie folgt dabei immer dem Prozess.";
+export const homeTitle = "IT-Beratung & Digitalisierung | Leon Pllana IT-Solutions";
+export const homeDescription =
+  "IT-Beratung für Unternehmen in Fürstenfeldbruck und München. Wir betreuen Microsoft 365, verbinden Ihre Software und automatisieren wiederkehrende Aufgaben.";
 
 const offerCatalogSchema = {
   "@type": "OfferCatalog",
@@ -40,17 +42,21 @@ const webPageSchema = {
   "@type": "WebPage",
   "@id": `${siteUrl}/#webpage`,
   url: siteUrl,
-  name: "Leon Pllana IT-Solutions | Strategischer Digitalisierungspartner",
-  headline: "Innovation in every Step.",
-  description: businessDescription,
+  name: homeTitle,
+  headline: "Digitale Systeme. Klare Prozesse.",
+  description: homeDescription,
   inLanguage: ["de-DE", "en", "sq"],
+  isPartOf: { "@id": `${siteUrl}/#website` },
   about: { "@id": `${siteUrl}/#organization` },
   mainEntity: { "@id": `${siteUrl}/#service` },
-  primaryImageOfPage: `${siteUrl}/og-image.png`,
-  reviewedBy: { "@id": founderId },
-  speakable: {
-    "@type": "SpeakableSpecification",
-    cssSelector: ["h1", "#aeo-summary", "#ai-seo"],
+  primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}/og-image.png` },
+  mentions: {
+    "@type": "SoftwareApplication",
+    name: "Werkfolio",
+    url: werkfolioUrls.de,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    provider: { "@id": `${siteUrl}/#organization` },
   },
 };
 
