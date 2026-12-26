@@ -73,7 +73,7 @@ async function postWebhook(url: string | undefined, payload: unknown) {
       cache: "no-store",
     });
     if (!response.ok) console.error("Website check webhook failed", response.status);
-  } catch (error) {
+  } catch {
     console.error("Website check webhook request failed");
   } finally {
     clearTimeout(timeout);

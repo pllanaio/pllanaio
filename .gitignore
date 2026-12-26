@@ -1,3 +1,5 @@
 node_modules
 .next\dev
 .next
+.test-dist/
+*.tsbuildinfo

@@ -237,7 +237,10 @@
 
 /* Each glass layer lights up as its corresponding service passes through the viewport. */
 .home-services, .home-check { color: white; background: var(--night); padding-block: var(--section-pad); }
-.home-services > div > :is(.service-heading,.home-action) { margin-left: 50%; }
+.home-services > div > :is(.service-heading,.home-action,.home-product) { margin-left: 50%; }
+.home-product { max-width: 32em; margin-bottom: 1.5em; font-size: clamp(16px, 1.17vw, 20px); color: #c0c6d9; text-wrap: pretty; }
+.home-product a { color: white; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.home-product a:hover { color: #a7b9ff; }
 .service-heading h2 { font-size: clamp(40px, 4vw, 69px); }
 .service-story { position: relative; margin-block: 1.6vw 3.4vw; --phase: .5; }
 .service-visual { position: absolute; inset: -11vw 55% -5vw 0; }
@@ -390,7 +393,7 @@
   .home-clients a:first-child { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
   .home-clients h2 { margin: 0; font-size: 20px; }
   .home-clients img { height: clamp(80px, 17vw, 128px); }
-  .home-services > div > :is(.service-heading,.home-action), .service-list { margin-left: 0; }
+  .home-services > div > :is(.service-heading,.home-action,.home-product), .service-list { margin-left: 0; }
   .service-story { margin: 26px 0 36px; }
   @media (min-height: 680px) and (prefers-reduced-motion: no-preference) {
     .service-story .service-visual {

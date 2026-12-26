@@ -4,16 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/locale-provider";
-import { hasAnalyticsConsent } from "@/lib/tracking";
+import { CONSENT_KEY, hasAnalyticsConsent, readChoice, saveChoice, type Consent } from "@/lib/tracking";
 
-type Consent = "accepted" | "declined";
-
-const CONSENT_KEY = "pllana-cookie-consent";
 const choiceStyle = "min-h-11 rounded-full border border-foreground/30 px-5 text-sm font-medium hover:border-foreground focus-visible:border-foreground";
 const explanations = {
-  de: ["Erforderlich für Sicherheit, Sprache und Grundfunktionen.", "Hilft uns, die Nutzung anonymisiert auszuwerten und die Website zu verbessern."],
-  en: ["Required for security, language and basic functions.", "Helps us analyse anonymous usage data and improve the website."],
-  sq: ["Nevojiten për sigurinë, gjuhën dhe funksionet bazë.", "Na ndihmojnë të analizojmë të dhënat anonime të përdorimit dhe të përmirësojmë faqen."],
+  de: ["Erforderlich für Sicherheit, Sprache und Grundfunktionen.", "Hilft uns, die Nutzung mit pseudonymen Kennungen auszuwerten und die Website zu verbessern."],
+  en: ["Required for security, language and basic functions.", "Helps us analyse usage data using pseudonymous identifiers and improve the website."],
+  sq: ["Nevojiten për sigurinë, gjuhën dhe funksionet bazë.", "Na ndihmojnë të analizojmë përdorimin me identifikues pseudonimë dhe të përmirësojmë faqen."],
 };
 
 export function CookieBanner({ home = false }: { home?: boolean }) {
@@ -38,10 +35,10 @@ function ConsentPanel() {
   }, [visible, settingsOpen, reopened]);
 
   useEffect(() => {
-    const current = window.localStorage.getItem(CONSENT_KEY);
+    const current = readChoice();
     let timer: number | undefined;
 
-    if (current !== "accepted" && current !== "declined") {
+    if (!current) {
       timer = window.setTimeout(() => setVisible(true), 0);
     }
 
@@ -54,16 +51,23 @@ function ConsentPanel() {
       setAnalytics(hasAnalyticsConsent());
     };
 
+    const sync = (event: StorageEvent) => {
+      if (event.key !== CONSENT_KEY && event.key !== null) return;
+      window.clearTimeout(timer);
+      setAnalytics(hasAnalyticsConsent());
+      setVisible(!readChoice());
+    };
+    window.addEventListener("storage", sync);
     window.addEventListener("pllana-open-cookie-settings", openSettings);
     return () => {
       if (timer) window.clearTimeout(timer);
+      window.removeEventListener("storage", sync);
       window.removeEventListener("pllana-open-cookie-settings", openSettings);
     };
   }, []);
 
   function saveConsent(value: Consent) {
-    window.localStorage.setItem(CONSENT_KEY, value);
-    window.dispatchEvent(new CustomEvent("pllana-cookie-consent", { detail: value }));
+    saveChoice(value);
     setVisible(false);
     triggerRef.current?.focus();
   }
