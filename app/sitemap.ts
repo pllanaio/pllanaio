@@ -18,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...getServiceSitemapEntries(),
     ...[
+      "produkte",
+      "produkte/werkfolio",
       "pakete",
       "strategische-digitalisierung",
       "kompetenzen",

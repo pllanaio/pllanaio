@@ -1,57 +1,19 @@
 import type { Metadata, MetadataRoute } from "next";
+import { breadcrumbs, pageMetadata } from "../page-seo";
 import { serviceLinks } from "./catalog";
 import type { ServicePage } from "./types";
 
 const siteUrl = "https://pllana.io";
-const businessName = "Leon Pllana IT-Solutions";
 const overviewUrl = `${siteUrl}/leistungen`;
 const organizationId = `${siteUrl}/#organization`;
 const overviewTitle = "IT-Leistungen für KMU in München und Umgebung";
 const overviewDescription =
   "Website-Erstellung und Wartung, Microsoft 365 mit Intune, Cloud-Betreuung und individuelle Software: IT-Leistungen für KMU in München und 50 km Umland.";
 
-function pageMetadata(title: string, description: string, url: string): Metadata {
-  const fullTitle = `${title} | ${businessName}`;
-
-  return {
-    title: { absolute: fullTitle },
-    description,
-    // The locale switch is client-side. These pages have one indexable German URL.
-    alternates: { canonical: url, languages: {} },
-    openGraph: {
-      title: fullTitle,
-      description,
-      url,
-      siteName: businessName,
-      locale: "de_DE",
-      type: "website",
-      images: [{ url: `${siteUrl}/og-image.png`, width: 1200, height: 630, alt: businessName }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: fullTitle,
-      description,
-      images: [`${siteUrl}/og-image.png`],
-    },
-  };
-}
-
 export const servicesOverviewMetadata = pageMetadata(overviewTitle, overviewDescription, overviewUrl);
 
 export function getServiceMetadata(service: ServicePage): Metadata {
   return pageMetadata(service.copy.de.seoTitle, service.copy.de.seoDescription, `${siteUrl}${service.href}`);
-}
-
-function breadcrumbs(items: readonly { name: string; url: string }[]) {
-  return {
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  };
 }
 
 export function getServiceStructuredData(service: ServicePage) {
@@ -154,6 +116,4 @@ export function getServiceSitemapEntries(): MetadataRoute.Sitemap {
   ];
 }
 
-export function serializeJsonLd(value: unknown): string {
-  return JSON.stringify(value).replace(/</g, "\\u003c");
-}
+export { serializeJsonLd } from "../page-seo";

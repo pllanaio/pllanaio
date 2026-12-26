@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { type ComponentProps, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,6 +12,14 @@ import { serviceLinks } from "@/lib/services/catalog";
 const linkClass = "rounded-lg text-sm text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-[current=page]:text-foreground";
 const iconButtonClass = "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
+// Enter the product section as a document. GA4 already measures history changes
+// in this stream, so client routing would double count the new pages.
+function MenuLink({ href, ...props }: ComponentProps<"a"> & { href: string }) {
+  return href === "/produkte"
+    ? <a href={href} {...props} />
+    : <Link prefetch={false} href={href} {...props} />;
+}
+
 export function SiteHeader() {
   const { t, locale } = useLocale();
   const pathname = usePathname();
@@ -19,6 +27,7 @@ export function SiteHeader() {
   const servicesHref = home ? "#leistungen" : "/leistungen";
   const items = [
     { href: servicesHref, label: t.nav[0] },
+    { href: "/produkte", label: t.products },
     { href: "/referenzen", label: t.nav[1] },
     { href: "/ueber-uns", label: { de: "Über uns", en: "About us", sq: "Rreth nesh" }[locale] },
     { href: "/website-check", label: t.nav[2] },
@@ -90,9 +99,9 @@ export function SiteHeader() {
           <ul className="flex items-center gap-4">
             {items.map((item) => (
               <li key={item.href} className={item.href === servicesHref ? "relative flex items-center" : undefined}>
-                <Link prefetch={false} href={item.href} onClick={closeNavigation} aria-current={current(item.href)} className={linkClass}>
+                <MenuLink href={item.href} onClick={closeNavigation} aria-current={current(item.href)} className={linkClass}>
                   {item.label}
-                </Link>
+                </MenuLink>
                 {item.href === servicesHref ? (
                   <>
                     <button
@@ -148,9 +157,9 @@ export function SiteHeader() {
         <ul className="mx-auto max-w-7xl space-y-1">
           {items.map((item) => (
             <li key={item.href}>
-              <Link prefetch={false} href={item.href} onClick={closeNavigation} aria-current={current(item.href)} className={`${linkClass} block px-3 py-3 hover:bg-muted`}>
+              <MenuLink href={item.href} onClick={closeNavigation} aria-current={current(item.href)} className={`${linkClass} block px-3 py-3 hover:bg-muted`}>
                 {item.label}
-              </Link>
+              </MenuLink>
               {item.href === servicesHref ? (
                 <ul aria-label={t.navigation.serviceList} className="mb-2 ml-3 border-l border-border pl-2">
                   {services.map((service) => (
