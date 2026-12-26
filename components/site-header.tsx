@@ -19,6 +19,7 @@ export function SiteHeader() {
   const servicesHref = home ? "#leistungen" : "/leistungen";
   const items = [
     { href: servicesHref, label: t.nav[0] },
+    { href: "/produkte", label: t.products },
     { href: "/referenzen", label: t.nav[1] },
     { href: "/ueber-uns", label: { de: "Über uns", en: "About us", sq: "Rreth nesh" }[locale] },
     { href: "/website-check", label: t.nav[2] },

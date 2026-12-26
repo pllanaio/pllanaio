@@ -112,7 +112,7 @@
 .home-brand > span:first-child { overflow: hidden; isolation: isolate; background: var(--night); width: 1.55em; height: 1.77em; }
 .home-brand img { max-width: none; width: 3.25em; margin: -.75em 0 0 -.86em; mix-blend-mode: screen; }
 .home-brand small { display: block; font-size: .41em; font-weight: 470; letter-spacing: .33em; margin-top: .42em; text-transform: uppercase; }
-.home-header > div nav > ul { gap: clamp(24px, 2.8vw, 47px); }
+.home-header > div nav > ul { gap: clamp(18px, 6vw - 46px, 47px); }
 .home-header > div nav > ul > li > a { font-size: clamp(14px, 1.06vw, 18px); font-weight: 480; letter-spacing: -.012em; }
 .home-header > div nav > ul > li > a:hover { color: #a4baff; }
 .home-header > div nav > ul > li > button { margin: 0 0 0 -2px; }

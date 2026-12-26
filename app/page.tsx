@@ -10,7 +10,7 @@ import { NorthEast, Refresh, Search, Team } from "@/components/home/icons";
 import { ScrollMotion } from "@/components/home/scroll-motion";
 import { useLocale } from "@/components/locale-provider";
 import { homeStructuredData } from "@/lib/home-structured-data";
-import { contactEmail, partnerCompanies, werkfolioUrls } from "@/lib/site-content";
+import { contactEmail, partnerCompanies } from "@/lib/site-content";
 
 function References() {
   const { locale, t } = useLocale();
@@ -59,7 +59,7 @@ function Services() {
           </div>
         </div>
         <p className="home-product">
-          {copy.werkfolio[0]} <a href={werkfolioUrls[locale]}>{copy.werkfolio[1]}</a> {copy.werkfolio[2]}
+          {copy.werkfolio[0]} <Link href="/produkte/werkfolio" prefetch={false}>{copy.werkfolio[1]}</Link> {copy.werkfolio[2]}
         </p>
         <Link href="/leistungen" prefetch={false} className="home-action home-outline">{copy.allServices}<NorthEast /></Link>
       </div>

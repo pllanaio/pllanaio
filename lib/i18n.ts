@@ -10,6 +10,7 @@ export const defaultLocale: Locale = "de";
 
 export const dictionary = {
   de: {
+    products: "Produkte",
     nav: ["Leistungen", "Referenzen", "Website-Check", "Kontakt"],
     navigation: { main: "Hauptnavigation", footer: "Weitere Seiten", open: "Menü öffnen", close: "Menü schließen", services: "Leistungen anzeigen", serviceList: "Leistungsseiten" },
     headerCta: "Gespräch starten",
@@ -58,6 +59,7 @@ export const dictionary = {
     },
   },
   en: {
+    products: "Products",
     nav: ["Services", "References", "Website check", "Contact"],
     navigation: { main: "Main navigation", footer: "More pages", open: "Open menu", close: "Close menu", services: "Show services", serviceList: "Service pages" },
     headerCta: "Start a conversation",
@@ -106,6 +108,7 @@ export const dictionary = {
     },
   },
   sq: {
+    products: "Produktet",
     nav: ["Shërbimet", "Referencat", "Kontrolli i faqes", "Kontakt"],
     navigation: { main: "Navigimi kryesor", footer: "Faqe të tjera", open: "Hap menynë", close: "Mbyll menynë", services: "Shfaq shërbimet", serviceList: "Faqet e shërbimeve" },
     headerCta: "Fillo bisedën",

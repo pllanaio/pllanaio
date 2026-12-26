@@ -90,6 +90,7 @@ export function SiteFooter() {
               {pageLabels[locale].map(([label, href]) => (
                 <Link key={href} href={href} prefetch={false} className={linkClass}>{label}</Link>
               ))}
+              <Link href="/produkte" prefetch={false} className={linkClass}>{t.products}</Link>
               <a href={werkfolioUrls[locale]} className={linkClass}>Werkfolio</a>
               <Link href="/website-check" prefetch={false} className={linkClass}>{t.websiteCheck.footer}</Link>
             </div>
