@@ -31,7 +31,7 @@ export default async function ConfirmMarketingPage({ searchParams }: { searchPar
         {!invalid && (
           <form action="/api/website-check/confirm-marketing" method="post" className="mt-8">
             <button type="submit" className="home-action py-3">E-Mail-Adresse verbindlich bestätigen <NorthEast /></button>
-            <p className="mt-5 max-w-xl text-sm leading-6 text-slate-300">Erst nach dieser bewussten Bestätigung wird Ihre Einwilligung als abgeschlossen behandelt.</p>
+            <p className="mt-5 max-w-xl text-sm leading-6 text-muted-foreground">Erst nach dieser bewussten Bestätigung wird Ihre Einwilligung als abgeschlossen behandelt.</p>
           </form>
         )}
         <div className="mt-8 flex flex-wrap gap-6 text-sm underline underline-offset-4">

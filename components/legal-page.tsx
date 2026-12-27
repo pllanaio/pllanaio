@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -66,9 +66,7 @@ export function LegalPage({ content, initialLocale }: { content: Record<Locale, 
           <p className="home-label">{chrome.contents}</p>
           <button type="button" aria-expanded={expanded} aria-controls="legal-index" onClick={() => setExpanded(!expanded)}>
             <span className="home-label">{chrome.contents}</span>
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="m6 9 6 6 6-6" />
-            </svg>
+            <ChevronDown aria-hidden="true" size={22} strokeWidth="var(--icon-medium)" />
           </button>
           <ol id="legal-index">
             {sections.map(({ id, title }, index) => (

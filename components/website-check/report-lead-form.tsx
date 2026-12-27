@@ -206,7 +206,7 @@ export function ReportLeadForm({
           <h2 ref={titleRef} tabIndex={-1} id={`${formId}-title`} className="page-title scroll-mt-32">{t.title}</h2>
           <p className="page-copy">{t.intro}</p>
           <div className="mt-8 border-t border-border pt-5">
-            <p className="flex items-center gap-2 text-sm"><LockKeyhole className="size-4" />{t.analysed}</p>
+            <p className="flex items-center gap-2 text-sm"><LockKeyhole className="size-4" strokeWidth="var(--icon-normal)" />{t.analysed}</p>
             <p className="mt-2 break-all text-lg font-semibold">{preview.normalizedUrl}</p>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">{t.locked}</p>
           </div>
@@ -215,11 +215,11 @@ export function ReportLeadForm({
 
         <form onSubmit={submit} aria-describedby={`${formId}-privacy`}>
           <div className="grid gap-5 sm:grid-cols-2">
-            <label className="text-sm font-medium">{t.first} *<input name="firstName" autoComplete="given-name" required maxLength={80} className="check-input" /></label>
-            <label className="text-sm font-medium">{t.last} <span className="font-normal text-muted-foreground">{t.optional}</span><input name="lastName" autoComplete="family-name" maxLength={80} className="check-input" /></label>
-            <label className="text-sm font-medium sm:col-span-2">{t.company} *<input name="company" autoComplete="organization" required maxLength={120} className="check-input" /></label>
-            <label className="text-sm font-medium sm:col-span-2">{t.email} *<input name="email" type="email" inputMode="email" autoComplete="email" required maxLength={254} className="check-input" /></label>
-            <label className="text-sm font-medium sm:col-span-2">{t.phone} <span className="font-normal text-muted-foreground">{t.optional}</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={30} className="check-input" /></label>
+            <label className="text-sm font-medium">{t.first} *<input name="firstName" autoComplete="given-name" required maxLength={80} className="check-input form-field" /></label>
+            <label className="text-sm font-medium">{t.last} <span className="font-normal text-muted-foreground">{t.optional}</span><input name="lastName" autoComplete="family-name" maxLength={80} className="check-input form-field" /></label>
+            <label className="text-sm font-medium sm:col-span-2">{t.company} *<input name="company" autoComplete="organization" required maxLength={120} className="check-input form-field" /></label>
+            <label className="text-sm font-medium sm:col-span-2">{t.email} *<input name="email" type="email" inputMode="email" autoComplete="email" required maxLength={254} className="check-input form-field" /></label>
+            <label className="text-sm font-medium sm:col-span-2">{t.phone} <span className="font-normal text-muted-foreground">{t.optional}</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={30} className="check-input form-field" /></label>
           </div>
 
           <label className="hidden" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
@@ -232,7 +232,7 @@ export function ReportLeadForm({
                 setMarketingConsent(event.target.checked);
                 if (event.target.checked) trackWebsiteCheckEvent({ event: "marketing_opt_in_selected", domain: preview.domain, strategy: preview.strategy });
               }}
-              className="mt-1 size-5 shrink-0 accent-[#234bff]"
+              className="mt-1 size-5 shrink-0 accent-[var(--cobalt)]"
             />
             <span>{t.marketingA} <Link href="/datenschutz" className="underline underline-offset-4 hover:text-foreground">{t.privacyLink}</Link>.</span>
           </label>
@@ -240,12 +240,12 @@ export function ReportLeadForm({
           <TurnstileField onToken={setTurnstileToken} ariaLabel={t.security} />
 
           <div className="mt-7">
-            <button type="submit" disabled={status === "sending"} className="home-action check-cta disabled:opacity-60">
+            <button type="submit" disabled={status === "sending"} className="home-action check-cta form-action">
               {status === "sending" ? t.sending : t.submit}
               {status !== "sending" && <NorthEast />}
             </button>
             <div className="min-h-7 pt-3 text-sm" aria-live="polite">
-              {status === "error" && <p className="text-red-700 dark:text-red-300">{error}</p>}
+              {status === "error" && <p className="status-error">{error}</p>}
             </div>
           </div>
         </form>
@@ -260,7 +260,7 @@ export function WebsiteCheckSuccess({ marketingConfirmationSent }: { marketingCo
 
   return (
     <section className="mt-16 border-t border-border pt-10">
-      <h3 className="check-heading flex items-center gap-3"><Check className="size-7 shrink-0 text-emerald-700 dark:text-emerald-300" />{t.successTitle}</h3>
+      <h3 className="check-heading flex items-center gap-3"><Check className="size-7 shrink-0 status-success" strokeWidth="var(--icon-strong)" />{t.successTitle}</h3>
       <p className="page-copy">{t.successText}</p>
       {marketingConfirmationSent && <p className="page-copy">{t.confirmation}</p>}
       <Link href="/#kontakt" prefetch={false} onClick={() => trackWebsiteCheckEvent({ event: "consultation_cta_clicked" })} className="home-action check-cta mt-8">

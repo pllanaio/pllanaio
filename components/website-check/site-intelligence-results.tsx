@@ -1,13 +1,11 @@
 import { Check, Code2, ShieldCheck, Sparkles } from "lucide-react";
+import { DisclosureIcon } from "@/components/home/icons";
 import { SectionLabel } from "@/components/interior";
 import type { IntelligenceItem, IntelligenceSection, SiteIntelligenceResult } from "@/lib/website-check/types";
 
 function statusIcon(status: IntelligenceItem["status"]) {
-  if (status === "good") return <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-300" aria-hidden="true" />;
-  if (status === "warning") return <Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-300" aria-hidden="true" />;
-  if (status === "critical") return <ShieldCheck className="h-4 w-4 text-red-600 dark:text-red-300" aria-hidden="true" />;
-  if (status === "unknown") return <Code2 className="h-4 w-4 text-muted-foreground" aria-hidden="true" />;
-  return <Sparkles className="h-4 w-4 text-sky-600 dark:text-sky-300" aria-hidden="true" />;
+  const Icon = { good: Check, warning: Sparkles, critical: ShieldCheck, unknown: Code2, info: Sparkles }[status];
+  return <Icon className="size-4" aria-hidden="true" />;
 }
 
 function scoreLabel(score: number | null) {
@@ -19,7 +17,7 @@ function scoreLabel(score: number | null) {
 
 function IntelligenceCard({ section }: { section: IntelligenceSection }) {
   return (
-    <details className="check-analysis group">
+    <details className="check-analysis">
       <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-6">
         <div className="min-w-0">
           <span className="text-xl font-semibold tracking-tight">{section.title}</span>
@@ -29,19 +27,19 @@ function IntelligenceCard({ section }: { section: IntelligenceSection }) {
           <div className="text-sm font-medium">{section.score === null ? "–" : `${section.score}/100`}</div>
           <div className="mt-1 text-xs text-muted-foreground">{scoreLabel(section.score)}</div>
         </div>
-        <span aria-hidden="true" className="page-index text-2xl motion-safe:transition-transform group-open:rotate-45">+</span>
+        <DisclosureIcon className="page-index" />
       </summary>
       <div className="border-t border-border pb-7 pt-2">
         <div className="divide-y divide-border">
           {section.items.map((entry, index) => (
             <div key={`${entry.label}-${index}`} className="grid gap-2 py-4 sm:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] sm:gap-6">
               <div className="flex items-start gap-2 text-sm font-medium">
-                <span className="mt-0.5">{statusIcon(entry.status)}</span>
+                <span className="mt-0.5 shrink-0" data-rating={entry.status}>{statusIcon(entry.status)}</span>
                 <span>{entry.label}</span>
               </div>
               <div className="min-w-0 text-sm leading-6 text-muted-foreground">
                 <p className="break-words">{entry.value}</p>
-                {entry.evidence && <p className="mt-1 break-words text-xs opacity-80">Nachweis: {entry.evidence}</p>}
+                {entry.evidence && <p className="mt-1 break-words text-xs">Nachweis: {entry.evidence}</p>}
               </div>
             </div>
           ))}
@@ -63,7 +61,7 @@ export function SiteIntelligenceResults({ intelligence, standalone }: { intellig
       </div>
 
       {intelligence.notes.length > 0 && (
-        <div className="mt-8 border-l-2 border-amber-500 pl-5 text-sm leading-6">
+        <div className="mt-8 border-l-2 border-[var(--status-warning)] pl-5 text-sm leading-6">
           {intelligence.notes.map((note) => <p key={note}>{note}</p>)}
         </div>
       )}

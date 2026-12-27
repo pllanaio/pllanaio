@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { NorthEast } from "@/components/home/icons";
+import { DisclosureIcon, NorthEast } from "@/components/home/icons";
 import { Accordion, PageHero, PageShell, SectionLabel } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
 import { ServicePackageCard, ServiceTerms } from "@/components/service-packages";
@@ -86,11 +86,11 @@ export function ServiceDetailContent({ service }: { service: ServicePage }) {
       <section id="leistungsumfang" className="page-section page-dark">
         <div className="home-width service-columns">
           <h2 className="page-title">{copy.deliverablesTitle}</h2>
-          <div className="divide-y divide-white/25 border-y border-white/25">
+          <div className="divide-y divide-border border-y border-border">
             {copy.deliverables.map((item) => (
               <article key={item.title} className="py-7">
                 <h3 className="service-subtitle">{item.title}</h3>
-                <p className="mt-3 leading-7 text-white/80">{item.text}</p>
+                <p className="mt-3 leading-7 text-muted-foreground">{item.text}</p>
               </article>
             ))}
           </div>
@@ -104,7 +104,7 @@ export function ServiceDetailContent({ service }: { service: ServicePage }) {
         <ServicePackageCard packageId={packageId} showDetailLink={false} />
         {packageId !== "individual" && (
           <details className="offer-terms">
-            <summary>{ui.conditions}</summary>
+            <summary>{ui.conditions}<DisclosureIcon /></summary>
             <ServiceTerms />
           </details>
         )}
@@ -126,11 +126,11 @@ export function ServiceDetailContent({ service }: { service: ServicePage }) {
           </div>
           <div>
             <h2 className="service-subtitle">{ui.related}</h2>
-            <ul className="mt-6 divide-y divide-white/25 border-y border-white/25">
+            <ul className="mt-6 divide-y divide-border border-y border-border">
               {serviceLinks.filter((item) => item.slug !== service.slug).map((item) => (
                 <li key={item.slug}>
-                  <Link prefetch={false} href={item.href} className="flex items-center justify-between py-4 text-xl font-medium hover:text-[#a7b9ff]">
-                    {item.name}<NorthEast />
+                  <Link prefetch={false} href={item.href} className="flex items-center justify-between py-4 text-xl font-medium hover:text-[var(--cobalt)]">
+                    {item.name}<NorthEast size={20} strokeWidth="var(--icon-medium)" />
                   </Link>
                 </li>
               ))}

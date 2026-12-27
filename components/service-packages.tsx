@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { NorthEast } from "@/components/home/icons";
+import { DisclosureIcon, NorthEast } from "@/components/home/icons";
 import { PageHero, PageShell, SectionLabel } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
 import { useOfferSelection } from "@/components/offer-selection-provider";
@@ -39,7 +39,7 @@ function Features({ items }: { items: readonly string[] }) {
     <ul className="mt-4 space-y-3">
       {items.map((feature) => (
         <li key={feature} className="flex items-start gap-3 leading-6">
-          <Check className="mt-1 size-4 shrink-0 text-[var(--cobalt)]" aria-hidden="true" />
+          <Check className="mt-1 size-4 shrink-0 text-[var(--cobalt)]" strokeWidth="var(--icon-normal)" aria-hidden="true" />
           {feature}
         </li>
       ))}
@@ -65,7 +65,7 @@ function SelectOffer({ name, group, selection }: { name: string; group: readonly
 
   return (
     <div className="flex flex-wrap items-baseline gap-4">
-      <button type="button" className="home-action" disabled={sending} onClick={select} aria-label={`${name}: ${label}`}>
+      <button type="button" className="home-action form-action" disabled={sending} onClick={select} aria-label={`${name}: ${label}`}>
         {label}<ArrowRight />
       </button>
       {inRequest && <p className="text-sm text-muted-foreground">{choice.selected}</p>}
@@ -145,7 +145,7 @@ function CareCard({ service, showDetailLink }: { service: (typeof servicePackage
             <p className="mt-6 font-semibold">{copy.scopeLabel}</p>
             <p className="mt-2 leading-7 text-muted-foreground">{item.scope}</p>
             <details>
-              <summary>{copy.details}</summary>
+              <summary>{copy.details}<DisclosureIcon /></summary>
               <p className="mt-4 font-medium">{copy.separately}</p>
               <p className="mt-2 leading-7 text-muted-foreground">{item.exclusions}</p>
             </details>
@@ -154,7 +154,7 @@ function CareCard({ service, showDetailLink }: { service: (typeof servicePackage
 
         {hasSetup && project && (
           <details open={!hasCare}>
-            <summary>{choice.setupDetails}</summary>
+            <summary>{choice.setupDetails}<DisclosureIcon /></summary>
             <h4 className="mt-3 font-semibold">{project.title}</h4>
             {hasCare && <p className="mt-2 leading-7 text-muted-foreground">{project.outcome}</p>}
             <Features items={project.features} />
@@ -250,7 +250,7 @@ export function ServicePackages() {
         <p className="mt-5 font-medium">{selectionCopy[locale].requestNote}</p>
         {serviceLinks.map((service) => <ServicePackageCard key={service.slug} packageId={service.packageId} />)}
         <details className="offer-terms">
-          <summary>{copy.termsSummary}</summary>
+          <summary>{copy.termsSummary}<DisclosureIcon /></summary>
           <ServiceTerms />
         </details>
       </section>

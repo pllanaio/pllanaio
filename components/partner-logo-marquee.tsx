@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LogoScroller } from "@/components/logo-scroller";
 import { PartnerSwipeHint } from "@/components/partner-swipe-hint";
 import { partnerCompanies, type PartnerCompany } from "@/lib/site-content";
 
@@ -56,21 +57,16 @@ function PartnerItem({ partner, duplicate = false }: { partner: PartnerCompany; 
 
 export function PartnerLogoMarquee() {
   return (
-    <div className="partner-strip relative overflow-clip border-y border-border/70 bg-background py-10">
+    <div className="partner-strip relative overflow-clip border-y border-border bg-background py-10">
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-background via-background/90 to-transparent sm:w-32" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-background via-background/90 to-transparent sm:w-32" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
       <div>
-        <div
-          className="no-scrollbar flex snap-x snap-mandatory gap-8 overflow-x-auto px-8 md:hidden"
-          aria-label="Kundenlogos horizontal scrollen"
-        >
+        <LogoScroller>
           {partnerCompanies.map((partner) => (
             <PartnerItem key={partner.name} partner={partner} />
           ))}
-        </div>
+        </LogoScroller>
 
         <PartnerSwipeHint />
       </div>

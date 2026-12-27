@@ -5,40 +5,104 @@
 @theme inline {
   --font-sans: var(--font-sans), Inter, ui-sans-serif, system-ui;
 
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-border: hsl(var(--border));
-  --color-card: hsl(var(--card));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
 
-  --shadow-premium: 0 24px 80px rgba(15, 23, 42, 0.08);
-  --shadow-glow: 0 0 80px rgba(99, 102, 241, 0.18);
-  --shadow-hairline: inset 0 0 0 1px hsl(var(--border));
+  --shadow-premium: 0 24px 80px oklch(20.8% .042 265.8 / .08);
+  --shadow-glow: 0 0 80px oklch(58.5% .233 277.1 / .18);
+  --shadow-hairline: inset 0 0 0 1px var(--line);
 }
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 222 47% 7%;
-  --muted: 220 20% 96%;
-  --muted-foreground: 220 9% 42%;
-  --border: 220 16% 90%;
-  --card: 0 0% 100%;
-  --accent: 237 84% 62%;
-  --accent-foreground: 0 0% 100%;
+  --white: oklch(100% 0 0);
+  --night: oklch(10.29% 0.0272 272.4);
+  --header-night: oklch(11.94% 0.0280 269.7);
+  --footer-night: oklch(15.70% 0.0266 268.8);
+  --ink-on-white: oklch(14.37% 0.0197 278.3);
+  --link-on-night: oklch(79.79% 0.1014 270.4);
+  --copy-on-night: oklch(85.89% 0.0169 274.8);
+  --muted-on-night: oklch(82.78% 0.0274 271.8);
+  --action: oklch(52% .26 266);
+  --action-hover: oklch(44% .23 266);
+  --on-action: var(--white);
+  --blue-on-light: oklch(52.27% 0.2658 266.0);
+  --blue-on-dark: oklch(71.52% 0.1477 270.8);
+  --focus: oklch(69.27% 0.1606 270.0);
+  --indicator: oklch(60.75% 0.2120 269.4);
+  --title-gradient: linear-gradient(158deg in oklch, oklch(94.91% 0.0244 278.4) 2%, oklch(81.34% 0.0935 274.1) 32%, oklch(68.94% 0.1628 271.1) 60%, oklch(64.61% 0.1883 269.7) 93%);
+  --icon-normal: 1.5;
+  --icon-medium: 1.75;
+  --icon-strong: 2;
+  --swap-time: 200ms;
+  --radius-pill: 999px;
+  --radius-menu: 1rem;
+  --radius-card: 1.5rem;
+  --frame: 1px;
+  --edge-lit: inset 0 1px 0 rgb(255 255 255 / .06);
+  --edge: inset 0 0 0 transparent;
 }
 
-.dark {
-  --background: 222 47% 4%;
-  --foreground: 220 20% 96%;
-  --muted: 222 28% 10%;
-  --muted-foreground: 220 11% 68%;
-  --border: 222 20% 17%;
-  --card: 222 31% 7%;
-  --accent: 237 84% 68%;
-  --accent-foreground: 222 47% 6%;
+:root, .client-logos, .home-clients {
+  --surface-page: var(--white);
+  --surface-card: var(--white);
+  --surface-raised: var(--white);
+  --background: var(--surface-page);
+  --card: var(--surface-card);
+  --foreground: oklch(16.54% 0.0267 266.2);
+  --muted: oklch(96.72% 0.0041 271.4);
+  --muted-foreground: oklch(51.59% 0.0223 262.9);
+  --accent: var(--blue-on-light);
+  --accent-foreground: var(--white);
+  --cobalt: var(--blue-on-light);
+  --line-subtle: rgb(0 0 0 / .08);
+  --line: rgb(0 0 0 / .10);
+  --line-strong: rgb(0 0 0 / .12);
+  --border: var(--line);
+}
+
+/* The header, intro and footer have dark surfaces in both themes. */
+.dark, .home-header, .site-footer, .page-dark, .home-hero, .home-services, .home-check {
+  --surface-page: oklch(13.42% 0.0172 262.2);
+  --surface-card: oklch(20.71% 0.0356 266.3);
+  --surface-raised: oklch(25.50% 0.0438 266.4);
+  --background: var(--surface-page);
+  --card: var(--surface-card);
+  --foreground: oklch(96.72% 0.0041 271.4);
+  --muted: oklch(21.55% 0.0288 268.8);
+  --muted-foreground: oklch(73.87% 0.0254 270.2);
+  --accent: var(--blue-on-dark);
+  --accent-foreground: var(--ink-on-white);
+  --cobalt: var(--blue-on-dark);
+  --line-subtle: rgb(255 255 255 / .08);
+  --line: rgb(255 255 255 / .10);
+  --line-strong: rgb(255 255 255 / .12);
+  --border: var(--line);
+  --edge: var(--edge-lit);
+}
+
+.client-logos {
+  --muted-foreground: oklch(43.49% 0.0280 266.6);
+  background: var(--surface-page);
+}
+
+.site-footer {
+  background: var(--footer-night);
+  --foreground: var(--white);
+  --background: var(--surface-card);
+}
+
+.loading-screen {
+  background: var(--night);
+  min-height: 100vh;
+}
+@supports (height: 100svh) {
+  .loading-screen { min-height: 100svh; }
 }
 
 @keyframes marquee {
@@ -55,8 +119,8 @@ html {
 
 body {
   margin: 0;
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background: var(--background);
+  color: var(--foreground);
   font-feature-settings: "ss01", "ss02", "cv01", "cv03";
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -67,14 +131,24 @@ img, svg, video, canvas {
 }
 
 ::selection {
-  background: hsl(var(--accent));
-  color: hsl(var(--accent-foreground));
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* On mobile the edges follow the available scroll range. The desktop loop
+   has content on both sides and pauses when keyboard focus enters it. */
+.partner-strip .pointer-events-none { display: none; }
+.logo-scroller[data-left] { --left-fade: 10%; }
+.logo-scroller[data-right] { --right-fade: 10%; }
+.logo-scroller:is([data-left], [data-right]):not(:has(:focus-visible)) {
+  mask-image: linear-gradient(to right, transparent, #000 var(--left-fade, 0%),
+    #000 calc(100% - var(--right-fade, 0%)), transparent);
 }
 
 /* Keep all four links visible with reduced motion or keyboard focus. */
 @media (min-width: 48rem) {
   .marquee-track > * { flex: 1; min-width: 0; padding-inline: 12px; }
-  .partner-strip :is(.pointer-events-none, [aria-hidden="true"]) { display: none; }
+  .partner-strip [aria-hidden="true"] { display: none; }
 }
 
 @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
@@ -102,4 +176,45 @@ img, svg, video, canvas {
 
 @media (max-width: 768px) {
   .backdrop-blur-xl { backdrop-filter: blur(12px); }
+}
+
+/* Icons share a grid cell. Opening a native details element does not
+   unmount its summary, so the same transition works in both directions. */
+:where(.lucide) { stroke-width: var(--icon-normal); }
+:where(button, .home-language, .product-back, .hero-switch, .font-medium) .lucide {
+  stroke-width: var(--icon-medium);
+}
+:where(.home-action, .home-nav-cta, .home-more, .service-line, summary, h3, .font-semibold) .lucide {
+  stroke-width: var(--icon-strong);
+}
+.icon-swap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  line-height: 0;
+}
+.icon-swap > svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--swap-time), filter var(--swap-time), transform var(--swap-time);
+}
+.icon-swap > svg:last-child,
+:is(.dark .theme-symbol, .icon-swap[data-active=true], details[open] > summary .icon-swap) > svg:first-child {
+  opacity: 0;
+  filter: blur(4px);
+  transform: scale(.8);
+}
+:is(.dark .theme-symbol, .icon-swap[data-active=true], details[open] > summary .icon-swap) > svg:last-child {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-swap > svg {
+    transition: opacity 100ms linear !important;
+    filter: none !important;
+    transform: none !important;
+  }
 }

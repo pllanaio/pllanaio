@@ -18,7 +18,7 @@ export function AnalysisProgress({ activeStep }: { activeStep: number }) {
       <p role="status" aria-live="polite" aria-atomic="true">
         {activeStep + 1} / {t.progress.length} · {t.progress[activeStep]}
       </p>
-      <p className="mt-1 text-slate-300">{t.progressText}</p>
+      <p className="mt-1 text-muted-foreground">{t.progressText}</p>
     </div>
   );
 }

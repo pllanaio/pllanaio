@@ -1,6 +1,7 @@
 "use client";
 
 import { type ComponentProps, useEffect, useId, useRef, useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -113,9 +114,9 @@ export function SiteHeader() {
                       aria-controls={servicesId}
                       onClick={() => setServicesOpen((open) => !open)}
                     >
-                      <svg className={`h-4 w-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                      <ChevronDown className={`h-4 w-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                     </button>
-                    <ul id={servicesId} hidden={!servicesOpen} aria-label={t.navigation.serviceList} className="absolute left-0 top-full mt-3 w-64 rounded-2xl border border-border bg-background p-2 shadow-premium">
+                    <ul id={servicesId} hidden={!servicesOpen} aria-label={t.navigation.serviceList} className="absolute left-0 top-full mt-3 w-64 services-menu">
                       {services.map((service) => (
                         <li key={service.href}>
                           <Link prefetch={false} href={service.href} onClick={closeNavigation} aria-current={pathname === service.href ? "page" : undefined} className={`${linkClass} block px-4 py-3 hover:bg-muted aria-[current=page]:bg-muted`}>
@@ -146,14 +147,15 @@ export function SiteHeader() {
               setServicesOpen(false);
             }}
           >
-            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              {mobileOpen ? <path d="m6 6 12 12M6 18 18 6" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
-            </svg>
+            <span className="icon-swap size-5" data-active={mobileOpen} aria-hidden="true">
+              <Menu />
+              <X />
+            </span>
           </button>
         </div>
       </div>
 
-      <nav id={mobileId} hidden={!mobileOpen} aria-label={t.navigation.main} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border px-4 py-4 sm:px-6 xl:hidden">
+      <nav id={mobileId} hidden={!mobileOpen} aria-label={t.navigation.main} className="mobile-menu overflow-y-auto border-t border-border px-4 py-4 sm:px-6 xl:hidden">
         <ul className="mx-auto max-w-7xl space-y-1">
           {items.map((item) => (
             <li key={item.href}>

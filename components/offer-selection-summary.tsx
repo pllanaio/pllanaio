@@ -16,10 +16,10 @@ export function OfferSelectionSummary() {
   const summary = getOfferSummary(selectedOffers);
   const euro = (value: number) => `${new Intl.NumberFormat(locale).format(value)} €`;
   const from = portfolioCopy[locale].from;
-  const actionClass = "rounded-sm text-sm underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-50";
+  const actionClass = "rounded-sm text-sm underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 disabled:text-muted-foreground";
 
   return (
-    <section aria-labelledby="selected-offers-title" className="mt-8 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6">
+    <section aria-labelledby="selected-offers-title" className="mt-8 rounded-2xl border border-border offer-summary p-5 sm:p-6">
       <h4 id="selected-offers-title" className="text-xl font-semibold">{copy.summary}</h4>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy.summaryIntro}</p>
       <ul className="mt-5 divide-y divide-border">

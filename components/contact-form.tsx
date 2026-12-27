@@ -8,6 +8,7 @@ import { useOfferSelection } from "@/components/offer-selection-provider";
 import { isOfferMessageValid } from "@/lib/offer-validation";
 import { offerMessageCopy } from "@/lib/offer-message-copy";
 import { trackEvent } from "@/components/analytics";
+import "./forms.css";
 
 const OfferSelectionSummary = dynamic(() =>
   import("@/components/offer-selection-summary").then((module) => module.OfferSelectionSummary)
@@ -307,21 +308,21 @@ export function ContactForm({ home = false }: { home?: boolean }) {
     }
   };
 
-  const fieldClass = "mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-foreground outline-none transition placeholder:text-muted-foreground focus:border-foreground focus:ring-2 focus:ring-foreground/10";
+  const fieldClass = "mt-2 w-full rounded-2xl form-field px-4 py-3 text-foreground transition-colors placeholder:text-muted-foreground";
   const choiceClass = (selected: boolean) => home
-    ? `flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2 text-sm font-semibold tracking-[-0.015em] transition-colors focus-within:ring-2 focus-within:ring-accent/60 @min-[40rem]:text-base ${selected ? "border-[#304ffe] bg-accent/10" : "border-foreground/25 hover:border-accent"}`
-    : `cursor-pointer rounded-2xl border p-5 text-left transition focus-within:ring-2 focus-within:ring-accent/40 ${selected ? "border-foreground bg-foreground text-background shadow-premium" : "border-border bg-background/70 hover:border-foreground/40 hover:bg-muted/40"}`;
+    ? `flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2 text-sm font-semibold tracking-[-0.015em] transition-colors focus-within:ring-2 focus-within:ring-accent/60 @min-[40rem]:text-base ${selected ? "border-[var(--cobalt)] bg-[var(--cobalt)]/7" : "border-border hover:border-[var(--cobalt)]"}`
+    : `cursor-pointer rounded-2xl border p-5 text-left transition focus-within:ring-2 focus-within:ring-accent/40 ${selected ? "border-foreground bg-foreground text-background shadow-premium" : "border-border bg-background/70 hover:border-[var(--cobalt)] hover:bg-muted/40"}`;
   const choiceGrid = home ? "grid gap-3 @min-[34rem]:grid-cols-2" : "grid gap-3 sm:grid-cols-2";
-  const radioClass = home ? "size-4 shrink-0 cursor-pointer accent-[#304ffe]" : "sr-only";
-  const primaryButton = `inline-flex min-h-12 items-center justify-center rounded-full px-7 transition disabled:pointer-events-none disabled:opacity-50 ${home ? "cursor-pointer bg-[#304ffe] font-semibold text-white hover:bg-[#243ad1]" : "bg-foreground text-sm font-medium text-background shadow-premium hover:opacity-90"}`;
+  const radioClass = home ? "size-4 shrink-0 cursor-pointer accent-[var(--cobalt)]" : "sr-only";
+  const primaryButton = `inline-flex min-h-12 items-center justify-center rounded-full px-7 transition disabled:pointer-events-none ${home ? "form-action cursor-pointer font-semibold" : "bg-foreground text-sm font-medium text-background shadow-premium hover:opacity-90"}`;
 
   // A new selection after a completed inquiry starts another request.
   if (status === "success" && selectedOffers.length) setStatus("idle");
 
   if (status === "success") {
     return (
-      <section ref={successRef} id="angebotsanfrage" tabIndex={-1} className="mx-auto max-w-3xl scroll-mt-24 rounded-[2rem] border border-emerald-500/30 bg-emerald-500/8 p-8 text-left shadow-premium outline-none sm:p-12">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/35 text-emerald-700 dark:text-emerald-300"><Check className="h-5 w-5" /></div>
+      <section ref={successRef} id="angebotsanfrage" tabIndex={-1} className="mx-auto max-w-3xl scroll-mt-24 rounded-[2rem] border border-border contact-success p-8 text-left outline-none sm:p-12">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border status-success"><Check className="size-5" strokeWidth="var(--icon-strong)" /></div>
         <h3 className="mt-6 text-3xl font-semibold tracking-[-0.04em]">{t.successTitle}</h3>
         <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{t.success}</p>
       </section>
@@ -350,7 +351,7 @@ export function ContactForm({ home = false }: { home?: boolean }) {
           {!home && <span>{Math.round(((step + 1) / totalSteps) * 100)}%</span>}
         </div>
         <div className={home ? "mt-2 h-3 overflow-hidden rounded-full bg-foreground/10" : "mt-3 h-2 overflow-hidden rounded-full bg-muted"}>
-          <div className={`h-full rounded-full transition-transform duration-300 ${home ? "bg-[#304ffe]" : "bg-foreground"}`} style={{ transform: `translateX(${((step + 1) / totalSteps - 1) * 100}%)` }} />
+          <div className={`h-full rounded-full transition-transform duration-300 ${home ? "bg-[var(--cobalt)]" : "bg-foreground"}`} style={{ transform: `translateX(${((step + 1) / totalSteps - 1) * 100}%)` }} />
         </div>
       </div>
 
@@ -375,7 +376,7 @@ export function ContactForm({ home = false }: { home?: boolean }) {
                 <span className={home ? "sr-only" : `mt-2 block text-sm leading-6 ${values.inquiryGoal === value ? "text-background/75" : "text-muted-foreground"}`}>{description}</span>
               </label>
             ))}
-            {errors.inquiryGoal && <p role="alert" className="col-span-full text-sm text-red-600">{errors.inquiryGoal}</p>}
+            {errors.inquiryGoal && <p role="alert" className="col-span-full text-sm status-error">{errors.inquiryGoal}</p>}
           </div>
         )}
 
@@ -398,14 +399,14 @@ export function ContactForm({ home = false }: { home?: boolean }) {
                   </label>
                 ))}
               </div>
-              {errors.timeline && <p className="mt-2 text-sm text-red-600">{errors.timeline}</p>}
+              {errors.timeline && <p className="mt-2 text-sm status-error">{errors.timeline}</p>}
             </div>
 
             <label className="block text-sm font-medium">
               {t.message}
               {selectedOffers.length > 0 && <span id="message-hint" className="mt-2 block text-sm font-normal leading-6 text-muted-foreground">{messageRequired ? offerMessageCopy[locale].messageIndividual : offerMessageCopy[locale].messageOptional}</span>}
               <textarea name="message" required={messageRequired} aria-describedby={selectedOffers.length > 0 ? "message-hint" : undefined} rows={5} value={values.message} onChange={(event) => setValues((current) => ({ ...current, message: event.target.value }))} maxLength={2000} aria-invalid={Boolean(errors.message)} className={`${fieldClass} resize-y`} placeholder={locale === "de" ? "Zum Beispiel: Angebote werden heute mehrfach übertragen, Freigaben laufen per E-Mail und niemand sieht den aktuellen Stand …" : undefined} />
-              <span className="mt-2 flex justify-between gap-4 text-sm text-muted-foreground"><span>{errors.message && <span className="text-red-600">{errors.message}</span>}</span><span>{values.message.length}/2000</span></span>
+              <span className="mt-2 flex justify-between gap-4 text-sm text-muted-foreground"><span>{errors.message && <span className="status-error">{errors.message}</span>}</span><span>{values.message.length}/2000</span></span>
             </label>
           </div>
         )}
@@ -425,13 +426,13 @@ export function ContactForm({ home = false }: { home?: boolean }) {
                   aria-invalid={Boolean(errors[name])}
                   className={fieldClass}
                 />
-                {errors[name] && <span className="mt-2 block text-sm text-red-600">{errors[name]}</span>}
+                {errors[name] && <span className="mt-2 block text-sm status-error">{errors[name]}</span>}
               </label>
             ))}
             <label className="text-sm font-medium sm:col-span-2">
               {t.company}
               <input name="company" required autoComplete="organization" value={values.company} onChange={(event) => setValues((current) => ({ ...current, company: event.target.value }))} maxLength={120} aria-invalid={Boolean(errors.company)} className={fieldClass} />
-              {errors.company && <span className="mt-2 block text-sm text-red-600">{errors.company}</span>}
+              {errors.company && <span className="mt-2 block text-sm status-error">{errors.company}</span>}
             </label>
           </div>
         )}
@@ -441,13 +442,13 @@ export function ContactForm({ home = false }: { home?: boolean }) {
             <label className="text-sm font-medium">
               {t.email}
               <input name="email" required type="email" inputMode="email" autoComplete="email" value={values.email} onChange={(event) => setValues((current) => ({ ...current, email: event.target.value }))} maxLength={254} aria-invalid={Boolean(errors.email)} className={fieldClass} />
-              {errors.email && <span className="mt-2 block text-sm text-red-600">{errors.email}</span>}
+              {errors.email && <span className="mt-2 block text-sm status-error">{errors.email}</span>}
             </label>
 
             <label className="text-sm font-medium">
               {t.phone}
               <input name="phone" required type="tel" inputMode="tel" autoComplete="tel" value={values.phone} onChange={(event) => setValues((current) => ({ ...current, phone: event.target.value.replace(/(?!^\+)\D/g, "").replace(/\+(?=.+\+)/g, "") }))} maxLength={21} aria-invalid={Boolean(errors.phone)} className={fieldClass} />
-              {errors.phone && <span className="mt-2 block text-sm text-red-600">{errors.phone}</span>}
+              {errors.phone && <span className="mt-2 block text-sm status-error">{errors.phone}</span>}
             </label>
           </div>
         )}
@@ -461,24 +462,24 @@ export function ContactForm({ home = false }: { home?: boolean }) {
       <div className={`${home ? "mt-5" : "mt-9"} flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between`}>
         <div>
           {step > 0 && (
-            <button type="button" onClick={goBack} disabled={sending} className="inline-flex min-h-12 items-center justify-center rounded-full border border-border px-6 text-sm font-medium transition hover:bg-muted disabled:opacity-50">
-              <ArrowLeft className="mr-2 h-4 w-4" /> {t.back}
+            <button type="button" onClick={goBack} disabled={sending} className="inline-flex min-h-12 items-center justify-center rounded-full border border-border px-6 text-sm font-medium transition hover:bg-muted disabled:text-muted-foreground">
+              <ArrowLeft className="mr-2 size-4" strokeWidth="var(--icon-medium)" /> {t.back}
             </button>
           )}
         </div>
         {step < totalSteps - 1 ? (
           <button type="button" onClick={goNext} className={primaryButton}>
-            {t.next} <ArrowRight className="ml-2 h-4 w-4" />
+            {t.next} <ArrowRight className="ml-2 size-4" strokeWidth="var(--icon-medium)" />
           </button>
         ) : (
           <button type="submit" disabled={status === "sending"} className={primaryButton}>
-            {status === "sending" ? t.sending : t.submit} {status !== "sending" && <ArrowRight className="ml-2 h-4 w-4" />}
+            {status === "sending" ? t.sending : t.submit} {status !== "sending" && <ArrowRight className="ml-2 size-4" strokeWidth="var(--icon-medium)" />}
           </button>
         )}
       </div>
 
       <div aria-live="polite" className={home ? "text-sm empty:hidden pt-4" : "min-h-7 pt-4 text-center text-sm"}>
-        {status === "error" && <p className="text-red-600">{t.failure}</p>}
+        {status === "error" && <p className="status-error">{t.failure}</p>}
       </div>
     </form>
   );

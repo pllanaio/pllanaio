@@ -69,7 +69,7 @@ export default function ReferencesPage() {
           art="rings"
           actions={<a className="home-action" href="#kunden">Unsere Kunden <ArrowRight className="rotate-90" /></a>}
         />
-        <section id="kunden" aria-label="Referenzunternehmen" className="bg-white [--background:0_0%_100%] [--muted-foreground:220_12%_33%]">
+        <section id="kunden" aria-label="Referenzunternehmen" className="client-logos">
           <PartnerLogoMarquee />
         </section>
         <section className="page-section home-width page-columns">
