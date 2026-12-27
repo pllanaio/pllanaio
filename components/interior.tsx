@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { NorthEast } from "@/components/home/icons";
+import { DisclosureIcon, NorthEast } from "@/components/home/icons";
 import { ScrollMotion } from "@/components/home/scroll-motion";
 
 export function PageShell({ children, lang }: { children: ReactNode; lang?: string }) {
@@ -70,7 +70,7 @@ export function Accordion({ items }: { items: readonly { question: string; answe
     <div className="page-accordion">
       {items.map(({ question, answer }) => (
         <details key={question}>
-          <summary>{question}<span aria-hidden="true" /></summary>
+          <summary>{question}<DisclosureIcon /></summary>
           <p className="page-copy">{answer}</p>
         </details>
       ))}

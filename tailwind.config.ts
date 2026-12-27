@@ -9,18 +9,18 @@ const config: Config = {
         sans: ["var(--font-sans)", "Inter", "ui-sans-serif", "system-ui"]
       },
       colors: {
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        muted: "hsl(var(--muted))",
-        "muted-foreground": "hsl(var(--muted-foreground))",
-        border: "hsl(var(--border))",
-        card: "hsl(var(--card))",
-        accent: "hsl(var(--accent))",
-        "accent-foreground": "hsl(var(--accent-foreground))"
+        background: "var(--background)",
+        foreground: "var(--foreground)",
+        muted: "var(--muted)",
+        "muted-foreground": "var(--muted-foreground)",
+        border: "var(--border)",
+        card: "var(--card)",
+        accent: "var(--accent)",
+        "accent-foreground": "var(--accent-foreground)"
       },
       boxShadow: {
-        premium: "0 24px 80px rgba(15, 23, 42, 0.08)",
-        glow: "0 0 80px rgba(99, 102, 241, 0.18)"
+        premium: "0 24px 80px oklch(20.8% .042 265.8 / .08)",
+        glow: "0 0 80px oklch(58.5% .233 277.1 / .18)"
       },
       keyframes: {
         float: {

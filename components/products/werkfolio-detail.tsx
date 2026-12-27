@@ -1,7 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import {
+  ArrowLeft, ArrowRight, CalendarDays, ChartNoAxesColumn, FileText, Folder,
+  Layers, Smartphone, type LucideIcon,
+} from "lucide-react";
 import { NorthEast } from "@/components/home/icons";
 import { PageShell, SectionLabel } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
@@ -10,13 +13,13 @@ import { werkfolioUrls } from "@/lib/site-content";
 import "./products.css";
 
 const featureIcons = {
-  angebot: <path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4" />,
-  kalender: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 2v6m10-6v6M3 11h18" /></>,
-  zeiten: <><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M10 18h4" /></>,
-  akte: <path d="M2 7a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" />,
-  berichte: <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5" />,
-  ergebnis: <path d="M4 21v-4m5 4v-8m5 8V9m5 12V4" />,
-} satisfies Record<FeatureId, React.ReactNode>;
+  angebot: FileText,
+  kalender: CalendarDays,
+  zeiten: Smartphone,
+  akte: Folder,
+  berichte: Layers,
+  ergebnis: ChartNoAxesColumn,
+} satisfies Record<FeatureId, LucideIcon>;
 
 export function WerkfolioDetail() {
   const { t, locale } = useLocale();
@@ -51,11 +54,10 @@ export function WerkfolioDetail() {
         <div className="page-grid">
           {featureIds.map((id) => {
             const [title, text] = copy.features[id];
+            const Icon = featureIcons[id];
             return (
               <article key={id}>
-                <svg viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true">
-                  {featureIcons[id]}
-                </svg>
+                <Icon aria-hidden="true" />
                 <div>
                   <h3>
                     <a href={`${demo}#${id}`}>{title}<span className="sr-only"> – {copy.demo}</span><NorthEast /></a>

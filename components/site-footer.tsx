@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Instagram, Linkedin, MessageCircle, Music2 } from "lucide-react";
+import { Instagram, Linkedin, MessageCircle, Music2 } from "@/components/brand-icons";
 import { CookieSettingsButton } from "@/components/cookie-banner";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useLocale } from "@/components/locale-provider";
@@ -61,7 +61,7 @@ export function SiteFooter() {
   const headings = footerHeadings[locale];
 
   return (
-    <footer className="bg-[#080c18] py-14 text-white/80">
+    <footer className="site-footer py-14 text-white/80">
       <div className="home-width grid gap-10 text-sm lg:grid-cols-[1fr_2fr]">
         <div>
           <p className="text-2xl font-semibold tracking-[-0.045em] text-white xl:text-3xl">
@@ -76,7 +76,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="inline-flex size-11 items-center justify-center text-white transition-colors hover:text-[#99aaff]"
+                className="inline-flex size-11 items-center justify-center text-white transition-colors hover:text-(--link-on-night)"
               >
                 <Icon className="size-6" aria-hidden="true" />
               </a>
@@ -106,7 +106,7 @@ export function SiteFooter() {
           </nav>
           <div className="isolate flex flex-col items-start">
             <p className={headingClass}>{headings.settings}</p>
-            <div className="[--foreground:0_0%_100%] hover:underline underline-offset-4">
+            <div className="hover:underline underline-offset-4">
               <CookieSettingsButton />
             </div>
             <div className="mt-5">
@@ -115,7 +115,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="home-width mt-10 border-t border-white/15 pt-6 text-xs">
+      <div className="home-width mt-10 border-t border-border pt-6 text-xs">
         © {new Date().getFullYear()} Leon Pllana IT-Solutions
       </div>
     </footer>

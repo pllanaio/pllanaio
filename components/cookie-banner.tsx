@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/locale-provider";
 import { CONSENT_KEY, hasAnalyticsConsent, readChoice, saveChoice, type Consent } from "@/lib/tracking";
 
-const choiceStyle = "min-h-11 rounded-full border border-foreground/30 px-5 text-sm font-medium hover:border-foreground focus-visible:border-foreground";
+const choiceStyle = "min-h-11 rounded-full border border-border px-5 text-sm font-medium hover:border-(--line-strong) focus-visible:border-foreground";
 const explanations = {
   de: ["Erforderlich für Sicherheit, Sprache und Grundfunktionen.", "Hilft uns, die Nutzung mit pseudonymen Kennungen auszuwerten und die Website zu verbessern."],
   en: ["Required for security, language and basic functions.", "Helps us analyse usage data using pseudonymous identifiers and improve the website."],
@@ -76,8 +76,8 @@ function ConsentPanel() {
 
   const inFlow = !reopened;
   return (
-    <div className={inFlow ? "home-consent" : "fixed inset-x-0 bottom-0 z-[80] max-h-[90dvh] overflow-y-auto px-3 pb-3 sm:px-6 sm:pb-6"}>
-      <div className={inFlow ? "home-width" : "mx-auto max-w-4xl rounded-[1.5rem] border border-border bg-background/95 p-4 shadow-premium sm:rounded-[2rem] sm:p-6 sm:backdrop-blur-xl"}>
+    <div className={inFlow ? "home-consent" : "fixed inset-x-0 bottom-0 z-[80] consent-overlay overflow-y-auto px-3 pb-3 sm:px-6 sm:pb-6"}>
+      <div className={inFlow ? "home-width" : "mx-auto max-w-4xl consent-panel sm:backdrop-blur-xl"}>
         <div className={inFlow ? "home-consent-inner" : "grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end"}>
           <div>
             <p className="text-base font-semibold tracking-[-0.03em] sm:text-lg">{cookie.title}</p>
@@ -91,7 +91,7 @@ function ConsentPanel() {
               </Link>
             </div>
             {settingsOpen ? (
-              <div className="mt-4 grid gap-3 rounded-2xl border border-border bg-muted/30 p-3 text-left sm:p-4">
+              <div className="consent-options mt-4 grid gap-3 rounded-2xl border border-border bg-muted/30 p-3 text-left sm:p-4">
                 <label className="flex items-start justify-between gap-4 text-sm">
                   <span>
                     <span className="font-medium">{cookie.necessary}</span>

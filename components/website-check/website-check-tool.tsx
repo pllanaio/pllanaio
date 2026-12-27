@@ -28,8 +28,8 @@ function MarketingNotice() {
   const { locale } = useLocale();
   const { hero } = getWebsiteCheckTranslation(locale);
   const marketing = useSearchParams().get("marketing");
-  if (marketing === "confirmed") return <p className="mt-5 text-emerald-200" role="status">{hero.confirmed}</p>;
-  if (marketing === "invalid") return <p className="mt-5 text-amber-200" role="status">{hero.invalid}</p>;
+  if (marketing === "confirmed") return <p className="mt-5 status-success" role="status">{hero.confirmed}</p>;
+  if (marketing === "invalid") return <p className="mt-5 status-warning" role="status">{hero.invalid}</p>;
   return null;
 }
 
@@ -155,10 +155,10 @@ export function WebsiteCheckTool() {
             </button>
           </div>
 
-          <p id={`${inputId}-help`} className="mt-3 text-sm leading-5 text-slate-300">{t.help}</p>
+          <p id={`${inputId}-help`} className="mt-3 text-sm leading-5 text-muted-foreground">{t.help}</p>
           <div id={`${inputId}-error`} aria-live="assertive">
             {state === "error" && (
-              <p ref={errorRef} tabIndex={-1} className="mt-5 scroll-mt-24 text-sm text-red-200">
+              <p ref={errorRef} tabIndex={-1} className="mt-5 scroll-mt-24 text-sm status-error">
                 <strong className="mb-1 block text-base">{t.errorTitle}</strong>
                 {error} {t.errorHint}
               </p>
@@ -168,8 +168,8 @@ export function WebsiteCheckTool() {
 
         {state === "analyzing" ? <AnalysisProgress activeStep={activeStep} /> : (
           <nav className="mt-6 flex gap-6 text-sm" aria-label={nav.check}>
-            <a href="#was-wird-geprueft" className="inline-flex items-center gap-2 hover:underline">{nav.scope}<ArrowRight className="size-4 rotate-90" /></a>
-            <a href="#faq" className="inline-flex items-center gap-2 hover:underline">{nav.faq}<ArrowRight className="size-4 rotate-90" /></a>
+            <a href="#was-wird-geprueft" className="inline-flex items-center gap-2 hover:underline">{nav.scope}<ArrowRight className="size-4 rotate-90" strokeWidth="var(--icon-normal)" /></a>
+            <a href="#faq" className="inline-flex items-center gap-2 hover:underline">{nav.faq}<ArrowRight className="size-4 rotate-90" strokeWidth="var(--icon-normal)" /></a>
           </nav>
         )}
       </PageHero>

@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Minus, TriangleAlert } from "lucide-react";
 import { SectionLabel } from "@/components/interior";
 import { SiteIntelligenceResults } from "@/components/website-check/site-intelligence-results";
 import type { Locale } from "@/lib/i18n";
@@ -6,9 +6,8 @@ import { getWebsiteCheckTranslation } from "@/lib/website-check/i18n";
 import type { WebsiteCheckResult, WebsiteScore } from "@/lib/website-check/types";
 
 function StatusIcon({ status }: { status: WebsiteScore["status"] }) {
-  if (status === "very-good") return <Check className="h-5 w-5" aria-hidden="true" />;
-  if (status === "unavailable") return <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14" /></svg>;
-  return <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 2.8 19h18.4L12 3Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>;
+  const Icon = status === "very-good" ? Check : status === "unavailable" ? Minus : TriangleAlert;
+  return <Icon className="size-5 shrink-0" aria-hidden="true" />;
 }
 
 type ReportDetailsProps = {

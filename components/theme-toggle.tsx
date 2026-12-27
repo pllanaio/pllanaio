@@ -22,8 +22,10 @@ export function ThemeToggle() {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className="relative z-[120] inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-premium transition hover:bg-muted focus:outline-none focus:ring-2 focus:ring-accent"
     >
-      <Sun className="h-4 w-4 scale-100 opacity-100 transition dark:scale-0 dark:opacity-0" />
-      <Moon className="absolute h-4 w-4 scale-0 opacity-0 transition dark:scale-100 dark:opacity-100" />
+      <span className="icon-swap theme-symbol size-4" aria-hidden="true">
+        <Sun />
+        <Moon />
+      </span>
     </button>
   );
 }

@@ -1,0 +1,49 @@
+/* Shared by the contact form and both versions of the website report. */
+:root {
+  --status-success: oklch(50% .1 165);
+  --status-error: oklch(50% .18 28);
+  --status-warning: oklch(50% .115 60);
+  --status-info: oklch(50% .105 241);
+  --action-disabled: oklch(45% .07 266);
+  --field-surface: var(--muted);
+}
+
+.dark, .page-dark {
+  --status-success: oklch(82% .125 165);
+  --status-error: oklch(82% .1 22);
+  --status-warning: oklch(82% .12 80);
+  --status-info: oklch(82% .09 241);
+  --field-surface: var(--surface-card);
+}
+
+.status-error { color: var(--status-error); }
+.status-success { color: var(--status-success); }
+.status-warning { color: var(--status-warning); }
+
+.form-field {
+  border: 1px solid var(--line);
+  background: var(--field-surface);
+  box-shadow: var(--edge);
+}
+.form-field:focus { border-color: var(--cobalt); }
+
+.form-action {
+  color: var(--on-action);
+  background: var(--action);
+}
+.form-action:enabled:hover { background: var(--action-hover); }
+.form-action:disabled {
+  color: var(--on-action);
+  background: var(--action-disabled);
+  cursor: wait;
+}
+
+.contact-success {
+  background: color-mix(in oklch, var(--status-success) 8%, var(--surface-raised));
+  box-shadow: var(--edge), var(--shadow-premium);
+}
+.offer-summary {
+  background: color-mix(in oklch, var(--muted) 40%, var(--surface-page));
+  box-shadow: var(--edge);
+}
+.dark .offer-summary { background: var(--surface-raised); }

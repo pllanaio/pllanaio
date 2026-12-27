@@ -23,7 +23,7 @@
   width: 100%;
   height: auto;
   border-radius: clamp(8px, 1.1vw, 18px);
-  box-shadow: 0 0 0 2px #93a5c455, 0 10px 42px #0a214929;
+  box-shadow: 0 0 0 2px var(--line-strong), 0 10px 42px oklch(25.6% .08 261 / .16);
 }
 .product-devices img:last-child {
   position: absolute;
@@ -32,8 +32,8 @@
   width: 25%;
   height: auto;
   border-radius: 17% / 8%;
-  border: clamp(3px, .45vw, 8px) solid #18181b;
-  box-shadow: 0 0 0 2px #aeb1bc, 0 6px 22px #07112738;
+  border: clamp(3px, .45vw, 8px) solid oklch(21.03% 0.0059 285.9);
+  box-shadow: 0 0 0 2px var(--line-strong), 0 6px 22px oklch(18.3% .05 264 / .22);
 }
 .product-overview figcaption, .werkfolio-hero figcaption {
   color: var(--muted-copy);
@@ -43,7 +43,7 @@
 
 /* Detail page */
 .werkfolio-hero {
-  background-image: radial-gradient(ellipse 47% 95% at 71% 68%, #1c42d5 0, #0a1c68 42%, transparent 78%);
+  background-image: radial-gradient(ellipse 47% 95% at 71% 68% in oklch, oklch(46.43% 0.2269 265.6) 0, oklch(27.67% 0.1334 266.2) 42%, transparent 78%);
 }
 .werkfolio-hero > div {
   grid-template-columns: 41% minmax(0, 1fr);
@@ -58,10 +58,10 @@
   gap: .6em;
   min-height: 44px;
   font-weight: 530;
-  color: #c6d5ff;
+  color: oklch(87.55% 0.0605 269.7);
 }
-.product-back:hover { color: white; }
-.product-back svg { width: 1.2em; }
+.product-back:hover { color: var(--white); }
+.product-back svg { width: 1.2em; height: 1.2em; }
 .werkfolio-hero figcaption { margin-top: 1em; }
 .product-features { padding-block: clamp(44px, 3.3vw, 58px) clamp(54px, 4vw, 72px); }
 .interior .product-features .page-title { font-size: clamp(32px, 3vw, 52px); }
@@ -70,11 +70,10 @@
   display: flex;
   gap: clamp(12px, 1.2vw, 20px);
   padding-top: 1.25em;
-  border-color: hsl(var(--foreground) / .18);
+  border-color: var(--line);
 }
-.product-features article > svg { width: clamp(26px, 2.12vw, 36px); flex: none; align-self: flex-start; }
+.product-features article > svg { width: clamp(26px, 2.12vw, 36px); height: auto; flex: none; align-self: flex-start; stroke-width: var(--icon-strong); }
 .product-features article svg { color: var(--cobalt); }
-.dark .product-features article svg { color: #839dff; }
 .product-features h3 { font-size: clamp(20px, 1.48vw, 26px); margin-top: 0; }
 .product-features h3 a { display: inline-block; padding-block: 11px; margin-block: -8px; }
 .product-features h3 a:hover { text-decoration: underline; text-underline-offset: .18em; }
@@ -89,7 +88,8 @@
   width: min(94%, 1560px);
   padding: clamp(24px, 2vw, 34px) min(2.5vw, 40px);
   border-radius: 14px;
-  background: #111c3b;
+  --demo-surface: oklch(23.55% 0.0616 267.0);
+  background: var(--demo-surface);
 }
 .product-demo .page-copy { margin-top: .45em; font-size: clamp(16px, 1.2vw, 20px); }
 .interior .product-demo .page-title { font-size: clamp(28px, 2.28vw, 40px); }
@@ -106,7 +106,7 @@
   .werkfolio-hero > div { padding-block: 92px 36px; }
   .werkfolio-hero .page-message { padding: 0; }
   .werkfolio-hero h1 { margin-block: .2em .36em; }
-  .werkfolio-hero { background-image: radial-gradient(ellipse 78% 48% at 50% 76%, #163cce, transparent); }
+  .werkfolio-hero { background-image: radial-gradient(ellipse 78% 48% at 50% 76%, oklch(44.59% 0.2258 265.3), transparent); }
   .product-features .page-grid { row-gap: 24px; }
   .interior .product-demo { width: var(--gutter); padding: 24px; flex-direction: column; align-items: flex-start; }
 }
