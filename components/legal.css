@@ -38,7 +38,7 @@
   scrollbar-width: thin;
   border: var(--legal-rule);
   padding: clamp(18px, 2vw, 30px);
-  background: linear-gradient(140deg, color-mix(in srgb,var(--card),var(--cobalt) 7%),var(--card));
+  background: var(--card);
   border-radius: var(--radius-card);
 }
 

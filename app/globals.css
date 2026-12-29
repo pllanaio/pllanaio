@@ -37,7 +37,6 @@ html, body { background: #06060a; }
   --blue-on-dark: #b6a0ff;
   --focus: #9879ff;
   --indicator: #ab8bff;
-  --title-gradient: linear-gradient(104deg,#dbceff 1%,#b297ff 52%,#926bfa 99%);
   --icon-normal: 1.5;
   --icon-medium: 1.75;
   --icon-strong: 2;

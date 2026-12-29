@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { ChangeEvent, FormEvent, useEffect, useId, useRef, useState } from "react";
 import { Check, LockKeyhole } from "lucide-react";
-import { NorthEast } from "@/components/home/icons";
 import { SectionLabel } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
 import { trackWebsiteCheckEvent } from "@/lib/website-check/analytics";
@@ -35,7 +34,6 @@ const labels = {
     successText: "Sie sehen die vollständigen Ergebnisse jetzt direkt auf dieser Seite. Den Report senden wir Ihnen zusätzlich per E-Mail zu.",
     confirmation: "Für zusätzliche Website-Tipps erhalten Sie separat eine Bestätigungs-E-Mail. Erst nach Ihrer Bestätigung werden Sie in den Verteiler aufgenommen.",
     cta: "Unverbindliches Erstgespräch vereinbaren",
-    trust: "Keine Pflicht zur Marketing-Einwilligung · Ihre Analyse bleibt mit der eingegebenen URL verknüpft",
   },
   en: {
     security: "Security check",
@@ -60,7 +58,6 @@ const labels = {
     successText: "You can now see the complete results directly on this page. We will also send the report to you by email.",
     confirmation: "You will receive a separate confirmation email for additional website tips. You will only be added after confirming.",
     cta: "Book a non-binding initial consultation",
-    trust: "No marketing consent required · Your analysis stays linked to the submitted URL",
   },
   sq: {
     security: "Kontroll sigurie",
@@ -85,7 +82,6 @@ const labels = {
     successText: "Tani mund t'i shihni rezultatet e plota direkt në këtë faqe. Raportin do ta merrni edhe me email.",
     confirmation: "Për këshilla shtesë do të merrni një email konfirmimi. Do të shtoheni vetëm pas konfirmimit.",
     cta: "Rezervoni një bisedë fillestare pa detyrim",
-    trust: "Nuk kërkohet pëlqim marketingu · Analiza mbetet e lidhur me URL-në e dërguar",
   },
 } as const;
 
@@ -211,7 +207,6 @@ export function ReportLeadForm({
             <p className="mt-2 break-all text-lg font-semibold">{preview.normalizedUrl}</p>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">{t.locked}</p>
           </div>
-          <p className="mt-5 text-sm leading-6 text-muted-foreground">{t.trust}</p>
         </header>
 
         <form onSubmit={submit} aria-describedby={`${formId}-privacy`}>
@@ -243,7 +238,6 @@ export function ReportLeadForm({
           <div className="mt-7">
             <button type="submit" disabled={status === "sending"} className="home-action check-cta form-action">
               {status === "sending" ? t.sending : t.submit}
-              {status !== "sending" && <NorthEast />}
             </button>
             <div className="min-h-7 pt-3 text-sm" aria-live="polite">
               {status === "error" && <p className="status-error">{error}</p>}
@@ -265,7 +259,7 @@ export function WebsiteCheckSuccess({ marketingConfirmationSent }: { marketingCo
       <p className="page-copy">{t.successText}</p>
       {marketingConfirmationSent && <p className="page-copy">{t.confirmation}</p>}
       <Link href="/#kontakt" prefetch={false} onClick={() => trackWebsiteCheckEvent({ event: "consultation_cta_clicked" })} className="home-action check-cta mt-8">
-        {t.cta}<NorthEast />
+        {t.cta}
       </Link>
     </section>
   );

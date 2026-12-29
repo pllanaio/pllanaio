@@ -55,7 +55,7 @@ export function LegalPage({ content }: { content: Record<Locale, LegalContent> }
   return (
     <PageShell lang={locale}>
       <div className="legal-heading" data-document={pathname}>
-        <PageHero compact label={chrome.eyebrow} title={title} description={description} art={legalArtwork(pathname)}>
+        <PageHero compact title={title} description={description} art={legalArtwork(pathname)}>
           <p className="legal-date">{chrome.updatedAt}</p>
         </PageHero>
       </div>

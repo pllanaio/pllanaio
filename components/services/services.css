@@ -1,9 +1,8 @@
-/* Service directory and the price comparison share the same glass glyphs. */
 .service-directory { padding-block: clamp(32px, 4vw, 64px) var(--section-pad); }
 .service-entry {
   display: grid;
   align-items: center;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: clamp(16px, 2.4vw, 44px);
   padding-block: clamp(28px, 3.3vw, 56px);
   border-bottom: 1px solid var(--line);
@@ -13,7 +12,7 @@
   line-height: 1.08;
   letter-spacing: -.055em;
   font-weight: 540;
-  transition: color .25s;
+  transition: color .15s;
 }
 .service-entry p {
   font-size: var(--body-size);
@@ -25,45 +24,9 @@
   overflow-wrap: anywhere;
 }
 .service-entry-price { font-size: clamp(16px, 1.37vw, 23px); font-weight: 500; letter-spacing: -.025em; }
-.service-price-preview {
-  margin-top: 24px;
-  padding-left: 1rem;
-  border-left: 2px solid var(--cobalt);
-}
-
-.service-mark {
-  width: clamp(60px, 5.5vw, 90px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  position: relative;
-  isolation: isolate;
-  color: var(--cobalt);
-}
-.service-mark svg { width: 48%; height: auto; }
-.service-mark::before, .service-mark::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid color-mix(in oklch, currentColor 25%, transparent);
-  border-radius: 28%;
-  z-index: -1;
-  background: linear-gradient(150deg, color-mix(in oklch, currentColor 14%, transparent), transparent);
-  box-shadow: var(--edge);
-}
-.service-mark::before { transform: scale(.93) rotate(-8deg); opacity: .55; }
-.service-arrow {
-  display: grid;
-  place-items: center;
-  width: clamp(44px, 4vw, 62px);
-  aspect-ratio: 1;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  transition: background-color .3s, color .3s;
-}
-.service-arrow svg { width: 48%; height: auto; }
+.service-price-preview { margin-top: 24px; }
+.service-chevron, .service-related svg { color: var(--muted-copy); flex: none; }
 .service-entry:is(:hover, :focus-visible) h2, .service-related:is(:hover, :focus-visible) { color: var(--cobalt); }
-.service-entry:is(:hover, :focus-visible) .service-arrow { background: var(--action); color: var(--on-action); }
 
 .service-columns {
   display: grid;
@@ -79,24 +42,9 @@
 .service-columns .service-subtitle { font-size: clamp(23px, 1.95vw, 34px); font-weight: 540; line-height: 1.2; letter-spacing: -.04em; }
 .service-contact { display: grid; align-items: start; grid-template-columns: 40% 55%; gap: 5%; }
 .service-contact .page-title { font-size: clamp(34px, 3.1vw, 52px); }
-.service-contact .home-label { color: var(--cobalt); }
-.service-band {
-  background-image: radial-gradient(ellipse 60% 100% at 0 0, color-mix(in oklch, var(--cobalt) 13%, transparent), transparent);
-  border-block: 1px solid var(--line);
-}
-.service-related, .service-region { display: flex; align-items: center; gap: .6em; }
-.service-related { justify-content: space-between; padding-block: 1em; font-size: 1.18rem; letter-spacing: -.025em; }
-.service-region { margin-top: 2em; color: var(--cobalt); font-size: .95rem; }
-.service-region svg { width: 1.2em; flex: none; }
-.service-deliverable { position: relative; padding-block: 1.75rem; }
-.service-deliverable::before {
-  content: "";
-  position: absolute;
-  inset: -1px 0 auto;
-  height: 1px;
-  background: linear-gradient(90deg, var(--cobalt), transparent);
-  transform-origin: left;
-}
+.service-band { border-block: 1px solid var(--line); }
+.service-related { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; font-size: 1.18rem; }
+.service-deliverable { padding-block: 24px; }
 
 /* Make each package and its entry price directly reachable before scrolling
    through the full scope and setup options. */
@@ -106,30 +54,29 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 1.3vw, 24px);
 }
-.offer-index a, .offer-panel {
+.offer-panel {
   border-radius: var(--radius-card);
-  border: 1px solid var(--line-strong);
-  background: radial-gradient(ellipse at left top, color-mix(in oklch, var(--cobalt) 9%, transparent), transparent 72%), var(--surface-card);
-  box-shadow: var(--edge);
+  background: var(--surface-card);
   overflow-wrap: anywhere;
 }
 .offer-index a {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  grid-template-rows: auto 1fr auto;
-  padding: clamp(18px, 1.85vw, 30px);
-  font-size: clamp(20px, 1.65vw, 28px);
+  gap: 4px 8px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  font-size: clamp(18px, 1.5vw, 24px);
   font-weight: 550;
-  letter-spacing: -.04em;
-  line-height: 1.2;
+  line-height: 1.3;
+  transition: color .15s;
+  overflow-wrap: anywhere;
 }
-.offer-index :is(.offer-name, .service-entry-price) { grid-column: 1/-1; }
-.offer-index .offer-name { align-self: end; margin-top: 1.5em; }
-.offer-index a .service-entry-price { font-size: .75em; margin-top: .46em; color: var(--muted-copy); font-weight: 450; }
-.offer-index a > svg { color: var(--muted-foreground); }
-.offer-index a:is(:hover, :focus-visible) { border-color: var(--cobalt); }
-.offer-index .service-mark { width: 46px; }
+.offer-index .offer-name { grid-area: 1 / 1; }
+.offer-index a > svg { grid-area: 1 / 2 / 3; color: var(--muted-foreground); }
+.offer-index a .service-entry-price { grid-area: 2 / 1; font-size: 1rem; color: var(--muted-copy); font-weight: 450; }
+.offer-index a:is(:hover, :focus-visible) { color: var(--cobalt); }
 .offer-entry, .offer-terms {
   border-top: 1px solid var(--line);
   margin-top: clamp(48px, 4vw, 72px);
@@ -142,7 +89,7 @@
 .offer-inclusions details:first-child { margin-top: 0; }
 .offer-entry h3 { margin-top: .42em; font-size: clamp(33px, 3vw, 52px); letter-spacing: -.05em; font-weight: 540; line-height: 1.1; }
 .offer-entry .home-more { min-height: 44px; margin-top: 1rem; }
-.offer-entry .home-label { font-size: clamp(11px, .85vw, 14px); overflow-wrap: anywhere; }
+.offer-entry .home-label { font-size: .94rem; overflow-wrap: anywhere; }
 .offer-entry .home-action { width: 100%; min-height: 3.2em; margin-top: 1.6em; }
 .offer-submit p { display: flex; justify-content: center; align-items: center; gap: .5em; color: var(--cobalt); margin-top: 1rem; font-size: .95rem; }
 .offer-submit p svg { width: 1em; }
@@ -162,26 +109,13 @@
 .offer-terms summary { font-size: var(--body-size); }
 .offer-terms { padding-top: 1em; }
 .offer-entry details { border-top: 1px solid var(--line); margin-top: 1em; padding-top: .3em; }
-.offer-entry fieldset { display: grid; gap: .7rem; margin-bottom: 1.7rem; padding-bottom: 1.7rem; border-bottom: 1px solid var(--line); }
+.offer-entry fieldset { display: grid; gap: 12px; margin-bottom: 24px; }
 .offer-entry legend { letter-spacing: -.035em; }
 .offer-price { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; align-items: end; font-variant-numeric: tabular-nums; }
-.offer-price strong { display: block; color: var(--cobalt); font-size: clamp(32px, 2.8vw, 46px); font-weight: 550; letter-spacing: -.045em; line-height: 1.25; }
+.offer-price strong { display: block; font-size: clamp(32px, 2.8vw, 46px); font-weight: 550; letter-spacing: -.045em; line-height: 1.25; }
 .offer-price strong small { font-size: .5em; letter-spacing: -.02em; }
 .offer-price p { color: var(--muted-copy); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .service-mark::before, .service-mark::after, .service-arrow svg, .service-related svg, .offer-index a {
-    transition: transform .35s cubic-bezier(.18,.75,.25,1), border-color .3s;
-  }
-  :is(.service-entry, .offer-index a):is(:hover, :focus-visible) .service-mark::before { transform: translate(-7%, 6%) rotate(-17deg); }
-  :is(.service-entry, .offer-index a):is(:hover, :focus-visible) .service-mark::after { transform: translate(4%, -3%) rotate(7deg); }
-  .service-related:is(:hover, :focus-visible) svg,
-  .service-entry:is(:hover, :focus-visible) .service-arrow svg { transform: translate(3px, -3px); }
-  .offer-index a:is(:hover, :focus-visible) { transform: translateY(-4px); }
-  .offer-price { animation: show-price .28s ease-out; }
-  .service-deliverable::before { transform: scaleX(var(--phase, 1)); }
-}
-@keyframes show-price { from { transform: translateY(5px); opacity: .6; } }
 @media (min-width: 901px) and (min-height: 780px) {
   .offer-panel, .service-scope, .service-contact > div { position: sticky; top: 106px; }
 }
@@ -195,22 +129,13 @@
   .service-columns .page-title, .service-contact .page-title { font-size: clamp(32px, 7.5vw, 46px); }
 }
 @media (max-width: 760px) {
-  .service-entry { grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: start; }
+  .service-entry { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
   .service-entry h2 { font-size: clamp(23px, 5.4vw, 30px); }
-  .service-entry p, .service-entry-price { font-size: clamp(15px, 3vw, 18px); }
-  .service-arrow { grid-area: 1 / 3; }
-  .service-entry .service-entry-price { grid-area: 2 / 2; }
-  .service-mark { width: 44px; }
-  .offer-index a { font-size: clamp(17px, 4vw, 21px); padding: clamp(12px, 3.6vw, 20px); border-radius: 16px; }
-  .offer-index a .service-entry-price { font-size: 14px; }
-  .offer-index .offer-name { margin-top: 1em; }
-  .offer-index .service-mark { width: 36px; }
+  .service-entry p, .service-entry-price { font-size: 1rem; }
+  .service-chevron { grid-area: 1 / 2 / 3; }
+  .service-entry .service-entry-price { grid-area: 2 / 1; }
   .offer-panel { padding: 20px; }
 }
-@media (max-width: 520px) {
-  .service-entry { grid-template-columns: minmax(0, 1fr) auto; }
-  .service-entry .service-mark { grid-area: 1 / 1; }
-  .service-entry > div { grid-area: 2 / 1 / auto / -1; }
-  .service-arrow { grid-area: 1 / 2; }
-  .service-entry .service-entry-price { grid-area: 3 / 1 / auto / -1; }
+@media (max-width: 600px) {
+  .offer-index { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }

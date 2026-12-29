@@ -1,5 +1,4 @@
 import { Check, Minus, TriangleAlert } from "lucide-react";
-import { SectionLabel } from "@/components/interior";
 import { SiteIntelligenceResults } from "@/components/website-check/site-intelligence-results";
 import type { Locale } from "@/lib/i18n";
 import { getWebsiteCheckTranslation } from "@/lib/website-check/i18n";
@@ -53,9 +52,6 @@ export function ReportDetails({ result, locale = "de", standalone = false }: Rep
                 {score.value ?? <><span aria-hidden="true">–</span><span className="sr-only">{t.unavailable}</span></>}
                 <span className="ml-1 text-base font-normal tracking-normal text-muted-foreground">/100</span>
               </p>
-              <div className="check-gauge" data-rating={score.status} aria-hidden="true">
-                {score.value !== null && <span style={{ width: `${score.value}%` }} />}
-              </div>
               <p data-rating={score.status} className="flex items-center gap-2 text-sm font-medium">
                 <StatusIcon status={score.status} /> {score.statusLabel}
               </p>
@@ -65,8 +61,7 @@ export function ReportDetails({ result, locale = "de", standalone = false }: Rep
       </section>
 
       <section aria-labelledby={metricsId} className="mt-16">
-        <SectionLabel>{t.metricsEyebrow}</SectionLabel>
-        <SectionTitle id={metricsId} className="check-heading mt-4">{standalone ? "Zentrale Messwerte" : t.metricsTitle}</SectionTitle>
+        <SectionTitle id={metricsId} className="check-heading">{standalone ? "Zentrale Messwerte" : t.metricsTitle}</SectionTitle>
         <p className="page-copy">{result.fieldDataAvailable ? t.fieldData : t.noFieldData}</p>
         <div className="check-grid check-metrics mt-8">
           {result.metrics.map((metric) => (
@@ -83,13 +78,11 @@ export function ReportDetails({ result, locale = "de", standalone = false }: Rep
       </section>
 
       <section aria-labelledby={findingsId} className="page-rows mt-16">
-        <SectionLabel>{t.findingsEyebrow}</SectionLabel>
-        <SectionTitle id={findingsId} className="check-heading mt-4 mb-8">{standalone ? "Priorisierte Erkenntnisse" : t.findingsTitle}</SectionTitle>
-        {result.findings.map((finding, index) => (
+        <SectionTitle id={findingsId} className="check-heading mb-8">{standalone ? "Priorisierte Erkenntnisse" : t.findingsTitle}</SectionTitle>
+        {result.findings.map((finding) => (
           <article key={finding.id}>
-            <span className="page-index" data-rating={finding.severity}>{String(index + 1).padStart(2, "0")}</span>
             <div>
-              <ItemTitle className="text-xl font-semibold tracking-tight">{finding.title}</ItemTitle>
+              <ItemTitle data-rating={finding.severity} className="text-xl font-semibold tracking-tight">{finding.title}</ItemTitle>
               <p className="mt-2 text-sm font-medium">{finding.technicalSummary}</p>
               <p className="page-copy">{finding.businessImpact}</p>
             </div>

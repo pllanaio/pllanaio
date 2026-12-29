@@ -3,8 +3,7 @@
 import { ChangeEvent, FormEvent, Suspense, useEffect, useId, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { ArrowDown, Monitor, Smartphone } from "lucide-react";
-import { Scan } from "@/components/home/icons";
+import { Monitor, Smartphone } from "lucide-react";
 import { PageHero } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
 import { getWebsiteCheckTranslation } from "@/lib/website-check/i18n";
@@ -113,7 +112,6 @@ export function WebsiteCheckTool() {
   return (
     <>
       <PageHero
-        label={nav.check}
         title={hero.title}
         accent={hero.accent}
         description={hero.text}
@@ -158,7 +156,7 @@ export function WebsiteCheckTool() {
               aria-describedby={`${inputId}-help ${inputId}-error`}
             />
             <button type="submit" disabled={state === "analyzing"} className="home-action">
-              {state === "analyzing" ? t.running : t.submit}<Scan />
+              {state === "analyzing" ? t.running : t.submit}
             </button>
           </div>
 
@@ -175,8 +173,8 @@ export function WebsiteCheckTool() {
 
         {state === "analyzing" ? <AnalysisProgress activeStep={activeStep} /> : (
           <nav className="check-jump flex gap-6 text-sm" aria-label={nav.check}>
-            <a href="#was-wird-geprueft" className="inline-flex items-center gap-2 hover:underline">{nav.scope}<ArrowDown aria-hidden="true" className="size-4" /></a>
-            <a href="#faq" className="inline-flex items-center gap-2 hover:underline">{nav.faq}<ArrowDown aria-hidden="true" className="size-4" /></a>
+            <a href="#was-wird-geprueft" className="inline-flex items-center underline">{nav.scope}</a>
+            <a href="#faq" className="inline-flex items-center underline">{nav.faq}</a>
           </nav>
         )}
       </PageHero>

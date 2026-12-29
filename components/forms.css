@@ -24,7 +24,6 @@
 .form-field {
   border: 1px solid var(--line);
   background: var(--field-surface);
-  box-shadow: var(--edge);
 }
 .form-field:focus { border-color: var(--cobalt); }
 
@@ -41,15 +40,12 @@
 
 .contact-success {
   background: color-mix(in oklch, var(--status-success) 8%, var(--surface-raised));
-  box-shadow: var(--edge), var(--shadow-premium);
 }
 
 .contact-panel {
-  padding: clamp(22px, 3vw, 48px);
-  background: linear-gradient(145deg, color-mix(in oklch, var(--cobalt) 7%, transparent), transparent 56%), var(--surface-card);
+  padding: clamp(20px, 3vw, 48px);
+  background: var(--surface-card);
   border-radius: var(--radius-card);
-  border: 1px solid var(--line-strong);
-  box-shadow: var(--edge);
   overflow-wrap: anywhere;
 }
 .contact-progress { display: flex; align-items: center; gap: 1.5rem; }
@@ -69,26 +65,26 @@
   background: var(--cobalt);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform .32s;
+  transition: transform .15s;
 }
 .contact-progress > div > [data-filled=true]::before { transform: scaleX(1); }
-.contact-options { display: grid; gap: 10px; }
+.contact-options { display: grid; gap: 12px; }
 .contact-options .contact-option, .offer-entry label {
   display: flex;
   gap: .75rem;
   align-items: center;
   min-width: 0;
   min-height: 52px;
-  padding: .75rem .94rem;
+  padding: .75rem 1rem;
   font-size: .94rem;
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: -.016em;
   background: var(--surface-card);
   border: 1px solid var(--line-strong);
-  border-radius: 13px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: background .2s, border-color .2s;
+  transition: background-color .15s, border-color .15s;
 }
 :is(.contact-option, .offer-entry label):is(:hover, :has(:checked)) { border-color: var(--cobalt); }
 :is(.contact-option, .offer-entry label):has(:checked) {
@@ -103,13 +99,12 @@
 }
 .contact-step [aria-invalid=true] { border-color: var(--status-error); }
 .contact-step input, .contact-step textarea { scroll-margin-top: 106px; }
-.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
 .contact-actions button:last-child { margin-left: auto; }
 .contact-actions .form-action { font-weight: 550; }
 .offer-summary {
   border-bottom: 1px solid var(--line-strong);
   padding-bottom: 1.5rem;
-  box-shadow: var(--edge);
 }
 .offer-summary dd { font-weight: 540; letter-spacing: -.04em; }
 @container (min-width: 28rem) {
@@ -122,8 +117,6 @@
   .contact-actions button { width: 100%; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .contact-step { animation: step-in .32s cubic-bezier(.2,.75,.15,1); }
-  .contact-actions svg { transition: transform .24s; }
-  .contact-actions button:last-child:hover svg { transform: translateX(3px); }
+  .contact-step { animation: step-in .15s ease-out; }
 }
-@keyframes step-in { from { opacity: .6; transform: translateY(8px); } }
+@keyframes step-in { from { opacity: .75; } }

@@ -2,7 +2,7 @@
 
 import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 import { useOfferSelection } from "@/components/offer-selection-provider";
 import { isOfferMessageValid } from "@/lib/offer-validation";
@@ -51,13 +51,11 @@ const initialValues: FormValues = {
 const copy = {
   de: {
     title: "Erzählen Sie uns kurz, was besser funktionieren soll.",
-    intro: "Vier kurze Schritte statt eines langen Formulars. So können wir Ihre Anfrage direkt einordnen und vorbereitet antworten.",
     progress: "Schritt",
     of: "von",
     back: "Zurück",
     next: "Weiter",
     goalTitle: "Wobei können wir Sie unterstützen?",
-    goalText: "Wählen Sie einfach den Bereich, der Ihrer Situation am nächsten kommt.",
     goals: [
       ["automation", "Prozesse & Automatisierung", "Manuelle Arbeit reduzieren und Abläufe verbinden."],
       ["workplace", "Microsoft 365 & Arbeitsplatz", "Zusammenarbeit, Geräte und Benutzer sauber organisieren."],
@@ -68,7 +66,6 @@ const copy = {
       ["unsure", "Noch nicht sicher", "Wir helfen dabei, das eigentliche Problem einzuordnen."],
     ] as const,
     situationTitle: "Was ist aktuell die größte Herausforderung?",
-    situationText: "Ein paar Sätze reichen. Danach wissen wir deutlich besser, wo wir ansetzen können.",
     timeline: "Wann möchten Sie das Thema angehen?",
     timelines: [
       ["asap", "So bald wie möglich"],
@@ -78,12 +75,10 @@ const copy = {
     ] as const,
     message: "Was soll konkret besser funktionieren?",
     aboutTitle: "Mit wem sprechen wir?",
-    aboutText: "Fast geschafft – jetzt fehlen nur noch ein paar Eckdaten zu Ihnen und Ihrem Unternehmen.",
     firstName: "Vorname",
     lastName: "Nachname",
     company: "Firma",
     contactTitle: "Wie erreichen wir Sie am besten?",
-    contactText: "Wir melden uns persönlich und beziehen uns direkt auf Ihre Angaben aus den vorherigen Schritten.",
     email: "E-Mail",
     phone: "Telefonnummer",
     submit: "Anfrage senden",
@@ -100,13 +95,11 @@ const copy = {
   },
   en: {
     title: "Tell us briefly what should work better.",
-    intro: "Four short steps instead of one long form. This helps us understand your request and respond well prepared.",
     progress: "Step",
     of: "of",
     back: "Back",
     next: "Continue",
     goalTitle: "How can we support you?",
-    goalText: "Choose the area that comes closest to your current situation.",
     goals: [
       ["automation", "Processes & automation", "Reduce manual work and connect workflows."],
       ["workplace", "Microsoft 365 & workplace", "Organise collaboration, users and devices properly."],
@@ -117,7 +110,6 @@ const copy = {
       ["unsure", "Not sure yet", "We help identify the actual problem first."],
     ] as const,
     situationTitle: "What is the biggest challenge right now?",
-    situationText: "A few sentences are enough. They help us understand where to start.",
     timeline: "When would you like to address this?",
     timelines: [
       ["asap", "As soon as possible"],
@@ -127,12 +119,10 @@ const copy = {
     ] as const,
     message: "What should work better in concrete terms?",
     aboutTitle: "Who are we speaking with?",
-    aboutText: "Almost there – we only need a few details about you and your company.",
     firstName: "First name",
     lastName: "Last name",
     company: "Company",
     contactTitle: "What is the best way to reach you?",
-    contactText: "We will respond personally and refer directly to what you told us in the previous steps.",
     email: "Email",
     phone: "Phone number",
     submit: "Send enquiry",
@@ -149,13 +139,11 @@ const copy = {
   },
   sq: {
     title: "Na tregoni shkurt çfarë duhet të funksionojë më mirë.",
-    intro: "Katër hapa të shkurtër në vend të një formulari të gjatë. Kështu e kuptojmë më mirë kërkesën dhe përgjigjemi të përgatitur.",
     progress: "Hapi",
     of: "nga",
     back: "Kthehu",
     next: "Vazhdo",
     goalTitle: "Si mund t’ju ndihmojmë?",
-    goalText: "Zgjidhni fushën që i afrohet më shumë situatës suaj.",
     goals: [
       ["automation", "Procese & automatizim", "Reduktoni punën manuale dhe lidhni proceset."],
       ["workplace", "Microsoft 365 & workplace", "Organizoni bashkëpunimin, përdoruesit dhe pajisjet."],
@@ -166,7 +154,6 @@ const copy = {
       ["unsure", "Ende jo i sigurt", "Ne ju ndihmojmë të identifikoni problemin e vërtetë."],
     ] as const,
     situationTitle: "Cila është sfida më e madhe aktualisht?",
-    situationText: "Mjaftojnë disa fjali. Kjo na tregon ku duhet të fillojmë.",
     timeline: "Kur dëshironi ta trajtoni këtë temë?",
     timelines: [
       ["asap", "Sa më shpejt"],
@@ -176,12 +163,10 @@ const copy = {
     ] as const,
     message: "Çfarë duhet të funksionojë konkretisht më mirë?",
     aboutTitle: "Me kë po flasim?",
-    aboutText: "Pothuajse mbaroi – na duhen vetëm disa të dhëna për ju dhe kompaninë.",
     firstName: "Emri",
     lastName: "Mbiemri",
     company: "Kompania",
     contactTitle: "Si mund t’ju kontaktojmë më mirë?",
-    contactText: "Do t’ju përgjigjemi personalisht dhe duke iu referuar përgjigjeve tuaja.",
     email: "Email",
     phone: "Numri i telefonit",
     submit: "Dërgo kërkesën",
@@ -338,13 +323,11 @@ export function ContactForm({ home = false }: { home?: boolean }) {
   }
 
   const stepTitles = [t.goalTitle, t.situationTitle, t.aboutTitle, t.contactTitle];
-  const stepTexts = [t.goalText, t.situationText, t.aboutText, t.contactText];
 
   return (
     <form ref={formRef} id="angebotsanfrage" tabIndex={-1} aria-labelledby="contact-form-title" onSubmit={handleSubmit} noValidate className={home ? "contact-panel @container min-w-0 scroll-mt-24 text-left focus:outline-none" : "@container mx-auto max-w-3xl scroll-mt-24 rounded-[2rem] border border-border bg-card p-6 text-left shadow-premium focus:outline-none sm:p-10"}>
       <div className={home ? "sr-only" : "text-center"}>
         <h3 id="contact-form-title" className="text-3xl font-semibold tracking-[-0.04em]">{t.title}</h3>
-        <p className="mx-auto mt-3 max-w-xl leading-7 text-muted-foreground">{t.intro}</p>
       </div>
 
       {selectedOffers.length > 0 && (
@@ -367,7 +350,6 @@ export function ContactForm({ home = false }: { home?: boolean }) {
       <fieldset disabled={sending} className="contact-step mt-6 min-w-0" key={step}>
         <legend className="sr-only">{stepTitles[step]}</legend>
         <h4 ref={stepTitleRef} tabIndex={-1} className="scroll-mt-24 text-2xl font-medium tracking-[-0.04em] outline-none @min-[38rem]:text-3xl">{stepTitles[step]}</h4>
-        <p className={home ? "mt-1 leading-6 text-muted-foreground" : "mt-2 max-w-2xl leading-7 text-muted-foreground"}>{stepTexts[step]}</p>
 
         {step === 0 && (
           <div className={`${home ? "mt-5" : "mt-7"} ${choiceGrid}`}>
@@ -392,7 +374,7 @@ export function ContactForm({ home = false }: { home?: boolean }) {
         )}
 
         {step === 1 && (
-          <div className="mt-7 space-y-7">
+          <div className="mt-6 space-y-6">
             <fieldset className="min-w-0">
               <legend className="text-sm font-medium">{t.timeline}</legend>
               <div className={`mt-3 ${choiceGrid}`}>
@@ -419,13 +401,13 @@ export function ContactForm({ home = false }: { home?: boolean }) {
               {t.message}
               {selectedOffers.length > 0 && <span id="message-hint" className="mt-2 block text-sm font-normal leading-6 text-muted-foreground">{messageRequired ? offerMessageCopy[locale].messageIndividual : offerMessageCopy[locale].messageOptional}</span>}
               <textarea name="message" required={messageRequired} aria-describedby={selectedOffers.length > 0 ? "message-hint" : undefined} rows={5} value={values.message} onChange={(event) => setValues((current) => ({ ...current, message: event.target.value }))} maxLength={2000} aria-invalid={Boolean(errors.message)} className={`${fieldClass} resize-y`} placeholder={locale === "de" ? "Zum Beispiel: Angebote werden heute mehrfach übertragen, Freigaben laufen per E-Mail und niemand sieht den aktuellen Stand …" : undefined} />
-              <span className="mt-2 flex justify-between gap-4 text-sm text-muted-foreground"><span>{errors.message && <span className="status-error">{errors.message}</span>}</span><span>{values.message.length}/2000</span></span>
+              <span className="mt-2 flex justify-between gap-4 text-sm text-muted-foreground"><span>{errors.message && <span role="alert" className="status-error">{errors.message}</span>}</span><span>{values.message.length}/2000</span></span>
             </label>
           </div>
         )}
 
         {step === 2 && (
-          <div className="contact-fields mt-7 grid gap-5">
+          <div className="contact-fields mt-6 grid gap-5">
             {(["firstName", "lastName"] as const).map((name) => (
               <label key={name} className="text-sm font-medium">
                 {t[name]}
@@ -439,29 +421,29 @@ export function ContactForm({ home = false }: { home?: boolean }) {
                   aria-invalid={Boolean(errors[name])}
                   className={fieldClass}
                 />
-                {errors[name] && <span className="mt-2 block text-sm status-error">{errors[name]}</span>}
+                {errors[name] && <span role="alert" className="mt-2 block text-sm status-error">{errors[name]}</span>}
               </label>
             ))}
             <label className="text-sm font-medium col-span-full">
               {t.company}
               <input name="company" required autoComplete="organization" value={values.company} onChange={(event) => setValues((current) => ({ ...current, company: event.target.value }))} maxLength={120} aria-invalid={Boolean(errors.company)} className={fieldClass} />
-              {errors.company && <span className="mt-2 block text-sm status-error">{errors.company}</span>}
+              {errors.company && <span role="alert" className="mt-2 block text-sm status-error">{errors.company}</span>}
             </label>
           </div>
         )}
 
         {step === 3 && (
-          <div className="contact-fields mt-7 grid gap-5">
+          <div className="contact-fields mt-6 grid gap-5">
             <label className="text-sm font-medium">
               {t.email}
               <input name="email" required type="email" inputMode="email" autoComplete="email" value={values.email} onChange={(event) => setValues((current) => ({ ...current, email: event.target.value }))} maxLength={254} aria-invalid={Boolean(errors.email)} className={fieldClass} />
-              {errors.email && <span className="mt-2 block text-sm status-error">{errors.email}</span>}
+              {errors.email && <span role="alert" className="mt-2 block text-sm status-error">{errors.email}</span>}
             </label>
 
             <label className="text-sm font-medium">
               {t.phone}
               <input name="phone" required type="tel" inputMode="tel" autoComplete="tel" value={values.phone} onChange={(event) => setValues((current) => ({ ...current, phone: event.target.value.replace(/(?!^\+)\D/g, "").replace(/\+(?=.+\+)/g, "") }))} maxLength={21} aria-invalid={Boolean(errors.phone)} className={fieldClass} />
-              {errors.phone && <span className="mt-2 block text-sm status-error">{errors.phone}</span>}
+              {errors.phone && <span role="alert" className="mt-2 block text-sm status-error">{errors.phone}</span>}
             </label>
           </div>
         )}
@@ -475,16 +457,16 @@ export function ContactForm({ home = false }: { home?: boolean }) {
       <div className="contact-actions">
         {step > 0 && (
           <button type="button" onClick={goBack} disabled={sending} className="inline-flex min-h-12 items-center justify-center rounded-full border border-border px-6 text-sm font-medium transition hover:bg-muted disabled:text-muted-foreground">
-            <ArrowLeft className="mr-2 size-4" strokeWidth="var(--icon-medium)" /> {t.back}
+            {t.back}
           </button>
         )}
         {step < totalSteps - 1 ? (
           <button type="button" onClick={goNext} className={primaryButton}>
-            {t.next} <ArrowRight className="ml-2 size-4" strokeWidth="var(--icon-medium)" />
+            {t.next}
           </button>
         ) : (
           <button type="submit" disabled={status === "sending"} className={primaryButton}>
-            {status === "sending" ? t.sending : t.submit} {status !== "sending" && <ArrowRight className="ml-2 size-4" strokeWidth="var(--icon-medium)" />}
+            {status === "sending" ? t.sending : t.submit}
           </button>
         )}
       </div>

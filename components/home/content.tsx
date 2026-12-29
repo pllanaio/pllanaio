@@ -7,18 +7,17 @@ import { useEffect, useRef, useState } from "react";
 import { CookieBanner } from "@/components/cookie-banner";
 import { homeCopy } from "@/components/home/copy";
 import { Hero } from "@/components/home/hero";
-import { NorthEast, Refresh, Search, Team } from "@/components/home/icons";
+import { ChevronRight } from "lucide-react";
 import { ScrollMotion } from "@/components/home/scroll-motion";
 import { useLocale } from "@/components/locale-provider";
 import { contactEmail, partnerCompanies } from "@/lib/site-content";
 
 function References() {
-  const { locale, t } = useLocale();
+  const { locale } = useLocale();
   return (
     <section id="referenzen" className="home-clients">
       <div className="home-width">
         <Link href="/referenzen" prefetch={false}>
-          <p className="home-label">{t.nav[1]}</p>
           <h2>{homeCopy[locale].clients}</h2>
         </Link>
         {partnerCompanies.map((partner) => (
@@ -33,17 +32,15 @@ function References() {
 }
 
 const servicePages = ["/strategische-digitalisierung", "/leistungen/cloud-app-care", "/leistungen/individual-care"];
-const approachIcons = [Search, Team, Refresh];
 
 function Services() {
-  const { locale, t } = useLocale();
+  const { locale } = useLocale();
   const copy = homeCopy[locale];
 
   return (
     <section id="leistungen" className="home-services">
       <div className="home-width">
         <div className="service-heading">
-          <p className="home-label">{t.nav[0]}</p>
           <h2>{copy.servicesTitle}</h2>
         </div>
         <div className="service-story" data-scene="services">
@@ -54,9 +51,8 @@ function Services() {
           <div className="service-list">
             {copy.services.map(([title, text], index) => (
               <Link key={title} className="service-line" href={servicePages[index]} prefetch={false}>
-                <span aria-hidden="true">0{index + 1}</span>
                 <div><h3>{title}</h3><p>{text}</p></div>
-                <NorthEast />
+                <ChevronRight aria-hidden="true" />
               </Link>
             ))}
           </div>
@@ -64,7 +60,7 @@ function Services() {
         <p className="home-product">
           {copy.werkfolio[0]} <a href="/produkte/werkfolio">{copy.werkfolio[1]}</a> {copy.werkfolio[2]}
         </p>
-        <Link href="/leistungen" prefetch={false} className="home-action home-outline">{copy.allServices}<NorthEast /></Link>
+        <Link href="/leistungen" prefetch={false} className="home-action home-outline">{copy.allServices}</Link>
       </div>
     </section>
   );
@@ -75,19 +71,16 @@ function Approach() {
   const copy = homeCopy[locale];
   return (
     <section id="denkweise" className="home-width home-approach">
-      <p className="home-label">{copy.why}</p>
       <h2>{copy.approachTitle}</h2>
       <div className="approach-steps">
-        {copy.approach.map(([title, text], index) => {
-          const Icon = approachIcons[index];
-          return (
-            <article key={index} data-scene="reveal">
-              <div><Icon /><h3>{title}</h3><p>{text}</p></div>
-            </article>
-          );
-        })}
+        {copy.approach.map(([title, text]) => (
+          <article key={title}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
       </div>
-      <Link href="/ueber-uns" prefetch={false} className="home-more">{copy.more}<NorthEast /></Link>
+      <Link href="/ueber-uns" prefetch={false} className="home-more">{copy.more}</Link>
     </section>
   );
 }
@@ -101,7 +94,7 @@ function WebsiteCheck() {
         <div>
           <h2>{copy.checkTitle}</h2>
           <p>{copy.checkText}</p>
-          <Link className="home-action" href="/website-check" prefetch={false}>{copy.checkCta}<NorthEast /></Link>
+          <Link className="home-action" href="/website-check" prefetch={false}>{copy.checkCta}</Link>
         </div>
         <picture>
           <source media="(max-width: 840px)" srcSet="/home/orb-small.avif" />
@@ -126,17 +119,14 @@ function Contact() {
     if (section.current) observer.observe(section.current);
     return () => observer.disconnect();
   }, []);
-  const { locale, t } = useLocale();
+  const { locale } = useLocale();
   const copy = homeCopy[locale];
   return (
     <section ref={section} onFocus={() => setReady(true)} id="kontakt" className="home-width home-contact">
-      <div data-scene="reveal">
-        <div>
-          <p className="home-label">{t.nav[3]}</p>
-          <h2>{copy.contactTitle}</h2>
-          <p>{copy.contactText}</p>
-          <a className="home-more" href={`mailto:${contactEmail}`}>{contactEmail}<NorthEast /></a>
-        </div>
+      <div>
+        <h2>{copy.contactTitle}</h2>
+        <p>{copy.contactText}</p>
+        <a className="home-more" href={`mailto:${contactEmail}`}>{contactEmail}</a>
       </div>
       <div className="min-h-96 min-w-0">
         {ready && <ContactForm home />}

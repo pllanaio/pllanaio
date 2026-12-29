@@ -4,7 +4,7 @@ import { werkfolioUrls } from "./site-content";
 
 export const homeTitle = `IT-Beratung & Digitalisierung | ${businessName}`;
 export const homeDescription =
-  "IT-Beratung für Unternehmen in Fürstenfeldbruck und München. Wir betreuen Microsoft 365, verbinden Ihre Software und automatisieren wiederkehrende Aufgaben.";
+  "IT-Beratung und Softwareentwicklung für Unternehmen. Wir betreuen Microsoft 365, verbinden Ihre Anwendungen und automatisieren wiederkehrende Aufgaben.";
 
 const serviceSchema = {
   "@type": "Service",

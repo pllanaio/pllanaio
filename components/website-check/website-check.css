@@ -19,14 +19,14 @@
   align-items: center;
   justify-content: center;
   gap: .55em;
-  min-height: 36px;
+  min-height: 44px;
   padding-inline: 1.05em;
   font-size: 13px;
   font-weight: 540;
   color: var(--muted-foreground);
   cursor: pointer;
   border-radius: var(--radius-pill);
-  transition: background .2s, color .2s;
+  transition: background-color 150ms, color 150ms;
 }
 .check-device span svg { width: 1.2em; height: 1.2em; }
 .check-device label:hover span { color: var(--foreground); }
@@ -36,13 +36,13 @@
 .check-url {
   display: flex;
   margin-top: .75rem;
-  background: linear-gradient(112deg, #16151e, #09090d 70%);
+  background: var(--surface-card);
   box-shadow: var(--edge);
   border: 1px solid #cfc1ff50;
   padding: 5px;
   border-radius: var(--radius-pill);
   gap: .5rem;
-  transition: border-color .22s;
+  transition: border-color 150ms;
 }
 .check-url input {
   flex: 1;
@@ -60,13 +60,11 @@
 .check-url .home-action:focus-visible { outline-offset: 1px; }
 .check-jump { margin-top: 1rem; }
 .check-jump a { min-height: 44px; text-underline-offset: .3em; }
-.check-jump svg { color: var(--cobalt); transition: transform .25s; }
-.check-jump a:hover svg { transform: translateY(3px); }
 .check-progress span {
   height: 3px;
   flex: 1;
   background: var(--line-strong);
-  transition: background .25s;
+  transition: background-color 150ms;
 }
 .check-progress span[data-active=true] { background: var(--cobalt); }
 
@@ -91,8 +89,6 @@
   font-size: clamp(14px, 1.09vw, 18px);
   font-weight: 550;
 }
-.check-benefits li { display: flex; align-items: center; gap: .6rem; }
-.check-benefits svg { color: var(--cobalt); stroke-width: var(--icon-medium); }
 .check-heading {
   font-size: clamp(22px, 1.85vw, 32px);
   font-weight: 540;
@@ -106,14 +102,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   overflow-wrap: anywhere;
 }
-.check-grid > article { border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.check-areas .page-index {
-  color: var(--muted-foreground);
-  font-size: .875rem;
-  letter-spacing: .08em;
-  font-weight: 500;
-}
-.check-areas .page-index svg { width: 32px; height: 32px; stroke-width: var(--icon-normal); color: var(--cobalt); }
+
 .check-areas .page-copy { font-size: clamp(16px, 1.16vw, 19px); }
 .check-areas h3 { hyphens: auto; }
 .check-scope {
@@ -144,18 +133,9 @@
   min-width: 0;
 }
 .check-results [data-rating] { font-variant-numeric: tabular-nums; }
-.check-score { font-size: clamp(48px, 4.5vw, 76px); letter-spacing: -.055em; font-weight: 540; line-height: 1; margin-top: .33em; }
-.check-gauge { background: var(--line-strong); height: 5px; border-radius: 6px; margin-block: 1rem; }
-.check-gauge span { display: block; background: currentColor; height: 100%; border-radius: inherit; transform-origin: left; }
+.check-score { font-size: clamp(48px, 4.5vw, 76px); letter-spacing: -.055em; font-weight: 540; line-height: 1; margin-block: 12px; }
 .check-analysis[open] summary, .check-analysis summary:hover { color: var(--cobalt); }
 .check-analysis[open] summary + div { padding-inline: 1rem; background: color-mix(in srgb, var(--cobalt) 4%, transparent); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .check-gauge span { animation: gauge-in .75s cubic-bezier(.2,.75,.25,1); }
-  .check-form[aria-busy=true] button svg { animation: scan-spin 1.6s linear infinite; }
-}
-@keyframes gauge-in { from { transform: scaleX(0); } }
-@keyframes scan-spin { to { transform: rotate(1turn); } }
 
 .check-details {
   display: flex;
@@ -188,10 +168,7 @@
 @media (max-width: 600px) {
   .check-grid, .check-scope { grid-template-columns: minmax(0, 1fr); }
   .check-grid { gap: 1.75rem; }
-  .check-grid > article { padding-top: 1rem; }
-  .check-grid .check-heading { margin-top: 1rem; }
   .check-benefits { gap: 1rem; font-size: 13px; }
-  .check-benefits li { align-items: start; gap: .35rem; }
   .check-analysis summary { display: grid; grid-template-columns: 1fr auto; gap: .75rem; }
   .check-analysis summary > div:nth-child(2) { display: flex; align-items: baseline; gap: .5rem; text-align: left; }
   .check-analysis summary > .page-index { grid-row: 1; grid-column: 2; }

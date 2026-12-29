@@ -1,8 +1,6 @@
 import { privatePageMetadata } from "@/lib/page-seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
-import { NorthEast } from "@/components/home/icons";
 import { PageHero, PageShell } from "@/components/interior";
 import { ReportDetails } from "@/components/website-check/result-components";
 import { verifyEncryptedToken } from "@/lib/website-check/tokens";
@@ -34,10 +32,10 @@ export default async function WebsiteCheckReportPage({ params }: { params: Promi
         actions={
           <>
             <a href={pdfUrl} download className="home-action check-cta">
-              Report als PDF herunterladen <ArrowRight className="rotate-90" />
+              Report als PDF herunterladen
             </a>
             <Link href="/website-check" prefetch={false} className="home-action home-outline">
-              Neuen Check starten <NorthEast />
+              Neuen Check starten
             </Link>
           </>
         }
@@ -50,7 +48,7 @@ export default async function WebsiteCheckReportPage({ params }: { params: Promi
           <section className="mt-16 border-t border-border pt-10">
             <h2 className="check-heading">Erweiterte Analyse nicht gespeichert</h2>
             <p className="page-copy">Dieser Report stammt aus einer älteren Analyse. Starten Sie einen neuen Check, damit auch die Bereiche 1 bis 19 im Report und im PDF enthalten sind.</p>
-            <Link href="/website-check" prefetch={false} className="home-more mt-6">Neuen Check starten <NorthEast /></Link>
+            <Link href="/website-check" prefetch={false} className="home-more mt-6">Neuen Check starten</Link>
           </section>
         )}
 
@@ -65,8 +63,8 @@ export default async function WebsiteCheckReportPage({ params }: { params: Promi
           <div>
             <p className="page-copy">Die Ergebnisse sind eine technische Momentaufnahme und ersetzen keine vollständige fachliche Prüfung. In einem unverbindlichen Gespräch können die Befunde nach geschäftlicher Relevanz, Aufwand und realistischer Wirkung priorisiert werden.</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link href="/#kontakt" prefetch={false} className="home-action check-cta">Unverbindliches Erstgespräch vereinbaren <NorthEast /></Link>
-              <a href={pdfUrl} download className="home-action home-outline">PDF herunterladen <ArrowRight className="rotate-90" /></a>
+              <Link href="/#kontakt" prefetch={false} className="home-action check-cta">Unverbindliches Erstgespräch vereinbaren</Link>
+              <a href={pdfUrl} download className="home-action home-outline">PDF herunterladen</a>
             </div>
           </div>
         </div>

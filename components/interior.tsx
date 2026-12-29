@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { DisclosureIcon, NorthEast } from "@/components/home/icons";
+import { DisclosureIcon } from "@/components/home/icons";
 import { ScrollMotion } from "@/components/home/scroll-motion";
 
 export function PageShell({ children, lang }: { children: ReactNode; lang?: string }) {
@@ -18,7 +18,7 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 }
 
 type HeroProps = {
-  label: string;
+  label?: string;
   title: string;
   titleId?: string;
   accent?: string;
@@ -40,7 +40,7 @@ export function PageHero({ label, title, titleId, accent, description, art, comp
       {preload && <link rel="preload" as="image" href={artwork} media={small ? "(width > 840px)" : undefined} fetchPriority="high" />}
       <div className="home-width">
         <div className="page-message">
-          <SectionLabel>{label}</SectionLabel>
+          {label && <SectionLabel>{label}</SectionLabel>}
           <h1 id={titleId}>
             {title}{accent && <> <span>{accent}</span></>}
           </h1>
@@ -81,13 +81,13 @@ export function Accordion({ items }: { items: readonly { question: string; answe
 
 export function Callout({ title, text, label, href }: { title: string; text: string; label: string; href: string }) {
   return (
-    <section className="page-callout page-dark" data-scene="callout">
+    <section className="page-callout page-dark">
       <div className="home-width page-section">
         <div>
           <h2 className="page-title">{title}</h2>
           <p className="page-copy">{text}</p>
         </div>
-        <Link prefetch={false} href={href} className="home-action">{label}<NorthEast /></Link>
+        <Link prefetch={false} href={href} className="home-action">{label}</Link>
       </div>
     </section>
   );

@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, Check } from "lucide-react";
-import { DisclosureIcon, NorthEast } from "@/components/home/icons";
+import { Check, ChevronRight } from "lucide-react";
+import { DisclosureIcon } from "@/components/home/icons";
 import { PageHero, PageShell, SectionLabel } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
 import { useOfferSelection } from "@/components/offer-selection-provider";
-import { ServiceMark } from "@/components/services/service-mark";
 import { ServicePricePreview } from "@/components/services/service-price-preview";
 import { ServiceContact } from "@/components/services/service-contact";
 import { additionalHourlyRate, portfolioCopy, servicePackages } from "@/lib/service-packages";
@@ -31,17 +30,16 @@ function ServiceDetailLink({ packageId }: { packageId: ServicePackageId }) {
   const label = servicesUiCopy[locale].details;
   return (
     <Link href={service.href} prefetch={false} className="home-more" aria-label={`${service.name}: ${label}`}>
-      {label}<NorthEast />
+      {label}
     </Link>
   );
 }
 
 function Features({ items }: { items: readonly string[] }) {
   return (
-    <ul className="mt-4 space-y-3">
+    <ul className="mt-4 list-disc space-y-3 pl-5">
       {items.map((feature) => (
-        <li key={feature} className="flex items-start gap-3 leading-6">
-          <Check className="mt-1 size-4 shrink-0 text-[var(--cobalt)]" strokeWidth="var(--icon-normal)" aria-hidden="true" />
+        <li key={feature} className="leading-6">
           {feature}
         </li>
       ))}
@@ -69,7 +67,7 @@ function SelectOffer({ name, group, selection }: { name: string; group: readonly
   return (
     <div className="offer-submit">
       <button type="button" className="home-action form-action" disabled={sending} onClick={select} aria-label={`${name}: ${label}`}>
-        {label}<ArrowRight />
+        {label}
       </button>
       {matchesRequest && <p><Check aria-hidden="true" />{choice.selected}</p>}
     </div>
@@ -121,7 +119,7 @@ function CareCard({ service, showDetailLink }: { service: (typeof servicePackage
         )}
 
         <div aria-live="polite" aria-atomic="true">
-          <div className="offer-price" key={mode}>
+          <div className="offer-price">
             {hasSetup && setupPrice !== null && (
               <div>
                 <p>{choice.once}</p>
@@ -234,28 +232,25 @@ export function ServicePackages() {
   return (
     <PageShell>
       <PageHero
-        label={ui.packages}
         title={ui.packageTitle}
         accent={ui.packageAccent}
         description={ui.packageIntro}
         art="rings"
         actions={
           <>
-            <a className="home-action" href="#pakete">{ui.compare}<ArrowRight className="rotate-90" /></a>
-            <Link href="/leistungen" prefetch={false} className="home-action home-outline">{ui.overview}<NorthEast /></Link>
+            <a className="home-action" href="#pakete">{ui.compare}</a>
+            <Link href="/leistungen" prefetch={false} className="home-action home-outline">{ui.overview}</Link>
           </>
         }
       />
       <section id="pakete" className="home-width page-section">
-        <SectionLabel>{ui.pricing}</SectionLabel>
         <h2 className="page-title">{copy.title}</h2>
         <p className="page-copy max-w-3xl">{copy.intro}</p>
         <p className="mt-5 font-medium">{selectionCopy[locale].requestNote}</p>
         <nav className="offer-index" aria-label={ui.compare}>
           {serviceLinks.map(({ slug, packageId, name }) => (
             <a key={slug} href={`#offer-${packageId}`}>
-              <ServiceMark packageId={packageId} />
-              <ArrowDownRight size={20} aria-hidden="true" />
+              <ChevronRight size={20} aria-hidden="true" />
               <span className="offer-name">{name}</span>
               <ServicePricePreview packageId={packageId} compact />
             </a>

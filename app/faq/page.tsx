@@ -1,6 +1,5 @@
 import { breadcrumbs, pageMetadata, publisher, questions, serializeJsonLd, siteUrl, website } from "@/lib/page-seo";
-import { ArrowRight } from "lucide-react";
-import { Accordion, Callout, PageHero, PageShell, SectionLabel } from "@/components/interior";
+import { Accordion, Callout, PageHero, PageShell } from "@/components/interior";
 
 const url = `${siteUrl}/faq`;
 const title = "FAQ zu Digitalisierung & IT";
@@ -15,7 +14,7 @@ const faqs = [
   { question: "Wie gehen Sie mit IT-Security und Backups um?", answer: "Wir betrachten unter anderem Berechtigungen, MFA, Geräte, Backup, Wiederherstellung, Monitoring und Zuständigkeiten. Entscheidend ist nicht nur, dass Sicherungen existieren, sondern dass Wiederherstellung und Verantwortlichkeiten nachvollziehbar sind." },
   { question: "Gibt es feste Pakete für die laufende Betreuung?", answer: "Ja. Web Care, Workplace Care und Cloud & App Care bieten definierte Betreuungsrahmen. Individuelle Software-, Automatisierungs- und Integrationsvorhaben werden passend zum Projekt angeboten." },
   { question: "Was prüft der kostenlose Website-Check?", answer: "Der Website-Check bewertet öffentlich sichtbare technische Signale wie Performance, SEO-Grundlagen, Security-Header, Technologieindikatoren und weitere technische Merkmale. Er ist eine automatisierte Momentaufnahme und ersetzt keine vollständige fachliche oder rechtliche Prüfung." },
-  { question: "Arbeiten Sie nur regional?", answer: "Nein. Viele Leistungen können remote erbracht werden. Für regionale Projekte und Vor-Ort-Termine ist Leon Pllana IT-Solutions im Raum Fürstenfeldbruck und München ansässig." },
+  { question: "Arbeiten Sie nur regional?", answer: "Nein. Viele Aufgaben erledigen wir per Fernzugriff. Termine vor Ort vereinbaren wir nach Bedarf." },
 ];
 
 export const metadata = pageMetadata(title, description, url);
@@ -43,17 +42,15 @@ export default function FAQPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       <PageShell lang="de">
         <PageHero
-          label="FAQ"
           title="Häufige Fragen"
           accent="zu IT-Projekten."
-          description="Wie läuft ein Projekt ab? Was gehört zur Betreuung? Hier finden Sie Antworten zu unserer Arbeit und zum Website-Check."
+          description="Wie beginnt die Zusammenarbeit? Welche Aufgaben übernehmen wir, wenn Sie bereits einen IT-Dienstleister haben?"
           art="helix"
-          actions={<a className="home-action" href="#fragen">Zu den Fragen <ArrowRight className="rotate-90" /></a>}
+          actions={<a className="home-action" href="#fragen">Zu den Fragen</a>}
         />
         <section id="fragen" className="page-section home-width page-columns">
           <header>
-            <SectionLabel>Zusammenarbeit</SectionLabel>
-            <h2 className="page-title">Das fragen uns Unternehmen.</h2>
+            <h2 className="page-title">Zusammenarbeit und Betreuung</h2>
           </header>
           <Accordion items={faqs} />
         </section>

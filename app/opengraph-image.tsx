@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { homeCopy } from "@/components/home/copy";
 
-const [, headline, accent] = homeCopy.de.slides[0];
+const [, headline, accent, description] = homeCopy.de.slides[0];
 
 export const alt = `Leon Pllana IT-Solutions – ${headline} ${accent}`;
 export const size = { width: 1200, height: 630 };
@@ -35,24 +35,13 @@ export default async function OpenGraphImage() {
           width: 57, height: 57, backgroundImage: `url(data:image/png;base64,${logo})`,
           backgroundSize: "57px 57px", backgroundRepeat: "no-repeat",
         }} />
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 32, letterSpacing: "-1.4px", WebkitTextStroke: "1px white" }}>Leon Pllana</div>
-          <div style={{ fontSize: 13, letterSpacing: "4.5px", marginTop: 3 }}>IT-SOLUTIONS</div>
-        </div>
+        <div style={{ fontSize: 36, letterSpacing: "-1.8px", WebkitTextStroke: "1px white" }}>pllana.io</div>
       </div>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 17, fontSize: 17, letterSpacing: "3.2px", marginBottom: 27 }}>
-          <div style={{ width: 52, height: 4, backgroundColor: "#bdabff" }} />
-          IT-BERATUNG &amp; DIGITALISIERUNG
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 88, letterSpacing: "-3.1px", lineHeight: 1.05 }}>
-          <div style={{ WebkitTextStroke: "2px white" }}>{headline}</div>
-          <div style={{ color: "transparent", backgroundImage: "linear-gradient(155deg, #decdff, #926bfa)", backgroundClip: "text" }}>
-            {accent}
-          </div>
-        </div>
+      <div style={{ display: "flex", flexDirection: "column", fontSize: 88, letterSpacing: "-3.1px", lineHeight: 1.05, WebkitTextStroke: "2px white" }}>
+        <div>{headline}</div>
+        <div>{accent}</div>
       </div>
-      <div style={{ fontSize: 23, letterSpacing: "-.5px", color: "#c9cbd6" }}>pllana.io</div>
+      <div style={{ width: 505, fontSize: 26, lineHeight: 1.4, letterSpacing: "-.5px", color: "#c9cbd6" }}>{description}</div>
     </div>,
     size,
   );

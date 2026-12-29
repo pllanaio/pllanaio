@@ -2,25 +2,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import {
-  ArrowLeft, ArrowDown, CalendarDays, ChartNoAxesColumn, FileText, Folder,
-  Layers, Maximize2, Smartphone, type LucideIcon,
-} from "lucide-react";
+import { Maximize2 } from "lucide-react";
 import { NorthEast } from "@/components/home/icons";
-import { Callout, PageShell, SectionLabel } from "@/components/interior";
+import { Callout, PageShell } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
-import { featureIds, productsCopy, werkfolioCopy, werkfolioImage, type FeatureId } from "@/lib/products/content";
+import { featureIds, productsCopy, werkfolioCopy, werkfolioImage } from "@/lib/products/content";
 import { werkfolioUrls } from "@/lib/site-content";
 import "./products.css";
-
-const featureIcons = {
-  angebot: FileText,
-  kalender: CalendarDays,
-  zeiten: Smartphone,
-  akte: Folder,
-  berichte: Layers,
-  ergebnis: ChartNoAxesColumn,
-} satisfies Record<FeatureId, LucideIcon>;
 
 const views = ["ergebnis", "ueberblick", "mobil"] as const;
 const viewLabels = {
@@ -85,12 +73,12 @@ export function WerkfolioDetail() {
         <div className="home-width">
           <div className="page-message">
             <a href="/produkte" className="product-back">
-              <ArrowLeft aria-hidden="true" />{t.products}
+              {t.products}
             </a>
             <h1>Werkfolio</h1>
             <p className="page-intro">{copy.intro}</p>
             <div className="page-actions">
-              <a className="home-action" href="#funktionen">{copy.seeFeatures}<ArrowDown aria-hidden="true" /></a>
+              <a className="home-action" href="#funktionen">{copy.seeFeatures}</a>
               <a className="home-action home-outline" href={site}>{copy.visit}<NorthEast /></a>
             </div>
           </div>
@@ -99,25 +87,18 @@ export function WerkfolioDetail() {
       </section>
       <section id="funktionen" className="home-width page-section page-columns product-features" aria-labelledby="feature-title">
         <header>
-          <SectionLabel>{copy.label}</SectionLabel>
           <h2 id="feature-title" className="page-title">{copy.heading}</h2>
           <a className="home-more" href={demo}>{copy.demo}<NorthEast /></a>
         </header>
         <div className="product-feature-list">
           {featureIds.map((id) => {
             const [title, text] = copy.features[id];
-            const Icon = featureIcons[id];
             return (
-              <article key={id} data-scene="reveal">
-                <div>
-                  <Icon aria-hidden="true" />
-                  <div>
-                    <h3>
-                      <a href={`${demo}#${id}`}>{title}<span className="sr-only"> – {copy.demo}</span><NorthEast /></a>
-                    </h3>
-                    <p className="page-copy">{text}</p>
-                  </div>
-                </div>
+              <article key={id}>
+                <h3>
+                  <a href={`${demo}#${id}`}>{title}<span className="sr-only"> – {copy.demo}</span><NorthEast /></a>
+                </h3>
+                <p className="page-copy">{text}</p>
               </article>
             );
           })}

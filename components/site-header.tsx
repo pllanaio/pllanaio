@@ -5,7 +5,6 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { Brand } from "./brand";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NorthEast } from "@/components/home/icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLocale } from "@/components/locale-provider";
 import { serviceLinks } from "@/lib/services/catalog";
@@ -131,7 +130,7 @@ export function SiteHeader() {
 
         <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher compact />
-          <Link prefetch={false} href={contactHref} onClick={closeNavigation} className="home-nav-cta">{t.nav[3]}<NorthEast /></Link>
+          <Link prefetch={false} href={contactHref} onClick={closeNavigation} className="home-nav-cta">{t.nav[3]}</Link>
           <button
             ref={mobileButtonRef}
             type="button"
@@ -174,7 +173,7 @@ export function SiteHeader() {
           ))}
         </ul>
         <div className="mx-auto mt-4 max-w-7xl border-t border-border pt-4">
-          <Link href={contactHref} prefetch={false} className="home-action" onClick={closeNavigation}>{t.nav[3]}<NorthEast /></Link>
+          <Link href={contactHref} prefetch={false} className="home-action" onClick={closeNavigation}>{t.nav[3]}</Link>
         </div>
       </nav>
     </header>

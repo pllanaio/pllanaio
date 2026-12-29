@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { SectionLabel } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
 import { WebsiteCheckSuccess } from "@/components/website-check/report-lead-form";
 import { ReportDetails } from "@/components/website-check/result-components";
@@ -22,7 +21,6 @@ export function WebsiteCheckResults({ result, marketingConfirmationSent }: Resul
 
   return (
     <section className="home-width page-section check-results" aria-labelledby="website-check-result-title">
-      <SectionLabel>{t.report}</SectionLabel>
       <h2 ref={titleRef} tabIndex={-1} id="website-check-result-title" className="page-title scroll-mt-32">
         {t.resultFor} {result.domain}
       </h2>

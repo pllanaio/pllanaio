@@ -7,7 +7,7 @@ export const webCareCopy = {
     seoDescription: "Websites für Unternehmen in München und Umgebung: von Domain und Gestaltung bis Go-live. Mit optionaler laufender Wartung und Inhaltspflege durch Web Care.",
     eyebrow: "Web Care · Websites für Unternehmen",
     heading: "Website-Erstellung und Wartung für Ihr Unternehmen.",
-    intro: "Ihre Website soll erklären, was Sie leisten, Vertrauen schaffen und den Weg zur Anfrage erleichtern. Leon Pllana IT-Solutions aus Fürstenfeldbruck begleitet Unternehmen in München und 50 km Umland von der ersten Struktur bis zur Veröffentlichung – auf Wunsch mit anschließender Betreuung.",
+    intro: "Wir planen mit Ihnen die Seitenstruktur, gestalten die Website und veröffentlichen sie. Auf Wunsch übernehmen wir anschließend Wartung und Inhaltspflege.",
     problemsTitle: "Kommt Ihnen das bekannt vor?",
     problems: [
       "Ihre Leistungen haben sich weiterentwickelt, auf der Website stehen noch alte Informationen.",
@@ -49,7 +49,7 @@ export const webCareCopy = {
     seoDescription: "Company websites in Munich and the surrounding area: from domain and design to go-live. Add ongoing maintenance and content updates with Web Care.",
     eyebrow: "Web Care · Company websites",
     heading: "Website creation and maintenance for your business.",
-    intro: "Your website should explain what you do, build trust and make it easy to enquire. Based in Fürstenfeldbruck, Leon Pllana IT-Solutions supports companies in Munich and within 50 km, from the initial structure to launch – with ongoing support if you need it.",
+    intro: "We plan the site structure with you, design the pages and publish your website. We can also maintain the site and update its content after launch.",
     problemsTitle: "Does this sound familiar?",
     problems: [
       "Your services have evolved, but your website still shows outdated information.",
@@ -91,7 +91,7 @@ export const webCareCopy = {
     seoDescription: "Faqe biznesi në Mynih dhe rrethina: nga domeni dhe dizajni deri te publikimi. Me mirëmbajtje të vazhdueshme dhe përditësim përmbajtjeje përmes Web Care.",
     eyebrow: "Web Care · Faqe për biznese",
     heading: "Krijim dhe mirëmbajtje faqesh web për biznesin tuaj.",
-    intro: "Faqja juaj duhet të shpjegojë çfarë ofroni, të krijojë besim dhe ta bëjë të lehtë dërgimin e një kërkese. Leon Pllana IT-Solutions nga Fürstenfeldbruck mbështet bizneset në Mynih dhe 50 km përreth, nga struktura fillestare deri te publikimi – me mirëmbajtje të mëtejshme sipas dëshirës.",
+    intro: "Planifikojmë me ju strukturën e faqes, e dizajnojmë dhe e publikojmë. Nëse dëshironi, kujdesemi edhe për mirëmbajtjen dhe përditësimin e përmbajtjes.",
     problemsTitle: "A ju tingëllojnë të njohura këto situata?",
     problems: [
       "Shërbimet tuaja kanë evoluar, por faqja ende paraqet informacione të vjetra.",

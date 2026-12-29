@@ -59,11 +59,7 @@ export function ScrollMotion() {
             phase = -top / height;
             break;
           case "services":
-            // Drive the sculpture and row indicators from the same timeline.
             phase = (viewport * 0.62 - top) / (height + viewport * 0.18);
-            break;
-          case "reveal":
-            phase = (viewport - top) / Math.min(viewport * 0.55, height + 140);
             break;
         }
         scene.style.setProperty("--phase", clamp(phase).toFixed(4));
