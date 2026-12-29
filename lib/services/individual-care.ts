@@ -7,7 +7,7 @@ export const individualCareCopy = {
     seoDescription: "Individuelle Software, Schnittstellen, Automatisierungen und Shopify-Shops für KMU in München und Umgebung. Erstellung und Pflege nach Bedarf. Angebot auf Anfrage.",
     eyebrow: "Individual Care · Lösungen nach Ihrem Bedarf",
     heading: "Individualsoftware und Shopify-Shops nach Ihrem Bedarf.",
-    intro: "Sie möchten einen Shopify-Shop aufbauen, eine interne Anwendung entwickeln oder wiederkehrende Arbeitsschritte vereinfachen? Mit Individual Care planen wir die passende Lösung für Ihren Betrieb. Ich begleite KMU in München und 50 km Umland von Fürstenfeldbruck aus – bei neuen Projekten ebenso wie bei der Pflege bestehender Lösungen.",
+    intro: "Wir entwickeln interne Anwendungen und Shopify-Shops. Auch bestehende Software können wir anpassen und über Schnittstellen mit Ihren anderen Systemen verbinden.",
     problemsTitle: "Wo individuelle Unterstützung sinnvoll wird",
     problems: [
       "Informationen werden mehrfach von Hand übertragen, weil vorhandene Systeme nicht miteinander verbunden sind.",
@@ -49,7 +49,7 @@ export const individualCareCopy = {
     seoDescription: "Custom software, integrations, automation and Shopify shops for SMEs in Munich and nearby. Development and maintenance to suit your needs. Quote on request.",
     eyebrow: "Individual Care · Solutions for your requirements",
     heading: "Custom software and Shopify shops for your business.",
-    intro: "Would you like to build a Shopify shop, develop an internal application or simplify recurring tasks? With Individual Care, we plan a solution that suits your business. Based in Fürstenfeldbruck, I support SMEs in Munich and within 50 km with new projects and the maintenance of existing solutions.",
+    intro: "We develop internal applications and Shopify stores. We can also adapt existing software and connect it to your other systems through APIs.",
     problemsTitle: "When individual support makes sense",
     problems: [
       "Information is copied by hand several times because existing systems are not connected.",
@@ -91,7 +91,7 @@ export const individualCareCopy = {
     seoDescription: "Softuer i personalizuar, integrime, automatizime dhe dyqane Shopify për NVM në Mynih dhe rrethinë. Zhvillim dhe mirëmbajtje sipas nevojës. Ofertë sipas kërkesës.",
     eyebrow: "Individual Care · Zgjidhje sipas nevojave tuaja",
     heading: "Softuer i personalizuar dhe dyqane Shopify sipas nevojave tuaja.",
-    intro: "Dëshironi të ndërtoni një dyqan Shopify, të zhvilloni një aplikacion të brendshëm apo të thjeshtoni punët e përsëritura? Me Individual Care planifikojmë zgjidhjen e përshtatshme për biznesin tuaj. Nga Fürstenfeldbruck mbështes NVM në Mynih dhe 50 km përreth, si për projekte të reja ashtu edhe për mirëmbajtjen e zgjidhjeve ekzistuese.",
+    intro: "Zhvillojmë aplikacione të brendshme dhe dyqane Shopify. Mund të përshtatim edhe softuerin ekzistues dhe ta lidhim me sistemet tuaja të tjera përmes API-ve.",
     problemsTitle: "Kur nevojitet mbështetje individuale",
     problems: [
       "Informacionet kopjohen disa herë me dorë sepse sistemet ekzistuese nuk janë të lidhura.",

@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
-import { Accordion, Callout, PageHero, PageShell, SectionLabel } from "@/components/interior";
+import { breadcrumbs, pageMetadata, publisher, questions, serializeJsonLd, siteUrl, website } from "@/lib/page-seo";
+import { Accordion, Callout, PageHero, PageShell } from "@/components/interior";
 
-const siteUrl = "https://pllana.io";
 const url = `${siteUrl}/faq`;
-const title = "FAQ zu Digitalisierung & IT | Leon Pllana IT-Solutions";
+const title = "FAQ zu Digitalisierung & IT";
 const description = "Antworten auf häufige Fragen zu strategischer Digitalisierung, IT-Betreuung, Microsoft 365, Security, Backups, Automatisierung und Zusammenarbeit.";
 
 const faqs = [
@@ -16,60 +14,43 @@ const faqs = [
   { question: "Wie gehen Sie mit IT-Security und Backups um?", answer: "Wir betrachten unter anderem Berechtigungen, MFA, Geräte, Backup, Wiederherstellung, Monitoring und Zuständigkeiten. Entscheidend ist nicht nur, dass Sicherungen existieren, sondern dass Wiederherstellung und Verantwortlichkeiten nachvollziehbar sind." },
   { question: "Gibt es feste Pakete für die laufende Betreuung?", answer: "Ja. Web Care, Workplace Care und Cloud & App Care bieten definierte Betreuungsrahmen. Individuelle Software-, Automatisierungs- und Integrationsvorhaben werden passend zum Projekt angeboten." },
   { question: "Was prüft der kostenlose Website-Check?", answer: "Der Website-Check bewertet öffentlich sichtbare technische Signale wie Performance, SEO-Grundlagen, Security-Header, Technologieindikatoren und weitere technische Merkmale. Er ist eine automatisierte Momentaufnahme und ersetzt keine vollständige fachliche oder rechtliche Prüfung." },
-  { question: "Arbeiten Sie nur regional?", answer: "Nein. Viele Leistungen können remote erbracht werden. Für regionale Projekte und Vor-Ort-Termine ist Leon Pllana IT-Solutions im Raum Fürstenfeldbruck und München ansässig." },
+  { question: "Arbeiten Sie nur regional?", answer: "Nein. Viele Aufgaben erledigen wir per Fernzugriff. Termine vor Ort vereinbaren wir nach Bedarf." },
 ];
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: url },
-  openGraph: { title, description, url, siteName: "Leon Pllana IT-Solutions", locale: "de_DE", type: "website", images: [{ url: `${siteUrl}/og-image.png`, width: 1200, height: 630, alt: "Leon Pllana IT-Solutions" }] },
-  twitter: { card: "summary_large_image", title, description, images: [`${siteUrl}/og-image.png`] },
-};
+export const metadata = pageMetadata(title, description, url);
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "FAQPage",
-      "@id": `${url}#faq`,
-      url,
-      name: title,
-      inLanguage: "de",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer },
-      })),
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${url}#breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Startseite", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "FAQ", item: url },
-      ],
-    },
-  ],
+  "@type": "FAQPage",
+  "@id": `${url}#webpage`,
+  url,
+  name: title,
+  description,
+  inLanguage: "de",
+  publisher,
+  isPartOf: website,
+  breadcrumb: breadcrumbs([
+    { name: "Startseite", url: siteUrl },
+    { name: "FAQ", url },
+  ]),
+  mainEntity: questions(faqs),
 };
 
 export default function FAQPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       <PageShell lang="de">
         <PageHero
-          label="FAQ"
           title="Häufige Fragen"
           accent="zu IT-Projekten."
-          description="Wie läuft ein Projekt ab? Was gehört zur Betreuung? Hier finden Sie Antworten zu unserer Arbeit und zum Website-Check."
+          description="Wie beginnt die Zusammenarbeit? Welche Aufgaben übernehmen wir, wenn Sie bereits einen IT-Dienstleister haben?"
           art="helix"
-          actions={<a className="home-action" href="#fragen">Zu den Fragen <ArrowRight className="rotate-90" /></a>}
+          actions={<a className="home-action" href="#fragen">Zu den Fragen</a>}
         />
         <section id="fragen" className="page-section home-width page-columns">
           <header>
-            <SectionLabel>Zusammenarbeit</SectionLabel>
-            <h2 className="page-title">Das fragen uns Unternehmen.</h2>
+            <h2 className="page-title">Zusammenarbeit und Betreuung</h2>
           </header>
           <Accordion items={faqs} />
         </section>

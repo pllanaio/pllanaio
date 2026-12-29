@@ -1,11 +1,9 @@
 import type { Metadata, MetadataRoute } from "next";
-import { breadcrumbs, pageMetadata } from "../page-seo";
+import { breadcrumbs, pageMetadata, publisher, questions, siteUrl, website } from "../page-seo";
 import { serviceLinks } from "./catalog";
 import type { ServicePage } from "./types";
 
-const siteUrl = "https://pllana.io";
 const overviewUrl = `${siteUrl}/leistungen`;
-const organizationId = `${siteUrl}/#organization`;
 const overviewTitle = "IT-Leistungen für KMU in München und Umgebung";
 const overviewDescription =
   "Website-Erstellung und Wartung, Microsoft 365 mit Intune, Cloud-Betreuung und individuelle Software: IT-Leistungen für KMU in München und 50 km Umland.";
@@ -13,7 +11,9 @@ const overviewDescription =
 export const servicesOverviewMetadata = pageMetadata(overviewTitle, overviewDescription, overviewUrl);
 
 export function getServiceMetadata(service: ServicePage): Metadata {
-  return pageMetadata(service.copy.de.seoTitle, service.copy.de.seoDescription, `${siteUrl}${service.href}`);
+  // Detail copy includes a package suffix. Keep a single brand in search titles.
+  const [title] = service.copy.de.seoTitle.split(" | ");
+  return pageMetadata(title, service.copy.de.seoDescription, `${siteUrl}${service.href}`);
 }
 
 export function getServiceStructuredData(service: ServicePage) {
@@ -32,7 +32,7 @@ export function getServiceStructuredData(service: ServicePage) {
         serviceType: service.copy.de.heading,
         description: service.copy.de.intro,
         url,
-        provider: { "@id": organizationId },
+        provider: publisher,
         areaServed: { "@type": "Place", name: "München und 50 km Umland" },
         mainEntityOfPage: { "@id": pageId },
       },
@@ -44,7 +44,9 @@ export function getServiceStructuredData(service: ServicePage) {
         description: service.copy.de.seoDescription,
         inLanguage: "de",
         mainEntity: { "@id": serviceId },
-        publisher: { "@id": organizationId },
+        hasPart: questions(service.copy.de.faqs),
+        publisher,
+        isPartOf: website,
         breadcrumb: { "@id": breadcrumbId },
       },
       {
@@ -73,7 +75,8 @@ export function getServicesOverviewStructuredData() {
         name: overviewTitle,
         description: overviewDescription,
         inLanguage: "de",
-        publisher: { "@id": organizationId },
+        publisher,
+        isPartOf: website,
         mainEntity: { "@id": listId },
         breadcrumb: { "@id": breadcrumbId },
       },

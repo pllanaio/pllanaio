@@ -16,11 +16,11 @@ export function OfferSelectionSummary() {
   const summary = getOfferSummary(selectedOffers);
   const euro = (value: number) => `${new Intl.NumberFormat(locale).format(value)} €`;
   const from = portfolioCopy[locale].from;
-  const actionClass = "rounded-sm text-sm underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 disabled:text-muted-foreground";
+  const actionClass = "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-[var(--cobalt)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 disabled:text-muted-foreground";
 
   return (
-    <section aria-labelledby="selected-offers-title" className="mt-8 rounded-2xl border border-border offer-summary p-5 sm:p-6">
-      <h4 id="selected-offers-title" className="text-xl font-semibold">{copy.summary}</h4>
+    <section aria-labelledby="selected-offers-title" className="offer-summary">
+      <h4 id="selected-offers-title" className="text-xl font-medium tracking-tight">{copy.summary}</h4>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy.summaryIntro}</p>
       <ul className="mt-5 divide-y divide-border">
         {summary.items.map((item) => (
@@ -37,13 +37,13 @@ export function OfferSelectionSummary() {
           </li>
         ))}
       </ul>
-      <dl className="mt-2 grid gap-4 border-t border-border pt-5 sm:grid-cols-2" aria-live="polite" aria-atomic="true">
+      <dl className="mt-2 grid gap-4 border-t border-border pt-5 @min-[26rem]:grid-cols-2" aria-live="polite" aria-atomic="true">
         {summary.oneTimeTotal > 0 && <div><dt className="text-sm text-muted-foreground">{copy.oneTimeTotal}</dt><dd className="mt-1 text-2xl font-semibold">{euro(summary.oneTimeTotal)}</dd></div>}
         {summary.monthlyTotal > 0 && <div><dt className="text-sm text-muted-foreground">{copy.monthlyTotal}</dt><dd className="mt-1 text-2xl font-semibold">{from} {euro(summary.monthlyTotal)}</dd></div>}
-        {summary.hasIndividual && <div className="text-sm leading-6 sm:col-span-2"><dt className="font-medium">Individual Care</dt><dd>{copy.individualExtra}</dd></div>}
+        {summary.hasIndividual && <div className="text-sm leading-6 col-span-full"><dt className="font-medium">Individual Care</dt><dd>{copy.individualExtra}</dd></div>}
       </dl>
       <p className="mt-4 text-sm leading-6 text-muted-foreground">{copy.costsNote}</p>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4">
         <Link prefetch={false} href="/pakete#pakete" className={actionClass}>{copy.change}</Link>
         <button type="button" disabled={sending} onClick={() => removeOffers(selectedOffers)} className={actionClass}>{copy.clear}</button>
       </div>

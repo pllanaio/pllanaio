@@ -7,7 +7,7 @@ export const workplaceCareCopy = {
     seoDescription: "Microsoft 365, Entra ID und Intune für Unternehmen in München und Umgebung einrichten und betreuen lassen. Klare Einrichtungskosten, optionale laufende Betreuung.",
     eyebrow: "Workplace Care · Microsoft 365 und Intune",
     heading: "Microsoft 365 und Intune für Ihre digitalen Arbeitsplätze.",
-    intro: "Benutzerkonten, Zugriffsregeln und Geräteverwaltung gehören zusammen. Leon Pllana IT-Solutions aus Fürstenfeldbruck unterstützt Unternehmen in München und 50 km Umland beim Aufbau ihrer Microsoft-365-Umgebung und bei der anschließenden Pflege. Umfang und Zuständigkeiten werden passend zu Ihrem Betrieb vereinbart.",
+    intro: "Wir richten Benutzerkonten, Zugriffsrechte und Geräteverwaltung in Microsoft 365 ein. Sie entscheiden, welche Aufgaben wir danach übernehmen.",
     problemsTitle: "Wo die Verwaltung im Alltag hängen bleibt",
     problems: [
       "Benutzerkonten und Geräte werden einzeln eingerichtet; gemeinsame Vorgaben sind kaum dokumentiert.",
@@ -49,7 +49,7 @@ export const workplaceCareCopy = {
     seoDescription: "Microsoft 365, Entra ID and Intune setup and support for companies in Munich and the surrounding area. Clear setup costs with optional ongoing support.",
     eyebrow: "Workplace Care · Microsoft 365 and Intune",
     heading: "Microsoft 365 and Intune for your digital workplaces.",
-    intro: "User accounts, access policies and device management belong together. Based in Fürstenfeldbruck, Leon Pllana IT-Solutions helps companies in Munich and within 50 km establish and maintain their Microsoft 365 environment. Scope and responsibilities are agreed around your business.",
+    intro: "We set up Microsoft 365 user accounts, access permissions and device management. You choose which tasks we handle afterwards.",
     problemsTitle: "Where everyday administration gets stuck",
     problems: [
       "User accounts and devices are set up individually, with little documentation of shared policies.",
@@ -91,7 +91,7 @@ export const workplaceCareCopy = {
     seoDescription: "Konfigurim dhe mbështetje për Microsoft 365, Entra ID dhe Intune për bizneset në Mynih dhe rrethina. Kosto të qarta konfigurimi dhe mbështetje sipas dëshirës.",
     eyebrow: "Workplace Care · Microsoft 365 dhe Intune",
     heading: "Microsoft 365 dhe Intune për vendet tuaja digjitale të punës.",
-    intro: "Llogaritë e përdoruesve, rregullat e qasjes dhe administrimi i pajisjeve duhen menduar së bashku. Leon Pllana IT-Solutions nga Fürstenfeldbruck ndihmon bizneset në Mynih dhe 50 km përreth të krijojnë dhe mirëmbajnë mjedisin e tyre Microsoft 365. Fusha dhe përgjegjësitë përcaktohen sipas biznesit tuaj.",
+    intro: "Konfigurojmë llogaritë e përdoruesve, të drejtat e qasjes dhe administrimin e pajisjeve në Microsoft 365. Ju zgjidhni cilat detyra na besoni më pas.",
     problemsTitle: "Ku ngec administrimi i përditshëm",
     problems: [
       "Llogaritë dhe pajisjet konfigurohen një nga një; rregullat e përbashkëta dokumentohen pak.",

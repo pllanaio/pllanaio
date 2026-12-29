@@ -2,10 +2,9 @@
 
 import { type ComponentProps, useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
-import Image from "next/image";
+import { Brand } from "./brand";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NorthEast } from "@/components/home/icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLocale } from "@/components/locale-provider";
 import { serviceLinks } from "@/lib/services/catalog";
@@ -25,7 +24,7 @@ export function SiteHeader() {
   const { t, locale } = useLocale();
   const pathname = usePathname();
   const home = pathname === "/";
-  const servicesHref = home ? "#leistungen" : "/leistungen";
+  const servicesHref = "/leistungen";
   const items = [
     { href: servicesHref, label: t.nav[0] },
     { href: "/produkte", label: t.products },
@@ -90,10 +89,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link prefetch={false} href={home ? "#start" : "/"} onClick={closeNavigation} className="flex min-w-0 items-center gap-2 rounded-lg text-xs font-semibold tracking-[-0.02em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:gap-3 sm:text-sm">
-          <span className="home-brand">
-            <span><Image src="/logo.png" alt="" width={96} height={96} /></span>
-            <span>Leon Pllana <small>IT-Solutions</small></span>
-          </span>
+          <Brand />
         </Link>
 
         <nav className="hidden xl:block" aria-label={t.navigation.main}>
@@ -134,7 +130,7 @@ export function SiteHeader() {
 
         <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher compact />
-          <Link prefetch={false} href={contactHref} onClick={closeNavigation} className="home-nav-cta">{t.headerCta}<NorthEast /></Link>
+          <Link prefetch={false} href={contactHref} onClick={closeNavigation} className="home-nav-cta">{t.nav[3]}</Link>
           <button
             ref={mobileButtonRef}
             type="button"
@@ -177,7 +173,7 @@ export function SiteHeader() {
           ))}
         </ul>
         <div className="mx-auto mt-4 max-w-7xl border-t border-border pt-4">
-          <Link href={contactHref} prefetch={false} className="home-action" onClick={closeNavigation}>{t.headerCta}<NorthEast /></Link>
+          <Link href={contactHref} prefetch={false} className="home-action" onClick={closeNavigation}>{t.nav[3]}</Link>
         </div>
       </nav>
     </header>

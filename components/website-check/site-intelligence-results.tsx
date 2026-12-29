@@ -1,10 +1,9 @@
-import { Check, Code2, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, CircleHelp, Info, TriangleAlert, X } from "lucide-react";
 import { DisclosureIcon } from "@/components/home/icons";
-import { SectionLabel } from "@/components/interior";
 import type { IntelligenceItem, IntelligenceSection, SiteIntelligenceResult } from "@/lib/website-check/types";
 
 function statusIcon(status: IntelligenceItem["status"]) {
-  const Icon = { good: Check, warning: Sparkles, critical: ShieldCheck, unknown: Code2, info: Sparkles }[status];
+  const Icon = { good: Check, warning: TriangleAlert, critical: X, unknown: CircleHelp, info: Info }[status];
   return <Icon className="size-4" aria-hidden="true" />;
 }
 
@@ -55,13 +54,12 @@ export function SiteIntelligenceResults({ intelligence, standalone }: { intellig
   return (
     <section className="mt-16" aria-labelledby="site-intelligence-title">
       <div className="max-w-4xl">
-        <SectionLabel>Erweiterte Website-Analyse</SectionLabel>
-        <SectionTitle id="site-intelligence-title" className="check-heading mt-4">Alles, was öffentlich über die Website erkennbar ist</SectionTitle>
+        <SectionTitle id="site-intelligence-title" className="check-heading">Welche Informationen gibt die Website preis?</SectionTitle>
         <p className="page-copy">Technologie, Hosting-Indikatoren, DNS, Sicherheit, SEO, AEO, GEO, Tracking, Rechtliches und weitere öffentlich sichtbare Signale.</p>
       </div>
 
       {intelligence.notes.length > 0 && (
-        <div className="mt-8 border-l-2 border-[var(--status-warning)] pl-5 text-sm leading-6">
+        <div className="mt-8 status-warning text-sm leading-6">
           {intelligence.notes.map((note) => <p key={note}>{note}</p>)}
         </div>
       )}

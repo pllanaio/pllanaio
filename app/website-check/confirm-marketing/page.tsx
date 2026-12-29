@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
-import { NorthEast } from "@/components/home/icons";
+import { privatePageMetadata } from "@/lib/page-seo";
 import { PageHero, PageShell } from "@/components/interior";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "E-Mail-Anmeldung bestätigen | Leon Pllana IT-Solutions",
-  robots: { index: false, follow: false },
-  referrer: "no-referrer",
-};
+export const metadata = privatePageMetadata("E-Mail-Anmeldung bestätigen");
 
 export default async function ConfirmMarketingPage({ searchParams }: { searchParams: Promise<{ invalid?: string }> }) {
   const { invalid } = await searchParams;
@@ -18,7 +13,6 @@ export default async function ConfirmMarketingPage({ searchParams }: { searchPar
     <PageShell lang="de">
       <PageHero
         titleId="confirm-marketing-title"
-        label="Double-Opt-in"
         title="E-Mail-Anmeldung"
         accent="bestätigen"
         description={invalid
@@ -30,7 +24,7 @@ export default async function ConfirmMarketingPage({ searchParams }: { searchPar
       >
         {!invalid && (
           <form action="/api/website-check/confirm-marketing" method="post" className="mt-8">
-            <button type="submit" className="home-action py-3">E-Mail-Adresse verbindlich bestätigen <NorthEast /></button>
+            <button type="submit" className="home-action py-3">E-Mail-Adresse verbindlich bestätigen</button>
             <p className="mt-5 max-w-xl text-sm leading-6 text-muted-foreground">Erst nach dieser bewussten Bestätigung wird Ihre Einwilligung als abgeschlossen behandelt.</p>
           </form>
         )}

@@ -1,19 +1,12 @@
-import type { Metadata } from "next";
+import { breadcrumbs, pageMetadata, publisher, serializeJsonLd, siteUrl, website } from "@/lib/page-seo";
 import { ServicePackages } from "@/components/service-packages";
-import { servicePackages } from "@/lib/service-packages";
+import { serviceLinks } from "@/lib/services/catalog";
 
-const siteUrl = "https://pllana.io";
 const url = `${siteUrl}/pakete`;
-const title = "IT-Pakete & laufende Betreuung | Leon Pllana IT-Solutions";
+const title = "IT-Pakete & laufende Betreuung";
 const description = "Web Care, Workplace Care, Cloud & App Care und individuelle Lösungen: transparente Pakete für laufende IT-Betreuung und digitale Weiterentwicklung.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: url },
-  openGraph: { title, description, url, siteName: "Leon Pllana IT-Solutions", locale: "de_DE", type: "website", images: [{ url: `${siteUrl}/og-image.png`, width: 1200, height: 630, alt: "Leon Pllana IT-Solutions" }] },
-  twitter: { card: "summary_large_image", title, description, images: [`${siteUrl}/og-image.png`] },
-};
+export const metadata = pageMetadata(title, description, url);
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -25,27 +18,23 @@ const structuredData = {
       name: title,
       description,
       inLanguage: "de",
-      publisher: { "@id": `${siteUrl}/#organization` },
+      publisher,
+      isPartOf: website,
       mainEntity: { "@id": `${url}#packages` },
-      breadcrumb: { "@id": `${url}#breadcrumb` },
+      breadcrumb: breadcrumbs([
+        { name: "Startseite", url: siteUrl },
+        { name: "Pakete", url },
+      ]),
     },
     {
       "@type": "ItemList",
       "@id": `${url}#packages`,
       name: "IT-Betreuungspakete",
-      itemListElement: servicePackages.map((item, index) => ({
+      itemListElement: serviceLinks.map(({ name, href }, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: { "@type": "Service", name: item.name, provider: { "@id": `${siteUrl}/#organization` } },
+        item: { "@type": "Service", "@id": `${siteUrl}${href}#service`, name, url: siteUrl + href, provider: publisher },
       })),
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${url}#breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Startseite", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "Pakete", item: url },
-      ],
     },
   ],
 };
@@ -53,7 +42,7 @@ const structuredData = {
 export default function PackagesPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       <ServicePackages />
     </>
   );

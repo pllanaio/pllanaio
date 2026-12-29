@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { NorthEast } from "@/components/home/icons";
 import { PageHero, PageShell } from "@/components/interior";
 
 export default function ServiceNotFound() {
@@ -12,7 +11,7 @@ export default function ServiceNotFound() {
         accent="gefunden."
         description="In der Übersicht finden Sie alle Angebote rund um Websites, Microsoft 365, Cloud und individuelle Projekte."
         art="stack"
-        actions={<Link href="/leistungen" prefetch={false} className="home-action">Alle Leistungen <NorthEast /></Link>}
+        actions={<Link href="/leistungen" prefetch={false} className="home-action">Alle Leistungen</Link>}
       />
     </PageShell>
   );

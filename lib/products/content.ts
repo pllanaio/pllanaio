@@ -5,7 +5,7 @@ export const featureIds = ["angebot", "kalender", "zeiten", "akte", "berichte", 
 export type FeatureId = typeof featureIds[number];
 
 export function werkfolioImage(locale: Locale, view: "ueberblick" | "mobil" | "ergebnis") {
-  return `/werkfolio/${locale}/${view}.${locale === "de" ? "png" : "webp"}`;
+  return `/werkfolio/${locale}/${view}.webp`;
 }
 
 export const productsCopy = {

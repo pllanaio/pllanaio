@@ -7,7 +7,7 @@ export const cloudAppCareCopy = {
     seoDescription: "Linux-Server und Docker-Anwendungen betreuen lassen: Cloud & App Care für KMU in München und Umgebung. Ab 499 € netto monatlich mit vereinbartem Backup-Umfang.",
     eyebrow: "Cloud & App Care · Server und Unternehmens-Apps",
     heading: "Server, Docker-Anwendungen und Backups betreuen lassen.",
-    intro: "Ein eingerichteter Server braucht auch danach Aufmerksamkeit. Ich betreue Linux-Server, Docker-Anwendungen und passende Open-Source-Lösungen für Unternehmen in München und 50 km Umland. Von Fürstenfeldbruck aus unterstütze ich Sie bei der laufenden Pflege, vereinbarten Änderungen und der Prüfung Ihrer Datensicherung.",
+    intro: "Wir warten Linux-Server und Docker-Anwendungen, spielen vereinbarte Änderungen ein und prüfen Ihre Datensicherungen.",
     problemsTitle: "Kommt Ihnen das bekannt vor?",
     problems: [
       "Eine wichtige Anwendung läuft auf einem Server, aber Updates und Zuständigkeiten sind ungeklärt.",
@@ -49,7 +49,7 @@ export const cloudAppCareCopy = {
     seoDescription: "Support for Linux servers and Docker applications: Cloud & App Care for SMEs in Munich and nearby. From €499 net per month with an agreed backup scope.",
     eyebrow: "Cloud & App Care · Servers and business applications",
     heading: "Ongoing care for your servers, Docker applications and backups.",
-    intro: "A server needs attention after setup, too. I maintain Linux servers, Docker applications and suitable open-source solutions for businesses in Munich and within 50 km. Based in Fürstenfeldbruck, I help with ongoing maintenance, agreed changes and checks of your data backups.",
+    intro: "We maintain Linux servers and Docker applications, make agreed changes and check your backups.",
     problemsTitle: "Does this sound familiar?",
     problems: [
       "An important application runs on a server, but responsibility for updates is unclear.",
@@ -91,7 +91,7 @@ export const cloudAppCareCopy = {
     seoDescription: "Mbështetje për serverë Linux dhe aplikacione Docker: Cloud & App Care për NVM në Mynih dhe rrethinë. Nga 499 € neto në muaj me fushë të dakorduar backup-i.",
     eyebrow: "Cloud & App Care · Serverë dhe aplikacione biznesi",
     heading: "Mirëmbajtje për serverët, aplikacionet Docker dhe kopjet rezervë.",
-    intro: "Një server ka nevojë për vëmendje edhe pas konfigurimit. Mirëmbaj serverë Linux, aplikacione Docker dhe zgjidhje të përshtatshme me burim të hapur për bizneset në Mynih dhe 50 km përreth. Nga Fürstenfeldbruck ju mbështes me mirëmbajtjen, ndryshimet e dakorduara dhe kontrollin e kopjeve rezervë të të dhënave.",
+    intro: "Mirëmbajmë serverët Linux dhe aplikacionet Docker, zbatojmë ndryshimet e dakorduara dhe kontrollojmë kopjet rezervë.",
     problemsTitle: "A ju duken të njohura këto situata?",
     problems: [
       "Një aplikacion i rëndësishëm punon në server, por përgjegjësia për përditësimet është e paqartë.",

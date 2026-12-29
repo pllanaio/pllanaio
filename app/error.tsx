@@ -12,7 +12,6 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   return (
     <PageShell lang="de">
       <PageHero
-        label="Systemhinweis"
         title="Fehler beim"
         accent="Laden."
         description={<>Bitte versuchen Sie es erneut. Falls das Problem bestehen bleibt, erreichen Sie uns unter <a className="underline" href="mailto:info@pllana.io">info@pllana.io</a>.</>}

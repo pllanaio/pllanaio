@@ -1,4 +1,4 @@
-/* Leave room for the localized introduction before the browser preference resolves. */
+/* Leave room for the localized introduction before the saved language resolves. */
 .legal-heading[data-document="/agb"] h1 { min-height: 2lh; }
 .legal-heading[data-document="/agb"] h1:is(:lang(en), :lang(sq)) { max-width: 9em; }
 .legal-heading:not([data-document="/impressum"]) .page-intro { min-height: 3lh; }
@@ -36,8 +36,10 @@
   max-height: calc(100vh - 8rem);
   overflow-y: auto;
   scrollbar-width: thin;
-  border-top: var(--legal-rule);
-  padding-top: 1.8rem;
+  border: var(--legal-rule);
+  padding: clamp(18px, 2vw, 30px);
+  background: var(--card);
+  border-radius: var(--radius-card);
 }
 
 /* Keep the vh fallback when production CSS is minified. */
@@ -86,7 +88,7 @@
 .legal-text .page-index,
 .legal-text h2 {
   font-size: clamp(1.65rem, 2.55vw, 2.8rem);
-  font-weight: 690;
+  font-weight: 540;
   letter-spacing: -.04em;
   line-height: 1.12;
 }
@@ -118,6 +120,7 @@
     overflow: visible;
   }
 
+  .legal-contents { padding-block: 0; }
   .legal-contents > p { display: none; }
 
   .legal-contents button {
@@ -138,4 +141,12 @@
   .legal-text section[id] { grid-template-columns: 3rem minmax(0, 1fr); }
   .legal-text section > div { grid-column: 1 / -1; }
   .legal-text h2 { hyphens: auto; }
+}
+
+.legal-contents li:last-child { border-bottom: 0; }
+.legal-text section:target h2 { color: var(--cobalt); }
+@media (prefers-reduced-motion: no-preference) {
+  .legal-contents a:hover { transform: translateX(3px); }
+  .legal-contents a { transition: color .2s, transform .2s; }
+  .legal-contents button[aria-expanded=true] + ol { animation: emerge .25s ease-out; }
 }

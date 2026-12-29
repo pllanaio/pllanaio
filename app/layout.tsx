@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { homeDescription, homeTitle } from "@/lib/home-structured-data";
-import { socialLinks } from "@/lib/site-content";
+import { businessName, publisher, serializeJsonLd, siteUrl, website } from "@/lib/page-seo";
+import { contactEmail, socialLinks } from "@/lib/site-content";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CookieBanner } from "@/components/cookie-banner";
@@ -13,16 +14,15 @@ import "./globals.css";
 import "@/components/home/home.css";
 import "@/components/interior.css";
 
-const inter = Inter({ subsets: ["latin"], preload: false, variable: "--font-sans", display: "swap" });
+const inter = Inter({ subsets: ["latin"], preload: true, variable: "--font-sans", display: "swap" });
 
-const siteUrl = "https://pllana.io";
-const businessName = "Leon Pllana IT-Solutions";
 const founderId = `${siteUrl}/#leon-pllana`;
 const businessDescription =
   "Leon Pllana IT-Solutions ist ein strategischer Digitalisierungspartner aus Fürstenfeldbruck bei München. Das Unternehmen unterstützt B2B-Kunden bei Digitalisierungsberatung, Prozessoptimierung, IT-Strategie, Microsoft 365, Cloud, Cyber Security, Automatisierung, Softwareentwicklung, API-Integration und KI. Technologie folgt dabei immer dem Prozess.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: { google: "jTCUyd6R5sUUJdLLn4D38fSSGDaICGwtNTJY83jCh2Y" },
   title: {
     default: homeTitle,
     template: "%s | Leon Pllana IT-Solutions",
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   category: "Technology Consulting",
   alternates: { canonical: siteUrl },
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
   openGraph: {
     title: homeTitle,
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Leon Pllana IT-Solutions – Digitale Systeme. Klare Prozesse.",
+        alt: businessName,
       },
     ],
   },
@@ -81,8 +81,8 @@ const personSchema = {
   name: "Leon Pllana",
   jobTitle: "Founder, Digitalisierungspartner und IT-Architekt",
   url: siteUrl,
-  email: "info@pllana.io",
-  worksFor: { "@id": `${siteUrl}/#organization` },
+  email: contactEmail,
+  worksFor: publisher,
   sameAs: ["https://www.linkedin.com/in/leon-pllana/"],
   knowsAbout: [
     "Unternehmensberatung",
@@ -98,17 +98,19 @@ const personSchema = {
 };
 
 const organizationSchema = {
-  "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
-  "@id": `${siteUrl}/#organization`,
+  "@type": "LocalBusiness",
+  ...publisher,
   name: businessName,
   legalName: businessName,
+  vatID: "DE347734739",
+  mainEntityOfPage: { "@id": `${siteUrl}/ueber-uns#webpage` },
   founder: { "@id": founderId },
   url: siteUrl,
-  logo: `${siteUrl}/logo.png`,
+  logo: `${siteUrl}/icon.png`,
   image: `${siteUrl}/og-image.png`,
   slogan: "Innovation In Every Step.",
   description: businessDescription,
-  email: "info@pllana.io",
+  email: contactEmail,
   telephone: "+491727255810",
   address: {
     "@type": "PostalAddress",
@@ -122,7 +124,7 @@ const organizationSchema = {
     {
       "@type": "ContactPoint",
       contactType: "sales and consulting",
-      email: "info@pllana.io",
+      email: contactEmail,
       telephone: "+491727255810",
       availableLanguage: ["de", "en", "sq"],
       areaServed: ["DE", "AT", "CH", "EU"],
@@ -134,11 +136,11 @@ const organizationSchema = {
 
 const websiteSchema = {
   "@type": "WebSite",
-  "@id": `${siteUrl}/#website`,
+  ...website,
   url: siteUrl,
   name: businessName,
   alternateName: "pllana.io",
-  publisher: { "@id": `${siteUrl}/#organization` },
+  publisher,
   inLanguage: ["de-DE", "en", "sq"],
 };
 
@@ -151,7 +153,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="de" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${inter.variable} font-sans antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <LocaleProvider>
             <div className="homepage" id="start">
               <a
@@ -170,7 +172,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </ThemeProvider>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
         />
       </body>
     </html>

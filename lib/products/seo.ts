@@ -1,8 +1,7 @@
-import { breadcrumbs, pageMetadata } from "../page-seo";
+import { breadcrumbs, pageMetadata, publisher, siteUrl, website } from "../page-seo";
 import { werkfolioUrls } from "../site-content";
 import { featureIds, werkfolioCopy, werkfolioImage } from "./content";
 
-const siteUrl = "https://pllana.io";
 const productsUrl = `${siteUrl}/produkte`;
 const detailUrl = `${productsUrl}/werkfolio`;
 const productsTitle = "Produkte für Handwerksbetriebe";
@@ -14,7 +13,6 @@ export const productsMetadata = pageMetadata(productsTitle, productsDescription,
 export const werkfolioMetadata = pageMetadata(detailTitle, detailDescription, detailUrl);
 
 const path = [{ name: "Startseite", url: siteUrl }, { name: "Produkte", url: productsUrl }];
-const publisher = { "@id": `${siteUrl}/#organization` };
 const softwareId = `${werkfolioUrls.de}#software`;
 
 export const productsSchema = {
@@ -26,10 +24,11 @@ export const productsSchema = {
   description: productsDescription,
   inLanguage: "de",
   publisher,
+  isPartOf: website,
   breadcrumb: breadcrumbs(path),
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: [{ "@type": "ListItem", position: 1, name: "Werkfolio", url: detailUrl }],
+    itemListElement: [{ "@type": "ListItem", position: 1, name: "Werkfolio", url: detailUrl, item: { "@id": softwareId } }],
   },
 };
 
@@ -42,11 +41,13 @@ export const werkfolioSchema = {
   description: detailDescription,
   inLanguage: "de",
   publisher,
+  isPartOf: website,
   breadcrumb: breadcrumbs([...path, { name: "Werkfolio", url: detailUrl }]),
   mainEntity: {
     "@type": "SoftwareApplication",
     "@id": softwareId,
     name: "Werkfolio",
+    mainEntityOfPage: { "@id": `${detailUrl}#webpage` },
     url: werkfolioUrls.de,
     description: werkfolioCopy.de.intro,
     provider: publisher,

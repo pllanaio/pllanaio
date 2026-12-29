@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <pattern id="grid" width="176" height="88" patternUnits="userSpaceOnUse">
+      <path stroke="#b397ff" stroke-opacity=".12" d="m0 0 176 88m0-88L0 88"/>
+      <circle cx="88" cy="44" r="1.4" fill="#ded3ff" fill-opacity=".4"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop stop-color="#f8f5ff"/>
+      <stop offset=".13" stop-color="#c4a2ff"/>
+      <stop offset=".3" stop-color="#9762ff" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#915bff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="light">
+      <circle r="13" fill="url(#glow)"/>
+      <circle r="2" fill="white"/>
+    </g>
+    <linearGradient id="ray">
+      <stop stop-color="#9962ff" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#ad8dff"/>
+      <stop offset="1" stop-color="#6934ff" stop-opacity=".1"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#grid)" d="M0 0H1440V900H0z"/>
+  <g stroke="url(#ray)">
+    <path d="m528 176 352 176h176l176-88"/>
+    <path d="m616 836 352-176h176l440-220"/>
+    <path d="m1144 396 352-176"/>
+    <path d="m1056 528 352 176"/>
+    <path d="m616 572 352-176"/>
+  </g>
+  <use href="#light" x="792" y="308"/>
+  <use href="#light" x="792" y="748"/>
+  <use href="#light" x="1320" y="308"/>
+  <use href="#light" x="1320" y="572"/>
+  <use href="#light" x="1232" y="616"/>
+  <use href="#light" x="792" y="484"/>
+</svg>
