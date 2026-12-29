@@ -35,6 +35,7 @@ export function PageHero({ label, title, titleId, accent, description, art, comp
   const small = art === "loop" || art === "orb" ? `/home/${art}-small.avif` : undefined;
   return (
     <section className="page-hero page-dark" data-scene="hero" data-compact={compact || undefined}>
+      <link rel="preload" as="image" href="/home/traces.svg" fetchPriority="high" />
       {preload && small && <link rel="preload" as="image" href={small} media="(width <= 840px)" fetchPriority="high" />}
       {preload && <link rel="preload" as="image" href={artwork} media={small ? "(width > 840px)" : undefined} fetchPriority="high" />}
       <div className="home-width">

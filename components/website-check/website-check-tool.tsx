@@ -3,7 +3,7 @@
 import { ChangeEvent, FormEvent, Suspense, useEffect, useId, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, Monitor, Smartphone } from "lucide-react";
 import { Scan } from "@/components/home/icons";
 import { PageHero } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
@@ -50,7 +50,6 @@ export function WebsiteCheckTool() {
 
   useEffect(() => {
     if (state !== "analyzing") return;
-    setActiveStep(0);
     const interval = window.setInterval(
       () => setActiveStep((current) => Math.min(current + 1, progressSteps.length - 1)),
       1_300,
@@ -77,6 +76,7 @@ export function WebsiteCheckTool() {
       return;
     }
 
+    setActiveStep(0);
     setState("analyzing");
     trackWebsiteCheckEvent({ event: "website_check_started", strategy });
 
@@ -121,7 +121,7 @@ export function WebsiteCheckTool() {
       >
         <Suspense fallback={null}><MarketingNotice /></Suspense>
 
-        <form id="website-check" onSubmit={analyze} noValidate className="check-form" aria-describedby={`${inputId}-help ${inputId}-error`}>
+        <form id="website-check" onSubmit={analyze} noValidate className="check-form" aria-label={nav.check} aria-busy={state === "analyzing"}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label htmlFor={inputId} className="text-sm font-semibold">{t.urlLabel}</label>
             <fieldset className="check-device" disabled={state === "analyzing"}>
@@ -129,7 +129,10 @@ export function WebsiteCheckTool() {
               {(["mobile", "desktop"] as const).map((option) => (
                 <label key={option}>
                   <input type="radio" name="strategy" value={option} checked={strategy === option} onChange={() => setStrategy(option)} className="sr-only" />
-                  <span>{option === "mobile" ? "Mobile" : "Desktop"}</span>
+                  <span>
+                    {option === "mobile" ? <Smartphone aria-hidden="true" /> : <Monitor aria-hidden="true" />}
+                    {option === "mobile" ? "Mobile" : "Desktop"}
+                  </span>
                 </label>
               ))}
             </fieldset>
@@ -142,6 +145,10 @@ export function WebsiteCheckTool() {
               type="text"
               inputMode="url"
               autoComplete="url"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              required
               placeholder={t.placeholder}
               value={url}
               onChange={(event: ChangeEvent<HTMLInputElement>) => setUrl(event.target.value)}
@@ -167,9 +174,9 @@ export function WebsiteCheckTool() {
         </form>
 
         {state === "analyzing" ? <AnalysisProgress activeStep={activeStep} /> : (
-          <nav className="mt-6 flex gap-6 text-sm" aria-label={nav.check}>
-            <a href="#was-wird-geprueft" className="inline-flex items-center gap-2 hover:underline">{nav.scope}<ArrowRight className="size-4 rotate-90" strokeWidth="var(--icon-normal)" /></a>
-            <a href="#faq" className="inline-flex items-center gap-2 hover:underline">{nav.faq}<ArrowRight className="size-4 rotate-90" strokeWidth="var(--icon-normal)" /></a>
+          <nav className="check-jump flex gap-6 text-sm" aria-label={nav.check}>
+            <a href="#was-wird-geprueft" className="inline-flex items-center gap-2 hover:underline">{nav.scope}<ArrowDown aria-hidden="true" className="size-4" /></a>
+            <a href="#faq" className="inline-flex items-center gap-2 hover:underline">{nav.faq}<ArrowDown aria-hidden="true" className="size-4" /></a>
           </nav>
         )}
       </PageHero>

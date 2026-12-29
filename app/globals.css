@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+html, body { background: #06060a; }
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
@@ -21,21 +23,21 @@
 
 :root {
   --white: oklch(100% 0 0);
-  --night: oklch(10.29% 0.0272 272.4);
-  --header-night: oklch(11.94% 0.0280 269.7);
-  --footer-night: oklch(15.70% 0.0266 268.8);
+  --night: #06060a;
+  --header-night: #09090ef5;
+  --footer-night: #06060a;
   --ink-on-white: oklch(14.37% 0.0197 278.3);
-  --link-on-night: oklch(79.79% 0.1014 270.4);
-  --copy-on-night: oklch(85.89% 0.0169 274.8);
-  --muted-on-night: oklch(82.78% 0.0274 271.8);
-  --action: oklch(52% .26 266);
-  --action-hover: oklch(44% .23 266);
+  --link-on-night: #c5b4ff;
+  --copy-on-night: #c4c3ce;
+  --muted-on-night: #b9b7c5;
+  --action: #6142cd;
+  --action-hover: #5030ba;
   --on-action: var(--white);
-  --blue-on-light: oklch(52.27% 0.2658 266.0);
-  --blue-on-dark: oklch(71.52% 0.1477 270.8);
-  --focus: oklch(69.27% 0.1606 270.0);
-  --indicator: oklch(60.75% 0.2120 269.4);
-  --title-gradient: linear-gradient(158deg in oklch, oklch(94.91% 0.0244 278.4) 2%, oklch(81.34% 0.0935 274.1) 32%, oklch(68.94% 0.1628 271.1) 60%, oklch(64.61% 0.1883 269.7) 93%);
+  --blue-on-light: #5938b7;
+  --blue-on-dark: #b6a0ff;
+  --focus: #9879ff;
+  --indicator: #ab8bff;
+  --title-gradient: linear-gradient(104deg,#dbceff 1%,#b297ff 52%,#926bfa 99%);
   --icon-normal: 1.5;
   --icon-medium: 1.75;
   --icon-strong: 2;
@@ -68,13 +70,16 @@
 
 /* The header, intro and footer have dark surfaces in both themes. */
 .dark, .home-header, .site-footer, .page-dark, .home-hero, .home-services, .home-check {
-  --surface-page: oklch(13.42% 0.0172 262.2);
-  --surface-card: oklch(20.71% 0.0356 266.3);
-  --surface-raised: oklch(25.50% 0.0438 266.4);
+  --surface-page: #0c0c12;
+  --surface-card: #13131c;
+  --surface-raised: #1d1b26;
   --background: var(--surface-page);
   --card: var(--surface-card);
+  --action: #c0aaff;
+  --action-hover: #d7c7ff;
+  --on-action: #110a22;
   --foreground: oklch(96.72% 0.0041 271.4);
-  --muted: oklch(21.55% 0.0288 268.8);
+  --muted: #1a1924;
   --muted-foreground: oklch(73.87% 0.0254 270.2);
   --accent: var(--blue-on-dark);
   --accent-foreground: var(--ink-on-white);
@@ -95,6 +100,7 @@
   background: var(--footer-night);
   --foreground: var(--white);
   --background: var(--surface-card);
+  border-top: 1px solid var(--line);
 }
 
 .loading-screen {

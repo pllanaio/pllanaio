@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
-const siteUrl = "https://pllana.io";
-const businessName = "Leon Pllana IT-Solutions";
+export const siteUrl = "https://pllana.io";
+export const businessName = "Leon Pllana IT-Solutions";
+export const publisher = { "@id": `${siteUrl}/#organization` };
+export const website = { "@id": `${siteUrl}/#website` };
 
 export function pageMetadata(title: string, description: string, url: string): Metadata {
   const fullTitle = `${title} | ${businessName}`;
@@ -29,6 +31,18 @@ export function pageMetadata(title: string, description: string, url: string): M
   };
 }
 
+// Token links should not inherit the homepage canonical or social previews.
+export function privatePageMetadata(title: string): Metadata {
+  return {
+    title,
+    robots: { index: false, follow: false },
+    referrer: "no-referrer",
+    alternates: null,
+    openGraph: null,
+    twitter: null,
+  };
+}
+
 export function breadcrumbs(items: readonly { name: string; url: string }[]) {
   return {
     "@type": "BreadcrumbList",
@@ -39,6 +53,14 @@ export function breadcrumbs(items: readonly { name: string; url: string }[]) {
       item: item.url,
     })),
   };
+}
+
+export function questions(items: readonly { question: string; answer: string }[]) {
+  return items.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  }));
 }
 
 export function serializeJsonLd(value: unknown): string {

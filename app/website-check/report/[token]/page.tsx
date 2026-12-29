@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { privatePageMetadata } from "@/lib/page-seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -9,10 +9,7 @@ import { verifyEncryptedToken } from "@/lib/website-check/tokens";
 import type { AnalysisTokenPayload } from "@/lib/website-check/types";
 import "@/components/website-check/website-check.css";
 
-export const metadata: Metadata = {
-  title: "Ihr Website-Report",
-  robots: { index: false, follow: false },
-};
+export const metadata = privatePageMetadata("Ihr Website-Report");
 
 export default async function WebsiteCheckReportPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;

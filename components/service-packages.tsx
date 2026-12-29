@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Check } from "lucide-react";
 import { DisclosureIcon, NorthEast } from "@/components/home/icons";
 import { PageHero, PageShell, SectionLabel } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
 import { useOfferSelection } from "@/components/offer-selection-provider";
+import { ServiceMark } from "@/components/services/service-mark";
+import { ServicePricePreview } from "@/components/services/service-price-preview";
 import { ServiceContact } from "@/components/services/service-contact";
 import { additionalHourlyRate, portfolioCopy, servicePackages } from "@/lib/service-packages";
 import { projectCopy, projectOffers } from "@/lib/project-offers";
@@ -53,6 +55,7 @@ function SelectOffer({ name, group, selection }: { name: string; group: readonly
   const choice = selectionCopy[locale];
   const inRequest = group.some((id) => selectedOffers.includes(id));
   const label = inRequest ? choice.update : choice.select;
+  const matchesRequest = group.every((id) => selectedOffers.includes(id) === selection.includes(id));
 
   function select() {
     replaceGroup(group, selection);
@@ -64,11 +67,11 @@ function SelectOffer({ name, group, selection }: { name: string; group: readonly
   }
 
   return (
-    <div className="flex flex-wrap items-baseline gap-4">
+    <div className="offer-submit">
       <button type="button" className="home-action form-action" disabled={sending} onClick={select} aria-label={`${name}: ${label}`}>
         {label}<ArrowRight />
       </button>
-      {inRequest && <p className="text-sm text-muted-foreground">{choice.selected}</p>}
+      {matchesRequest && <p><Check aria-hidden="true" />{choice.selected}</p>}
     </div>
   );
 }
@@ -97,17 +100,17 @@ function CareCard({ service, showDetailLink }: { service: (typeof servicePackage
   ];
 
   return (
-    <article aria-labelledby={`package-${service.id}`} className="offer-entry offer-config service-columns">
+    <article id={`offer-${service.id}`} aria-labelledby={`package-${service.id}`} className="offer-entry offer-config service-columns">
       <div>
         <SectionLabel>{item.audience}</SectionLabel>
         <h3 id={`package-${service.id}`}>{service.name}</h3>
         <p className="page-copy">{!hasCare && project ? project.outcome : item.outcome}</p>
       </div>
 
-      <div className="offer-controls">
+      <div className="offer-panel">
         {project && (
           <fieldset disabled={sending}>
-            <legend className="mb-4 text-xl font-semibold">{choice.configure}</legend>
+            <legend className="mb-4 text-xl font-medium">{choice.configure}</legend>
             {modes.map((option) => (
               <label key={option.value}>
                 <input type="radio" name={`mode-${service.id}`} value={option.value} checked={mode === option.value} onChange={() => setMode(option.value)} />
@@ -118,7 +121,7 @@ function CareCard({ service, showDetailLink }: { service: (typeof servicePackage
         )}
 
         <div aria-live="polite" aria-atomic="true">
-          <div className="offer-price">
+          <div className="offer-price" key={mode}>
             {hasSetup && setupPrice !== null && (
               <div>
                 <p>{choice.once}</p>
@@ -171,7 +174,7 @@ function IndividualCard({ showDetailLink }: { showDetailLink: boolean }) {
   const { locale } = useLocale();
   const choice = selectionCopy[locale];
   return (
-    <article aria-labelledby="package-individual" className="offer-entry service-columns">
+    <article id="offer-individual" aria-labelledby="package-individual" className="offer-entry service-columns">
       <div>
         <SectionLabel>{choice.individualAudience}</SectionLabel>
         <h3 id="package-individual">Individual Care</h3>
@@ -179,7 +182,7 @@ function IndividualCard({ showDetailLink }: { showDetailLink: boolean }) {
         <Features items={choice.individualFeatures} />
         {showDetailLink && <ServiceDetailLink packageId="individual" />}
       </div>
-      <div>
+      <div className="offer-panel">
         <div className="offer-price"><strong>{projectCopy[locale].onRequest}</strong></div>
         <p className="page-copy">{choice.individualScope}</p>
         <SelectOffer name="Individual Care" group={["individual-care"]} selection={["individual-care"]} />
@@ -248,6 +251,17 @@ export function ServicePackages() {
         <h2 className="page-title">{copy.title}</h2>
         <p className="page-copy max-w-3xl">{copy.intro}</p>
         <p className="mt-5 font-medium">{selectionCopy[locale].requestNote}</p>
+        <nav className="offer-index" aria-label={ui.compare}>
+          {serviceLinks.map(({ slug, packageId, name }) => (
+            <a key={slug} href={`#offer-${packageId}`}>
+              <ServiceMark packageId={packageId} />
+              <ArrowDownRight size={20} aria-hidden="true" />
+              <span className="offer-name">{name}</span>
+              <ServicePricePreview packageId={packageId} compact />
+            </a>
+          ))}
+        </nav>
+        <p className="mt-4 text-sm text-muted-foreground">{ui.net}</p>
         {serviceLinks.map((service) => <ServicePackageCard key={service.slug} packageId={service.packageId} />)}
         <details className="offer-terms">
           <summary>{copy.termsSummary}<DisclosureIcon /></summary>

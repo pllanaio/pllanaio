@@ -14,7 +14,28 @@ export function ScrollMotion() {
     const header = document.querySelector<HTMLElement>(".home-header");
     const scenes = Array.from(document.querySelectorAll<HTMLElement>(".homepage [data-scene]"));
     const tracks = scenes.map((scene) => scene.querySelector(".service-list") ?? scene);
+    const stage = document.querySelector<HTMLElement>(".home-hero, .page-hero");
+    const art = stage?.querySelector<HTMLElement>(".glass-stack, .page-art");
     let frame = 0;
+    let pointerFrame = 0;
+
+    function tilt(event: PointerEvent) {
+      if (reduced.matches || event.pointerType !== "mouse" || !art || pointerFrame) return;
+      pointerFrame = requestAnimationFrame(() => {
+        pointerFrame = 0;
+        const x = event.clientX / window.innerWidth - .5;
+        const y = event.clientY / window.innerHeight - .5;
+        art.style.setProperty("--pitch", `${-12 * y}deg`);
+        art.style.setProperty("--yaw", `${16 * x}deg`);
+      });
+    }
+
+    function center() {
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      art?.style.removeProperty("--pitch");
+      art?.style.removeProperty("--yaw");
+    }
 
     function update() {
       frame = 0;
@@ -38,8 +59,7 @@ export function ScrollMotion() {
             phase = -top / height;
             break;
           case "services":
-            // Track the three text rows through the reading area. The glass
-            // plates and the row indicators share this normalized timeline.
+            // Drive the sculpture and row indicators from the same timeline.
             phase = (viewport * 0.62 - top) / (height + viewport * 0.18);
             break;
           case "reveal":
@@ -55,6 +75,7 @@ export function ScrollMotion() {
     }
 
     function reset() {
+      center();
       scenes.forEach((element) => element.style.removeProperty("--phase"));
       requestUpdate();
     }
@@ -66,13 +87,18 @@ export function ScrollMotion() {
     }
     const observer = new ResizeObserver(requestUpdate);
     observer.observe(document.body);
+    stage?.addEventListener("pointermove", tilt);
+    stage?.addEventListener("pointerleave", center);
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate);
     reduced.addEventListener("change", reset);
-    update();
+    requestUpdate();
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      stage?.removeEventListener("pointermove", tilt);
+      stage?.removeEventListener("pointerleave", center);
+      center();
       window.removeEventListener("scroll", requestUpdate);
       window.removeEventListener("resize", requestUpdate);
       reduced.removeEventListener("change", reset);

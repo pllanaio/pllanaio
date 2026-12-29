@@ -18,10 +18,10 @@ export function ServicePricePreview({ packageId, compact }: { packageId: Service
   const setup = projectOffers.find((item) => item.id === projectId);
 
   return (
-    <div className="mt-6">
-      <p className="text-xl font-semibold">{price}</p>
-      {setup?.fixedPrice != null && <p className="mt-2 text-sm text-muted-foreground">{copy.setupOptional} · {euro(setup.fixedPrice)} {copy.once}</p>}
-      <p className="mt-2 text-xs leading-5 text-muted-foreground">{copy.net}</p>
+    <div className="service-price-preview">
+      <p className="text-xl font-medium">{price}</p>
+      {setup?.fixedPrice != null && <p className="mt-1 text-sm text-muted-foreground">{copy.setupOptional} · {euro(setup.fixedPrice)} {copy.once}</p>}
+      <p className="mt-1 text-xs leading-5 text-muted-foreground">{copy.net}</p>
     </div>
   );
 }

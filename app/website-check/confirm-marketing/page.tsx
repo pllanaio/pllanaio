@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
+import { privatePageMetadata } from "@/lib/page-seo";
 import { NorthEast } from "@/components/home/icons";
 import { PageHero, PageShell } from "@/components/interior";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "E-Mail-Anmeldung bestätigen | Leon Pllana IT-Solutions",
-  robots: { index: false, follow: false },
-  referrer: "no-referrer",
-};
+export const metadata = privatePageMetadata("E-Mail-Anmeldung bestätigen");
 
 export default async function ConfirmMarketingPage({ searchParams }: { searchParams: Promise<{ invalid?: string }> }) {
   const { invalid } = await searchParams;

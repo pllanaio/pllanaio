@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
+import { breadcrumbs, pageMetadata, publisher, questions, serializeJsonLd, siteUrl, website } from "@/lib/page-seo";
 import { ArrowRight } from "lucide-react";
 import { Accordion, Callout, PageHero, PageShell, SectionLabel } from "@/components/interior";
 
-const siteUrl = "https://pllana.io";
 const url = `${siteUrl}/faq`;
-const title = "FAQ zu Digitalisierung & IT | Leon Pllana IT-Solutions";
+const title = "FAQ zu Digitalisierung & IT";
 const description = "Antworten auf häufige Fragen zu strategischer Digitalisierung, IT-Betreuung, Microsoft 365, Security, Backups, Automatisierung und Zusammenarbeit.";
 
 const faqs = [
@@ -19,44 +18,29 @@ const faqs = [
   { question: "Arbeiten Sie nur regional?", answer: "Nein. Viele Leistungen können remote erbracht werden. Für regionale Projekte und Vor-Ort-Termine ist Leon Pllana IT-Solutions im Raum Fürstenfeldbruck und München ansässig." },
 ];
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: url },
-  openGraph: { title, description, url, siteName: "Leon Pllana IT-Solutions", locale: "de_DE", type: "website", images: [{ url: `${siteUrl}/og-image.png`, width: 1200, height: 630, alt: "Leon Pllana IT-Solutions" }] },
-  twitter: { card: "summary_large_image", title, description, images: [`${siteUrl}/og-image.png`] },
-};
+export const metadata = pageMetadata(title, description, url);
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "FAQPage",
-      "@id": `${url}#faq`,
-      url,
-      name: title,
-      inLanguage: "de",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer },
-      })),
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${url}#breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Startseite", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "FAQ", item: url },
-      ],
-    },
-  ],
+  "@type": "FAQPage",
+  "@id": `${url}#webpage`,
+  url,
+  name: title,
+  description,
+  inLanguage: "de",
+  publisher,
+  isPartOf: website,
+  breadcrumb: breadcrumbs([
+    { name: "Startseite", url: siteUrl },
+    { name: "FAQ", url },
+  ]),
+  mainEntity: questions(faqs),
 };
 
 export default function FAQPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       <PageShell lang="de">
         <PageHero
           label="FAQ"

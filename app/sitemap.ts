@@ -1,56 +1,33 @@
 import type { MetadataRoute } from "next";
-import { getServiceSitemapEntries } from "@/lib/services/seo";
-
-const siteUrl = "https://pllana.io";
+import { hubs } from "../lib/content-hubs";
+import { siteUrl } from "../lib/page-seo";
+import { getServiceSitemapEntries } from "../lib/services/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Language preferences are applied in the browser. Only list canonical pages.
+  // Only canonical public URLs. Locale preferences do not create separate pages.
+  const pages = [
+    "produkte",
+    "produkte/werkfolio",
+    "pakete",
+    ...Object.keys(hubs),
+    "referenzen",
+    "faq",
+  ];
+  const legal = ["impressum", "datenschutz", "agb", "cookie-richtlinie"];
+
   return [
-    {
-      url: siteUrl,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/website-check`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
+    { url: siteUrl, changeFrequency: "monthly", priority: 1 },
+    { url: `${siteUrl}/website-check`, changeFrequency: "monthly", priority: 0.9 },
     ...getServiceSitemapEntries(),
-    ...[
-      "produkte",
-      "produkte/werkfolio",
-      "pakete",
-      "strategische-digitalisierung",
-      "kompetenzen",
-      "referenzen",
-      "it-risiken",
-      "ueber-uns",
-      "faq",
-    ].map((path) => ({
+    ...pages.map((path) => ({
       url: `${siteUrl}/${path}`,
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),
-    {
-      url: `${siteUrl}/impressum`,
-      changeFrequency: "yearly",
+    ...legal.map((path) => ({
+      url: `${siteUrl}/${path}`,
+      changeFrequency: "yearly" as const,
       priority: 0.3,
-    },
-    {
-      url: `${siteUrl}/datenschutz`,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${siteUrl}/agb`,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${siteUrl}/cookie-richtlinie`,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
+    })),
   ];
 }

@@ -1,8 +1,5 @@
-import type { Metadata } from "next";
-
-const siteUrl = "https://pllana.io";
-const businessName = "Leon Pllana IT-Solutions";
-const organizationId = `${siteUrl}/#organization`;
+import { breadcrumbs, pageMetadata, publisher, siteUrl, website } from "./page-seo";
+export { serializeJsonLd } from "./page-seo";
 
 export type HubItem = { title: string; text: string };
 export type HubSection = { title: string; intro?: string; items: readonly HubItem[] };
@@ -208,54 +205,28 @@ export function getHub(key: keyof typeof hubs): HubContent {
   return hubs[key];
 }
 
-export function getHubMetadata(content: HubContent): Metadata {
-  const url = `${siteUrl}/${content.slug}`;
-  const title = `${content.eyebrow} | ${businessName}`;
-  return {
-    title: { absolute: title },
-    description: content.description,
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description: content.description,
-      url,
-      siteName: businessName,
-      locale: "de_DE",
-      type: "website",
-      images: [{ url: `${siteUrl}/og-image.png`, width: 1200, height: 630, alt: businessName }],
-    },
-    twitter: { card: "summary_large_image", title, description: content.description, images: [`${siteUrl}/og-image.png`] },
-  };
+export function getHubMetadata(content: HubContent) {
+  return pageMetadata(content.eyebrow, content.description, `${siteUrl}/${content.slug}`);
 }
 
 export function getHubStructuredData(content: HubContent) {
   const url = `${siteUrl}/${content.slug}`;
+  const isAbout = content.slug === "ueber-uns";
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": content.slug === "ueber-uns" ? "AboutPage" : "WebPage",
-        "@id": `${url}#webpage`,
-        url,
-        name: `${content.title} ${content.accent}`,
-        description: content.description,
-        inLanguage: "de",
-        publisher: { "@id": organizationId },
-        about: content.sections.flatMap((section) => section.items.map((item) => item.title)),
-        breadcrumb: { "@id": `${url}#breadcrumb` },
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${url}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Startseite", item: siteUrl },
-          { "@type": "ListItem", position: 2, name: content.eyebrow, item: url },
-        ],
-      },
-    ],
+    "@type": isAbout ? "AboutPage" : "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: `${content.title} ${content.accent}`,
+    description: content.description,
+    inLanguage: "de",
+    isPartOf: website,
+    publisher,
+    ...(isAbout ? { mainEntity: publisher } : { about: { "@type": "Thing", name: content.eyebrow } }),
+    relatedLink: content.related.map(({ href }) => siteUrl + href),
+    breadcrumb: breadcrumbs([
+      { name: "Startseite", url: siteUrl },
+      { name: content.eyebrow, url },
+    ]),
   };
-}
-
-export function serializeJsonLd(value: unknown): string {
-  return JSON.stringify(value).replace(/</g, "\\u003c");
 }

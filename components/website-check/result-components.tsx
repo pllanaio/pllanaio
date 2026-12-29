@@ -45,14 +45,17 @@ export function ReportDetails({ result, locale = "de", standalone = false }: Rep
 
       <section className="mt-12" aria-labelledby={standalone ? "report-scores" : undefined}>
         {standalone && <h2 className="check-heading mb-8" id="report-scores">Hauptscores</h2>}
-        <div className="check-grid">
+        <div className="check-grid check-scores">
           {Object.values(result.scores).map((score) => (
             <article key={score.key}>
               <h3 className="font-semibold">{score.label}</h3>
-              <p className="my-4 text-6xl font-semibold tracking-[-.06em]">
+              <p className="check-score">
                 {score.value ?? <><span aria-hidden="true">–</span><span className="sr-only">{t.unavailable}</span></>}
                 <span className="ml-1 text-base font-normal tracking-normal text-muted-foreground">/100</span>
               </p>
+              <div className="check-gauge" data-rating={score.status} aria-hidden="true">
+                {score.value !== null && <span style={{ width: `${score.value}%` }} />}
+              </div>
               <p data-rating={score.status} className="flex items-center gap-2 text-sm font-medium">
                 <StatusIcon status={score.status} /> {score.statusLabel}
               </p>

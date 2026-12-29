@@ -27,10 +27,10 @@ export function ProductsOverview() {
             {copy.discover}<ArrowRight aria-hidden="true" />
           </a>
         </div>
-        <figure>
+        <figure data-scene="devices">
           <div className="product-devices">
             <Image src={werkfolioImage(locale, "ueberblick")} width={1440} height={960} alt={copy.overviewAlt} unoptimized loading="eager" />
-            <Image src={werkfolioImage(locale, "mobil")} width={390} height={844} alt={copy.mobileAlt} unoptimized loading="eager" />
+            <Image src={werkfolioImage(locale, "mobil")} width={390} height={844} alt={copy.mobileAlt} unoptimized />
           </div>
           <figcaption>{copy.caption}</figcaption>
         </figure>

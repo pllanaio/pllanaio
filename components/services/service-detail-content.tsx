@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { DisclosureIcon, NorthEast } from "@/components/home/icons";
 import { Accordion, PageHero, PageShell, SectionLabel } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
@@ -83,12 +83,15 @@ export function ServiceDetailContent({ service }: { service: ServicePage }) {
 
       <ServiceSteps title={copy.benefitsTitle} items={copy.benefits} />
 
-      <section id="leistungsumfang" className="page-section page-dark">
+      <section id="leistungsumfang" className="page-section page-dark service-band">
         <div className="home-width service-columns">
-          <h2 className="page-title">{copy.deliverablesTitle}</h2>
+          <div className="service-scope">
+            <h2 className="page-title">{copy.deliverablesTitle}</h2>
+            <a href="#paket-konfigurieren" className="home-more mt-6">{ui.configure}<ArrowRight className="rotate-90" /></a>
+          </div>
           <div className="divide-y divide-border border-y border-border">
             {copy.deliverables.map((item) => (
-              <article key={item.title} className="py-7">
+              <article key={item.title} className="service-deliverable" data-scene="reveal">
                 <h3 className="service-subtitle">{item.title}</h3>
                 <p className="mt-3 leading-7 text-muted-foreground">{item.text}</p>
               </article>
@@ -117,19 +120,19 @@ export function ServiceDetailContent({ service }: { service: ServicePage }) {
         <Accordion items={copy.faqs} />
       </section>
 
-      <section className="page-section page-dark">
+      <section className="page-section page-dark service-band">
         <div className="home-width service-columns">
           <div>
             <h2 className="page-title">{ui.regionalTitle}</h2>
             <p className="page-copy">{ui.regionalText}</p>
-            <p className="mt-5 text-sm">{ui.region}</p>
+            <p className="service-region"><MapPin aria-hidden="true" />{ui.region}</p>
           </div>
           <div>
             <h2 className="service-subtitle">{ui.related}</h2>
             <ul className="mt-6 divide-y divide-border border-y border-border">
               {serviceLinks.filter((item) => item.slug !== service.slug).map((item) => (
                 <li key={item.slug}>
-                  <Link prefetch={false} href={item.href} className="flex items-center justify-between py-4 text-xl font-medium hover:text-[var(--cobalt)]">
+                  <Link prefetch={false} href={item.href} className="service-related">
                     {item.name}<NorthEast size={20} strokeWidth="var(--icon-medium)" />
                   </Link>
                 </li>

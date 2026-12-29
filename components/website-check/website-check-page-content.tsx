@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check, Code2, ShieldCheck, Workflow } from "lucide-react";
+import { Accessibility, Check, Code2, Gauge } from "lucide-react";
 import { NorthEast, Search } from "@/components/home/icons";
 import { Accordion, PageShell, SectionLabel } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
@@ -9,14 +9,14 @@ import { WebsiteCheckTool } from "@/components/website-check/website-check-tool"
 import { getWebsiteCheckTranslation } from "@/lib/website-check/i18n";
 import "./website-check.css";
 
-const featureIcons = [Workflow, Search, ShieldCheck, Code2];
+const featureIcons = [Gauge, Search, Accessibility, Code2];
 
 export function WebsiteCheckPageContent() {
   const { locale } = useLocale();
   const t = getWebsiteCheckTranslation(locale);
 
   return (
-    <PageShell>
+    <PageShell lang={locale}>
       <WebsiteCheckTool />
 
       <ul className="home-width check-benefits" aria-label={t.hero.trustLabel}>
@@ -28,16 +28,18 @@ export function WebsiteCheckPageContent() {
       <section id="was-wird-geprueft" className="home-width page-section">
         <SectionLabel>{t.scope.eyebrow}</SectionLabel>
         <h2 className="page-title max-w-5xl">{t.scope.title}</h2>
-        <div className="check-grid mt-12">
+        <div className="check-grid check-areas mt-12">
           {t.scope.cards.map(([title, text], index) => {
             const Icon = featureIcons[index];
             return (
-              <article key={title}>
-                <span className="page-index flex items-center justify-between">
-                  0{index + 1}<Icon />
-                </span>
-                <h3 className="check-heading mt-7">{title}</h3>
-                <p className="page-copy">{text}</p>
+              <article key={title} data-scene="reveal">
+                <div>
+                  <span className="page-index flex items-center justify-between" aria-hidden="true">
+                    <Icon /><span>0{index + 1}</span>
+                  </span>
+                  <h3 className="check-heading mt-7">{title}</h3>
+                  <p className="page-copy">{text}</p>
+                </div>
               </article>
             );
           })}

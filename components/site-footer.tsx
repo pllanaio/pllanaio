@@ -1,5 +1,6 @@
 "use client";
 
+import { Brand } from "./brand";
 import Link from "next/link";
 import { Instagram, Linkedin, MessageCircle, Music2 } from "@/components/brand-icons";
 import { CookieSettingsButton } from "@/components/cookie-banner";
@@ -64,10 +65,16 @@ export function SiteFooter() {
     <footer className="site-footer py-14 text-white/80">
       <div className="home-width grid gap-10 text-sm lg:grid-cols-[1fr_2fr]">
         <div>
-          <p className="text-2xl font-semibold tracking-[-0.045em] text-white xl:text-3xl">
-            Leon Pllana IT-Solutions
-          </p>
-          <p className="mt-2 text-lg">{t.footerClaim}</p>
+          <Link className="inline-flex text-white" href="/" prefetch={false}><Brand /></Link>
+          <address className="mt-6 not-italic leading-6">
+            Leon Pllana IT-Solutions<br />
+            Rothschwaiger Straße 4<br />
+            82256 Fürstenfeldbruck
+            <div className="mt-3 flex flex-col items-start">
+              <a className={linkClass} href="mailto:info@pllana.io">info@pllana.io</a>
+              <a className={linkClass} href="tel:+491727255810">+49 172 7255810</a>
+            </div>
+          </address>
           <div className="-ml-2.5 mt-7 flex flex-wrap gap-2" role="group" aria-label={headings.social}>
             {socials.map(([label, href, Icon]) => (
               <a

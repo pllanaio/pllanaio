@@ -150,7 +150,8 @@ export function ReportLeadForm({
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    titleRef.current?.focus();
+    titleRef.current?.focus({ preventScroll: true });
+    titleRef.current?.scrollIntoView({ block: "start" });
     trackWebsiteCheckEvent({ event: "report_form_viewed", domain: preview.domain, strategy: preview.strategy });
   }, [preview.domain, preview.strategy]);
 

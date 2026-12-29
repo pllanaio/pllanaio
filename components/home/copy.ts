@@ -1,13 +1,11 @@
 export const homeCopy = {
   de: {
     slides: [
-      ["Strategische Digitalisierung", "Digitale Systeme.", "Klare Prozesse.", "Wir verbinden IT-Beratung, Softwareentwicklung und Automatisierung, damit Ihr Team im Alltag Zeit gewinnt."],
-      ["IT & Security", "Sichere Daten.", "Stabile Systeme.", "Wir sichern Ihre Arbeitsplätze und Cloud-Dienste und testen, ob sich Ihre Daten im Ernstfall wiederherstellen lassen."],
-      ["Software & Automatisierung", "Weniger Klicks.", "Mehr Zeit.", "Wir verbinden Ihre Anwendungen, damit Ihr Team Daten nur einmal erfassen muss und Freigaben automatisch weiterlaufen."],
+      ["IT-Beratung", "IT, die Sie", "weiterbringt.", "Wir entwickeln Software, automatisieren Abläufe und betreuen Ihre IT – in München, Fürstenfeldbruck und darüber hinaus."],
+      ["IT-Sicherheit", "Stabile IT.", "Sichere Daten.", "Wir schützen Ihre Arbeitsplätze und Cloud-Dienste und testen, ob Ihre Daten im Ernstfall wiederhergestellt werden können."],
+      ["Software", "Weniger Klicks.", "Mehr Zeit.", "Wir verbinden Ihre Anwendungen, damit Ihr Team Daten nur einmal erfassen muss und Freigaben automatisch weiterlaufen."],
     ],
     primary: "Projekt besprechen",
-    previous: "Vorheriges Thema",
-    next: "Nächstes Thema",
     scroll: "Scrollen",
     clients: "Unsere Kunden",
     servicesTitle: "Von der Strategie zur Umsetzung.",
@@ -34,13 +32,11 @@ export const homeCopy = {
   },
   en: {
     slides: [
-      ["Strategic digitalisation", "Digital systems.", "Clear processes.", "We combine IT consulting, software development and automation to give your team more time each day."],
-      ["IT & security", "Secure data.", "Reliable systems.", "We protect your workstations and cloud services, and test whether your data can be restored in an emergency."],
-      ["Software & automation", "Fewer clicks.", "More time.", "We connect your apps so your team only enters data once and approvals move forward automatically."],
+      ["Consulting", "IT that moves", "you forward.", "We build software, automate workflows and run your company’s IT from Fürstenfeldbruck near Munich."],
+      ["IT security", "Reliable IT.", "Secure data.", "We protect your devices and cloud services, and test whether your data can be restored in an emergency."],
+      ["Software", "Fewer clicks.", "More time.", "We connect your apps so your team only enters data once and approvals move forward automatically."],
     ],
     primary: "Discuss your project",
-    previous: "Previous topic",
-    next: "Next topic",
     scroll: "Scroll",
     clients: "Our clients",
     servicesTitle: "From strategy to delivery.",
@@ -67,13 +63,11 @@ export const homeCopy = {
   },
   sq: {
     slides: [
-      ["Digjitalizim strategjik", "Sisteme digjitale.", "Procese të qarta.", "Bashkojmë këshillimin për IT, zhvillimin e softuerit dhe automatizimin që ekipi juaj të kursejë kohë çdo ditë."],
-      ["IT & siguri", "Të dhëna të sigurta.", "Sisteme të forta.", "Mbrojmë pajisjet dhe shërbimet tuaja cloud dhe verifikojmë nëse të dhënat mund të rikthehen në rast emergjence."],
-      ["Softuer & automatizim", "Më pak klikime.", "Më shumë kohë.", "Lidhim aplikacionet që ekipi juaj t’i fusë të dhënat vetëm një herë dhe miratimet të vazhdojnë automatikisht."],
+      ["Këshillim", "IT që ju çon", "përpara.", "Zhvillojmë softuer, automatizojmë proceset dhe kujdesemi për IT-në e biznesit tuaj nga Fürstenfeldbruck pranë Mynihut."],
+      ["Siguri", "IT e sigurt.", "Të dhëna të mbrojtura.", "Mbrojmë pajisjet dhe shërbimet tuaja cloud dhe verifikojmë nëse të dhënat mund të rikthehen në rast emergjence."],
+      ["Softuer", "Më pak klikime.", "Më shumë kohë.", "Lidhim aplikacionet që ekipi juaj t’i fusë të dhënat vetëm një herë dhe miratimet të vazhdojnë automatikisht."],
     ],
     primary: "Diskuto projektin",
-    previous: "Tema e mëparshme",
-    next: "Tema tjetër",
     scroll: "Lëviz poshtë",
     clients: "Klientët tanë",
     servicesTitle: "Nga strategjia te zbatimi.",

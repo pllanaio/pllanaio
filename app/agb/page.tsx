@@ -1,5 +1,5 @@
 import { legalMetadata } from "@/lib/legal-metadata";
-import { LocalizedLegalPage } from "@/components/localized-legal-page";
+import { LegalPage } from "@/components/legal-page";
 
 export const metadata = legalMetadata("/agb", "AGB", "Allgemeine Geschäftsbedingungen von Leon Pllana IT-Solutions.");
 
@@ -74,5 +74,5 @@ const content = {
 };
 
 export default function AGBPage() {
-  return <LocalizedLegalPage content={content} />;
+  return <LegalPage content={content} />;
 }

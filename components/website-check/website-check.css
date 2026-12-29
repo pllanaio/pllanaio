@@ -8,54 +8,60 @@
   scroll-margin-top: 110px;
 }
 .check-device {
-  --radius: 100px;
-  --padding: 3px;
-  --stroke: 1px;
-  --abstand: calc(var(--padding) + var(--stroke));
   display: flex;
-  padding: var(--padding);
-  border: var(--stroke) solid var(--line);
-  border-radius: var(--radius);
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
   background: var(--surface-card);
-  box-shadow: var(--edge);
 }
 .check-device span {
-  display: block;
-  padding: 7px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  min-height: 36px;
+  padding-inline: 1.05em;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 540;
   color: var(--muted-foreground);
   cursor: pointer;
-  border-radius: max(0px, calc(var(--radius) - var(--abstand)));
+  border-radius: var(--radius-pill);
   transition: background .2s, color .2s;
 }
-.check-device input:checked + span { background: var(--on-action); color: var(--night); }
-.check-device input:focus-visible + span { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.check-device span svg { width: 1.2em; height: 1.2em; }
+.check-device label:hover span { color: var(--foreground); }
+.check-device input:checked + span { background: var(--white); color: var(--night); }
+.check-device input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 .check-device:disabled span, .check-form button:disabled { cursor: progress; }
 .check-url {
-  --radius: 100px;
-  --abstand: 5px;
   display: flex;
   margin-top: .75rem;
-  background: var(--on-action);
-  padding: var(--abstand);
-  border-radius: var(--radius);
-  gap: .75rem;
+  background: linear-gradient(112deg, #16151e, #09090d 70%);
+  box-shadow: var(--edge);
+  border: 1px solid #cfc1ff50;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  gap: .5rem;
+  transition: border-color .22s;
 }
-.check-url input, .check-url .home-action { border-radius: max(0px, calc(var(--radius) - var(--abstand))); }
 .check-url input {
   flex: 1;
   min-width: 0;
   min-height: 52px;
-  background: var(--on-action);
-  color: var(--night);
-  padding-inline: 1.3rem .6rem;
-  font-size: clamp(16px, 1.3vw, 20px);
+  color: var(--white);
+  padding-inline: 1.1rem .5rem;
+  font-size: clamp(16px, 1.25vw, 20px);
+  border-radius: var(--radius-pill);
 }
-.check-url input::placeholder { color: oklch(47.9% .035 269); }
-.check-url input:focus-visible { outline-color: var(--action); outline-offset: 0; }
-.check-url .home-action { font-size: clamp(15px, 1.13vw, 18px); padding-inline: 1.2em; }
+.check-url input::placeholder { color: var(--muted-on-night); }
+.check-url:focus-within { border-color: var(--cobalt); }
+.check-url input:focus-visible { outline-offset: 0; }
+.check-url .home-action { font-size: clamp(15px, 1.13vw, 18px); padding-inline: 1.3em; }
 .check-url .home-action:focus-visible { outline-offset: 1px; }
+.check-jump { margin-top: 1rem; }
+.check-jump a { min-height: 44px; text-underline-offset: .3em; }
+.check-jump svg { color: var(--cobalt); transition: transform .25s; }
+.check-jump a:hover svg { transform: translateY(3px); }
 .check-progress span {
   height: 3px;
   flex: 1;
@@ -64,19 +70,14 @@
 }
 .check-progress span[data-active=true] { background: var(--cobalt); }
 
-/* Reserve the same space before and after the saved language loads. */
-@media (max-width: 440px) {
-  .page-intro:has(+ .check-form) { min-height: 3lh; }
+@container (max-width: 26rem) {
+  .check-url { flex-direction: column; background: transparent; padding: 0; border: 0; box-shadow: none; gap: .75rem; }
+  .check-url input { background: var(--surface-card); border: 1px solid #cfc1ff69; }
+  .check-url .home-action { padding-block: .7em; }
 }
-@container (max-width: 31rem) {
-  .check-form > p { min-height: 2lh; }
-}
-@container (max-width: 25rem) {
-  .check-url { --abstand: 0px; flex-direction: column; background: transparent; }
-  .check-url .home-action { padding-block: .7em; border-radius: var(--radius-pill); }
-}
-@container (max-width: 20rem) {
-  .check-device span { font-size: 12px; padding-inline: 9px; }
+@container (max-width: 22rem) {
+  .check-device span { font-size: 12px; padding-inline: .8em; }
+  .check-device span svg { display: none; }
 }
 
 /* Shared layout for scope, progress, lead capture and report */
@@ -94,8 +95,8 @@
 .check-benefits svg { color: var(--cobalt); stroke-width: var(--icon-medium); }
 .check-heading {
   font-size: clamp(22px, 1.85vw, 32px);
-  font-weight: 650;
-  letter-spacing: -.035em;
+  font-weight: 540;
+  letter-spacing: -.04em;
   line-height: 1.16;
   text-wrap: balance;
 }
@@ -106,7 +107,15 @@
   overflow-wrap: anywhere;
 }
 .check-grid > article { border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.check-grid .page-index svg { width: 30px; height: 30px; stroke-width: var(--icon-strong); }
+.check-areas .page-index {
+  color: var(--muted-foreground);
+  font-size: .875rem;
+  letter-spacing: .08em;
+  font-weight: 500;
+}
+.check-areas .page-index svg { width: 32px; height: 32px; stroke-width: var(--icon-normal); color: var(--cobalt); }
+.check-areas .page-copy { font-size: clamp(16px, 1.16vw, 19px); }
+.check-areas h3 { hyphens: auto; }
 .check-scope {
   margin-top: clamp(36px, 4vw, 72px);
   padding-top: 2rem;
@@ -128,7 +137,26 @@
   font-size: 16px;
   line-height: 1.45;
 }
-.check-results { overflow-wrap: anywhere; }
+#detailreport, .check-results { border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+#detailreport form {
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  min-width: 0;
+}
+.check-results [data-rating] { font-variant-numeric: tabular-nums; }
+.check-score { font-size: clamp(48px, 4.5vw, 76px); letter-spacing: -.055em; font-weight: 540; line-height: 1; margin-top: .33em; }
+.check-gauge { background: var(--line-strong); height: 5px; border-radius: 6px; margin-block: 1rem; }
+.check-gauge span { display: block; background: currentColor; height: 100%; border-radius: inherit; transform-origin: left; }
+.check-analysis[open] summary, .check-analysis summary:hover { color: var(--cobalt); }
+.check-analysis[open] summary + div { padding-inline: 1rem; background: color-mix(in srgb, var(--cobalt) 4%, transparent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .check-gauge span { animation: gauge-in .75s cubic-bezier(.2,.75,.25,1); }
+  .check-form[aria-busy=true] button svg { animation: scan-spin 1.6s linear infinite; }
+}
+@keyframes gauge-in { from { transform: scaleX(0); } }
+@keyframes scan-spin { to { transform: rotate(1turn); } }
+
 .check-details {
   display: flex;
   flex-wrap: wrap;

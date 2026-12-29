@@ -16,7 +16,8 @@ export function WebsiteCheckResults({ result, marketingConfirmationSent }: Resul
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    titleRef.current?.focus();
+    titleRef.current?.focus({ preventScroll: true });
+    titleRef.current?.scrollIntoView({ block: "start" });
   }, [result.id]);
 
   return (

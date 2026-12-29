@@ -1,21 +1,14 @@
-import type { Metadata } from "next";
+import { breadcrumbs, pageMetadata, publisher, serializeJsonLd, siteUrl, website } from "@/lib/page-seo";
 import { ArrowRight } from "lucide-react";
 import { Callout, PageHero, PageShell, SectionLabel } from "@/components/interior";
 import { PartnerLogoMarquee } from "@/components/partner-logo-marquee";
 import { partnerCompanies } from "@/lib/site-content";
 
-const siteUrl = "https://pllana.io";
 const url = `${siteUrl}/referenzen`;
-const title = "Referenzen & Projektszenarien | Leon Pllana IT-Solutions";
+const title = "Referenzen & Projektszenarien";
 const description = "Referenzunternehmen und typische Projektszenarien aus Digitalisierung, Microsoft 365, Automatisierung, Software, Cloud und IT-Sicherheit.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: url },
-  openGraph: { title, description, url, siteName: "Leon Pllana IT-Solutions", locale: "de_DE", type: "website", images: [{ url: `${siteUrl}/og-image.png`, width: 1200, height: 630, alt: "Leon Pllana IT-Solutions" }] },
-  twitter: { card: "summary_large_image", title, description, images: [`${siteUrl}/og-image.png`] },
-};
+export const metadata = pageMetadata(title, description, url);
 
 const scenarios = [
   { tag: "Prozesse & Microsoft 365", title: "Von manuellen Abläufen zu klaren digitalen Prozessen.", text: "Gewachsene Excel- und E-Mail-Abläufe werden analysiert, Zuständigkeiten geklärt und wiederkehrende Freigaben oder Datentransfers strukturiert digitalisiert." },
@@ -33,11 +26,17 @@ const structuredData = {
       name: title,
       description,
       inLanguage: "de",
-      publisher: { "@id": `${siteUrl}/#organization` },
-      breadcrumb: { "@id": `${url}#breadcrumb` },
+      publisher,
+      isPartOf: website,
+      mainEntity: { "@id": `${url}#clients` },
+      breadcrumb: breadcrumbs([
+        { name: "Startseite", url: siteUrl },
+        { name: "Referenzen", url },
+      ]),
     },
     {
       "@type": "ItemList",
+      "@id": `${url}#clients`,
       name: "Referenzunternehmen",
       itemListElement: partnerCompanies.map((partner, index) => ({
         "@type": "ListItem",
@@ -45,21 +44,13 @@ const structuredData = {
         item: { "@type": "Organization", name: partner.name, ...(partner.url ? { url: partner.url } : {}) },
       })),
     },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${url}#breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Startseite", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "Referenzen", item: url },
-      ],
-    },
   ],
 };
 
 export default function ReferencesPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       <PageShell lang="de">
         <PageHero
           label="Referenzen"

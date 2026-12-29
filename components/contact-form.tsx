@@ -207,6 +207,7 @@ export function ContactForm({ home = false }: { home?: boolean }) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [step, setStep] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
   const stepTitleRef = useRef<HTMLHeadingElement>(null);
   const successRef = useRef<HTMLElement>(null);
   const previousStepRef = useRef(step);
@@ -220,6 +221,12 @@ export function ContactForm({ home = false }: { home?: boolean }) {
       stepTitleRef.current?.focus();
     }
   }, [step]);
+
+  useEffect(() => {
+    // Wait until the error text and invalid state are exposed to assistive technology.
+    const [firstError] = Object.keys(errors);
+    if (firstError) formRef.current?.querySelector<HTMLElement>(`[name="${firstError}"]`)?.focus();
+  }, [errors]);
 
   useEffect(() => {
     if (status !== "success") return;
@@ -281,7 +288,8 @@ export function ContactForm({ home = false }: { home?: boolean }) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (sending || step !== totalSteps - 1) return;
+    if (sending) return;
+    if (step !== totalSteps - 1) return goNext();
     setStatus("idle");
     if (!validateAll()) return;
     setStatus("sending");
@@ -308,12 +316,12 @@ export function ContactForm({ home = false }: { home?: boolean }) {
     }
   };
 
-  const fieldClass = "mt-2 w-full rounded-2xl form-field px-4 py-3 text-foreground transition-colors placeholder:text-muted-foreground";
+  const fieldClass = "mt-2 w-full rounded-xl form-field px-4 py-3 text-base text-foreground transition-colors placeholder:text-muted-foreground";
   const choiceClass = (selected: boolean) => home
-    ? `flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2 text-sm font-semibold tracking-[-0.015em] transition-colors focus-within:ring-2 focus-within:ring-accent/60 @min-[40rem]:text-base ${selected ? "border-[var(--cobalt)] bg-[var(--cobalt)]/7" : "border-border hover:border-[var(--cobalt)]"}`
+    ? "contact-option"
     : `cursor-pointer rounded-2xl border p-5 text-left transition focus-within:ring-2 focus-within:ring-accent/40 ${selected ? "border-foreground bg-foreground text-background shadow-premium" : "border-border bg-background/70 hover:border-[var(--cobalt)] hover:bg-muted/40"}`;
-  const choiceGrid = home ? "grid gap-3 @min-[34rem]:grid-cols-2" : "grid gap-3 sm:grid-cols-2";
-  const radioClass = home ? "size-4 shrink-0 cursor-pointer accent-[var(--cobalt)]" : "sr-only";
+  const choiceGrid = home ? "contact-options" : "grid gap-3 @min-[34rem]:grid-cols-2";
+  const radioClass = home ? "contact-radio" : "sr-only";
   const primaryButton = `inline-flex min-h-12 items-center justify-center rounded-full px-7 transition disabled:pointer-events-none ${home ? "form-action cursor-pointer font-semibold" : "bg-foreground text-sm font-medium text-background shadow-premium hover:opacity-90"}`;
 
   // A new selection after a completed inquiry starts another request.
@@ -333,7 +341,7 @@ export function ContactForm({ home = false }: { home?: boolean }) {
   const stepTexts = [t.goalText, t.situationText, t.aboutText, t.contactText];
 
   return (
-    <form id="angebotsanfrage" tabIndex={-1} aria-labelledby="contact-form-title" onSubmit={handleSubmit} noValidate className={home ? "@container min-w-0 scroll-mt-24 text-left focus:outline-none" : "mx-auto max-w-3xl scroll-mt-24 rounded-[2rem] border border-border bg-card p-6 text-left shadow-premium focus:outline-none sm:p-10"}>
+    <form ref={formRef} id="angebotsanfrage" tabIndex={-1} aria-labelledby="contact-form-title" onSubmit={handleSubmit} noValidate className={home ? "contact-panel @container min-w-0 scroll-mt-24 text-left focus:outline-none" : "@container mx-auto max-w-3xl scroll-mt-24 rounded-[2rem] border border-border bg-card p-6 text-left shadow-premium focus:outline-none sm:p-10"}>
       <div className={home ? "sr-only" : "text-center"}>
         <h3 id="contact-form-title" className="text-3xl font-semibold tracking-[-0.04em]">{t.title}</h3>
         <p className="mx-auto mt-3 max-w-xl leading-7 text-muted-foreground">{t.intro}</p>
@@ -346,18 +354,19 @@ export function ContactForm({ home = false }: { home?: boolean }) {
       )}
 
       <div className={home && !selectedOffers.length ? undefined : "mt-8"} aria-live="polite">
-        <div className={home ? "font-semibold" : "flex items-center justify-between gap-4 text-sm text-muted-foreground"}>
+        <div className="contact-progress">
           <span>{t.progress} {step + 1} {t.of} {totalSteps}</span>
-          {!home && <span>{Math.round(((step + 1) / totalSteps) * 100)}%</span>}
-        </div>
-        <div className={home ? "mt-2 h-3 overflow-hidden rounded-full bg-foreground/10" : "mt-3 h-2 overflow-hidden rounded-full bg-muted"}>
-          <div className={`h-full rounded-full transition-transform duration-300 ${home ? "bg-[var(--cobalt)]" : "bg-foreground"}`} style={{ transform: `translateX(${((step + 1) / totalSteps - 1) * 100}%)` }} />
+          <div aria-hidden="true">
+            {stepTitles.map((title, index) => (
+              <span key={title} data-filled={index <= step} />
+            ))}
+          </div>
         </div>
       </div>
 
-      <fieldset disabled={sending} className={home ? "mt-6 min-w-0" : "mt-9"}>
+      <fieldset disabled={sending} className="contact-step mt-6 min-w-0" key={step}>
         <legend className="sr-only">{stepTitles[step]}</legend>
-        <h4 ref={stepTitleRef} tabIndex={-1} className={`scroll-mt-24 text-2xl font-semibold tracking-[-0.035em] outline-none ${home ? "@min-[38rem]:text-3xl" : ""}`}>{stepTitles[step]}</h4>
+        <h4 ref={stepTitleRef} tabIndex={-1} className="scroll-mt-24 text-2xl font-medium tracking-[-0.04em] outline-none @min-[38rem]:text-3xl">{stepTitles[step]}</h4>
         <p className={home ? "mt-1 leading-6 text-muted-foreground" : "mt-2 max-w-2xl leading-7 text-muted-foreground"}>{stepTexts[step]}</p>
 
         {step === 0 && (
@@ -367,6 +376,8 @@ export function ContactForm({ home = false }: { home?: boolean }) {
                 <input
                   type="radio"
                   name="inquiryGoal"
+                  required
+                  aria-describedby={errors.inquiryGoal ? "goal-error" : undefined}
                   value={value}
                   checked={values.inquiryGoal === value}
                   onChange={() => { setValues((current) => ({ ...current, inquiryGoal: value })); setErrors({}); }}
@@ -376,20 +387,22 @@ export function ContactForm({ home = false }: { home?: boolean }) {
                 <span className={home ? "sr-only" : `mt-2 block text-sm leading-6 ${values.inquiryGoal === value ? "text-background/75" : "text-muted-foreground"}`}>{description}</span>
               </label>
             ))}
-            {errors.inquiryGoal && <p role="alert" className="col-span-full text-sm status-error">{errors.inquiryGoal}</p>}
+            {errors.inquiryGoal && <p id="goal-error" role="alert" className="col-span-full text-sm status-error">{errors.inquiryGoal}</p>}
           </div>
         )}
 
         {step === 1 && (
           <div className="mt-7 space-y-7">
-            <div>
-              <p className="text-sm font-medium">{t.timeline}</p>
+            <fieldset className="min-w-0">
+              <legend className="text-sm font-medium">{t.timeline}</legend>
               <div className={`mt-3 ${choiceGrid}`}>
                 {t.timelines.map(([value, label]) => (
                   <label key={value} className={choiceClass(values.timeline === value)}>
                     <input
                       type="radio"
                       name="timeline"
+                      required
+                      aria-describedby={errors.timeline ? "timeline-error" : undefined}
                       value={value}
                       checked={values.timeline === value}
                       onChange={() => { setValues((current) => ({ ...current, timeline: value })); setErrors({}); }}
@@ -399,8 +412,8 @@ export function ContactForm({ home = false }: { home?: boolean }) {
                   </label>
                 ))}
               </div>
-              {errors.timeline && <p className="mt-2 text-sm status-error">{errors.timeline}</p>}
-            </div>
+              {errors.timeline && <p id="timeline-error" role="alert" className="mt-2 text-sm status-error">{errors.timeline}</p>}
+            </fieldset>
 
             <label className="block text-sm font-medium">
               {t.message}
@@ -412,7 +425,7 @@ export function ContactForm({ home = false }: { home?: boolean }) {
         )}
 
         {step === 2 && (
-          <div className="mt-7 grid gap-5 sm:grid-cols-2">
+          <div className="contact-fields mt-7 grid gap-5">
             {(["firstName", "lastName"] as const).map((name) => (
               <label key={name} className="text-sm font-medium">
                 {t[name]}
@@ -429,7 +442,7 @@ export function ContactForm({ home = false }: { home?: boolean }) {
                 {errors[name] && <span className="mt-2 block text-sm status-error">{errors[name]}</span>}
               </label>
             ))}
-            <label className="text-sm font-medium sm:col-span-2">
+            <label className="text-sm font-medium col-span-full">
               {t.company}
               <input name="company" required autoComplete="organization" value={values.company} onChange={(event) => setValues((current) => ({ ...current, company: event.target.value }))} maxLength={120} aria-invalid={Boolean(errors.company)} className={fieldClass} />
               {errors.company && <span className="mt-2 block text-sm status-error">{errors.company}</span>}
@@ -438,7 +451,7 @@ export function ContactForm({ home = false }: { home?: boolean }) {
         )}
 
         {step === 3 && (
-          <div className="mt-7 grid gap-5 sm:grid-cols-2">
+          <div className="contact-fields mt-7 grid gap-5">
             <label className="text-sm font-medium">
               {t.email}
               <input name="email" required type="email" inputMode="email" autoComplete="email" value={values.email} onChange={(event) => setValues((current) => ({ ...current, email: event.target.value }))} maxLength={254} aria-invalid={Boolean(errors.email)} className={fieldClass} />
@@ -459,14 +472,12 @@ export function ContactForm({ home = false }: { home?: boolean }) {
         <input name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={(event) => setValues((current) => ({ ...current, website: event.target.value }))} />
       </label>
 
-      <div className={`${home ? "mt-5" : "mt-9"} flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between`}>
-        <div>
-          {step > 0 && (
-            <button type="button" onClick={goBack} disabled={sending} className="inline-flex min-h-12 items-center justify-center rounded-full border border-border px-6 text-sm font-medium transition hover:bg-muted disabled:text-muted-foreground">
-              <ArrowLeft className="mr-2 size-4" strokeWidth="var(--icon-medium)" /> {t.back}
-            </button>
-          )}
-        </div>
+      <div className="contact-actions">
+        {step > 0 && (
+          <button type="button" onClick={goBack} disabled={sending} className="inline-flex min-h-12 items-center justify-center rounded-full border border-border px-6 text-sm font-medium transition hover:bg-muted disabled:text-muted-foreground">
+            <ArrowLeft className="mr-2 size-4" strokeWidth="var(--icon-medium)" /> {t.back}
+          </button>
+        )}
         {step < totalSteps - 1 ? (
           <button type="button" onClick={goNext} className={primaryButton}>
             {t.next} <ArrowRight className="ml-2 size-4" strokeWidth="var(--icon-medium)" />

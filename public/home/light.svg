@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 180" fill="none">
+ <defs>
+  <linearGradient id="beam" x2="0" y2="1">
+   <stop stop-color="#8359ff" stop-opacity="0"/>
+   <stop offset=".56" stop-color="#d5b2ff" stop-opacity=".72"/>
+   <stop offset="1" stop-color="#fefbff" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="rays" width="66" height="180" patternUnits="userSpaceOnUse">
+    <path stroke="url(#beam)" stroke-width="1.4" d="M4 0v145m12-105v110m14-139v157m18-105v96m13-118v126"/>
+    <path stroke="white" stroke-width="1.7" d="M4 100v4m26-29v2m18 54v2m13-29v6"/>
+  </pattern>
+  <radialGradient id="power">
+    <stop stop-color="white"/>
+    <stop offset=".5" stop-color="#a061ff" stop-opacity=".5"/>
+    <stop offset="1" stop-color="#a061ff" stop-opacity="0"/>
+  </radialGradient>
+ </defs>
+ <rect width="500" height="180" fill="url(#rays)"/>
+ <ellipse cx="250" cy="109" rx="190" ry="65" fill="url(#power)"/>
+</svg>

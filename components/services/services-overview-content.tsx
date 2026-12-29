@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { NorthEast } from "@/components/home/icons";
 import { PageHero, PageShell } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
+import { ServiceMark } from "./service-mark";
 import { ServicePricePreview } from "@/components/services/service-price-preview";
 import { serviceLinks } from "@/lib/services/catalog";
 import { servicesUiCopy } from "@/lib/services/ui-copy";
@@ -25,15 +26,15 @@ export function ServicesOverviewContent() {
         actions={<a className="home-action" href="#leistungen">{copy.discover}<ArrowRight className="rotate-90" /></a>}
       />
       <section id="leistungen" aria-label={copy.services} className="service-directory home-width">
-        {serviceLinks.map((service, index) => (
+        {serviceLinks.map((service) => (
           <Link className="service-entry" key={service.slug} href={service.href} prefetch={false}>
-            <span className="service-entry-index" aria-hidden="true">0{index + 1}</span>
+            <ServiceMark packageId={service.packageId} />
             <div>
               <h2>{service.name}</h2>
               <p>{copy.summaries[service.packageId]}</p>
             </div>
             <ServicePricePreview packageId={service.packageId} compact />
-            <NorthEast />
+            <span className="service-arrow"><NorthEast /></span>
           </Link>
         ))}
         <div className="flex flex-wrap items-center justify-between gap-5 pt-8">
@@ -41,12 +42,12 @@ export function ServicesOverviewContent() {
           <Link href="/pakete" prefetch={false} className="home-more">{copy.packageLink}<NorthEast /></Link>
         </div>
       </section>
-      <section className="page-section page-dark">
+      <section className="page-section page-dark service-band">
         <div className="home-width service-columns">
           <div>
             <h2 className="page-title">{copy.regionalTitle}</h2>
             <p className="page-copy">{copy.regionalText}</p>
-            <p className="mt-5 text-sm">{copy.region}</p>
+            <p className="service-region"><MapPin aria-hidden="true" />{copy.region}</p>
           </div>
           <div>
             <h2 className="page-title">{copy.overviewHelp}</h2>

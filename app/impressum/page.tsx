@@ -1,5 +1,5 @@
 import { legalMetadata } from "@/lib/legal-metadata";
-import { LocalizedLegalPage } from "@/components/localized-legal-page";
+import { LegalPage } from "@/components/legal-page";
 
 export const metadata = legalMetadata("/impressum", "Impressum", "Impressum von Leon Pllana IT-Solutions.");
 
@@ -37,5 +37,5 @@ const content = {
 };
 
 export default function ImpressumPage() {
-  return <LocalizedLegalPage content={content} />;
+  return <LegalPage content={content} />;
 }

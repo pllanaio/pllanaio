@@ -45,9 +45,8 @@ function legalArtwork(pathname: string) {
   }
 }
 
-export function LegalPage({ content, initialLocale }: { content: Record<Locale, LegalContent>; initialLocale: Locale }) {
-  const preference = useLocale();
-  const locale = preference.initialized ? preference.locale : initialLocale;
+export function LegalPage({ content }: { content: Record<Locale, LegalContent> }) {
+  const { locale } = useLocale();
   const { title, description, sections } = content[locale];
   const chrome = legalChrome[locale];
   const pathname = usePathname();

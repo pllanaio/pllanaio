@@ -1,41 +1,37 @@
-import type { Metadata } from "next";
 import { WebsiteCheckPageContent } from "@/components/website-check/website-check-page-content";
+import { breadcrumbs, pageMetadata, publisher, questions, serializeJsonLd, siteUrl, website } from "@/lib/page-seo";
+import { websiteCheckTranslations } from "@/lib/website-check/i18n";
 
-const siteUrl = "https://pllana.io";
-const pageUrl = `${siteUrl}/website-check`;
-const pageTitle = "Kostenloser Website-Check für Unternehmen | Leon Pllana IT-Solutions";
-const pageDescription = "Prüfen Sie kostenlos Performance, SEO, Barrierefreiheit und technische Qualität Ihrer Website. Erhalten Sie eine verständliche Auswertung mit konkretem Verbesserungspotenzial.";
+const url = `${siteUrl}/website-check`;
+const title = "Kostenloser Website-Check für Unternehmen";
+const description = "Prüfen Sie Ladezeit, SEO, Barrierefreiheit und technische Qualität Ihrer Website. Sie erhalten eine kostenlose Auswertung mit konkreten Empfehlungen.";
 
-export const metadata: Metadata = {
-  title: { absolute: pageTitle },
-  description: pageDescription,
-  alternates: { canonical: pageUrl },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: pageUrl,
-    siteName: "Leon Pllana IT-Solutions",
-    locale: "de_DE",
-    type: "website",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Kostenloser Website-Check von Leon Pllana IT-Solutions" }],
-  },
-  twitter: { card: "summary_large_image", title: pageTitle, description: pageDescription, images: ["/og-image.png"] },
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMetadata(title, description, url);
 
 const pageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: pageTitle,
-  url: pageUrl,
-  description: pageDescription,
-  inLanguage: ["de-DE", "en", "sq"],
-  isPartOf: { "@id": `${siteUrl}/#website` },
+  "@id": `${url}#webpage`,
+  name: title,
+  url,
+  description,
+  inLanguage: "de",
+  publisher,
+  isPartOf: website,
+  breadcrumb: breadcrumbs([
+    { name: "Startseite", url: siteUrl },
+    { name: "Website-Check", url },
+  ]),
+  hasPart: questions(websiteCheckTranslations.de.faq.items.map(([question, answer]) => ({ question, answer }))),
   mainEntity: {
     "@type": "WebApplication",
+    "@id": `${url}#app`,
     name: "Kostenloser Website-Check",
+    url,
+    provider: publisher,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
+    featureList: websiteCheckTranslations.de.scope.cards.map(([name]) => name),
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
   },
 };
@@ -44,7 +40,7 @@ export default function WebsiteCheckPage() {
   return (
     <>
       <WebsiteCheckPageContent />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(pageSchema) }} />
     </>
   );
 }

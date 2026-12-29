@@ -1,5 +1,5 @@
 import { legalMetadata } from "@/lib/legal-metadata";
-import { LocalizedLegalPage } from "@/components/localized-legal-page";
+import { LegalPage } from "@/components/legal-page";
 
 export const metadata = legalMetadata("/cookie-richtlinie", "Cookie-Richtlinie", "Informationen zum Einsatz von Cookies, Google Analytics und Einwilligungen auf pllana.io.");
 
@@ -43,5 +43,5 @@ const content = {
 };
 
 export default function CookiePolicyPage() {
-  return <LocalizedLegalPage content={content} />;
+  return <LegalPage content={content} />;
 }
