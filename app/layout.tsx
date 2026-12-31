@@ -4,6 +4,7 @@ import { berlinYear } from "@/lib/copyright-year";
 import { homeDescription, homeTitle } from "@/lib/home-structured-data";
 import { businessName, publisher, serializeJsonLd, siteUrl, website } from "@/lib/page-seo";
 import { contactEmail, socialLinks } from "@/lib/site-content";
+import { MotionProvider } from "@/components/home/scroll-motion";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CookieBanner } from "@/components/cookie-banner";
@@ -164,7 +165,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 Zum Hauptinhalt springen
               </a>
               <SiteHeader />
-              <OfferSelectionProvider>{children}</OfferSelectionProvider>
+              <MotionProvider>
+                <OfferSelectionProvider>{children}</OfferSelectionProvider>
+              </MotionProvider>
               <CookieBanner />
               <SiteFooter buildYear={berlinYear()} />
             </div>

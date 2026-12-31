@@ -6,7 +6,7 @@ import { GlassObject } from "@/components/glass/object";
 import { homeCopy } from "@/components/home/copy";
 import { Hero } from "@/components/home/hero";
 import { ChevronRight } from "lucide-react";
-import { ScrollMotion } from "@/components/home/scroll-motion";
+import { PageMotion } from "@/components/home/motion-slot";
 import { useLocale } from "@/components/locale-provider";
 import { contactEmail, partnerCompanies } from "@/lib/site-content";
 
@@ -119,7 +119,7 @@ function Contact() {
 export function HomeContent() {
   return (
     <>
-      <ScrollMotion />
+      <PageMotion />
       <Hero />
       <References />
       <Services />
