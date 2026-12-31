@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { CONSENT_KEY, hasAnalyticsConsent, pushDataLayer, readChoice, syncMeasurement } from "@/lib/tracking";
 
@@ -21,15 +21,17 @@ export function trackEvent(event: string, params?: Record<string, string | numbe
 }
 
 export function Analytics() {
-  const scrollDepths = useRef(new Set<number>());
   const pathname = usePathname();
 
   useEffect(() => {
+    const scrollDepths = new Set<number>();
     let timer: number | undefined;
     const sync = () => {
       window.clearTimeout(timer);
       syncMeasurement();
       const saved = readChoice();
+      if (saved?.value === "accepted") window.addEventListener("scroll", handleScroll, { passive: true });
+      else window.removeEventListener("scroll", handleScroll);
       if (saved) timer = window.setTimeout(sync, Math.min(saved.expires - Date.now() + 1, 2147483647));
     };
     const storage = (event: StorageEvent) => {
@@ -48,8 +50,8 @@ export function Analytics() {
       if (scrollable <= 0) return;
       const percent = Math.round((window.scrollY / scrollable) * 100);
       for (const depth of [25, 50, 75, 100]) {
-        if (percent >= depth && !scrollDepths.current.has(depth)) {
-          scrollDepths.current.add(depth);
+        if (percent >= depth && !scrollDepths.has(depth)) {
+          scrollDepths.add(depth);
           pushDataLayer("scroll_depth", { scroll_depth: depth });
         }
       }
@@ -60,7 +62,6 @@ export function Analytics() {
     window.addEventListener("pageshow", sync);
     document.addEventListener("visibilitychange", sync);
     document.addEventListener("click", handleClick, true);
-    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener(CONSENT_KEY, sync);
@@ -70,11 +71,6 @@ export function Analytics() {
       document.removeEventListener("click", handleClick, true);
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
-
-  useEffect(() => {
-    scrollDepths.current.clear();
-    syncMeasurement();
   }, [pathname]);
   return null;
 }

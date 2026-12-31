@@ -20,6 +20,8 @@ export function ScrollMotion() {
     const art = stage?.querySelector<HTMLElement>(".glass-stack, .page-art");
     let frame = 0;
     let pointerFrame = 0;
+    let progress = -1;
+    let heroPhase = "";
 
     function tilt(event: PointerEvent) {
       if (reduced.matches || event.pointerType !== "mouse" || !art || pointerFrame) return;
@@ -43,13 +45,18 @@ export function ScrollMotion() {
       frame = 0;
       const y = window.scrollY;
       const viewport = window.innerHeight;
-      const range = document.documentElement.scrollHeight - viewport;
+      const range = y > 0 ? document.documentElement.scrollHeight - viewport : 0;
       const bounds = reduced.matches ? [] : tracks.map((track) => track.getBoundingClientRect());
 
       if (header) {
-        const scrolled = String(y > 36);
-        if (header.dataset.scrolled !== scrolled) header.dataset.scrolled = scrolled;
-        header.style.setProperty("--read", String(clamp(y / Math.max(1, range))));
+        const scrolled = y > 36;
+        if ((header.dataset.scrolled === "true") !== scrolled) header.dataset.scrolled = String(scrolled);
+        const next = clamp(y / Math.max(1, range));
+        if (progress !== next) {
+          progress = next;
+          if (next) header.style.setProperty("--read", String(next));
+          else header.style.removeProperty("--read");
+        }
       }
 
       bounds.forEach(({ top, bottom, height }, index) => {
@@ -65,7 +72,14 @@ export function ScrollMotion() {
             break;
         }
         models[index]?.scroll(clamp(phase));
-        if (scene.dataset.scene === "hero") scene.style.setProperty("--phase", clamp(phase).toFixed(4));
+        if (scene.dataset.scene === "hero") {
+          const next = phase > 0 ? clamp(phase).toFixed(4) : "";
+          if (next !== heroPhase) {
+            heroPhase = next;
+            if (next) scene.style.setProperty("--phase", next);
+            else scene.style.removeProperty("--phase");
+          }
+        }
       });
     }
 
@@ -75,6 +89,7 @@ export function ScrollMotion() {
 
     function reset() {
       center();
+      heroPhase = "";
       scenes.forEach((element) => element.style.removeProperty("--phase"));
       requestUpdate();
     }

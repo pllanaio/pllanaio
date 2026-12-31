@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Maximize2 } from "lucide-react";
 import { NorthEast } from "@/components/home/icons";
 import { Callout, PageShell } from "@/components/interior";
@@ -49,13 +48,13 @@ function ProductPreview() {
         <div className="product-screen" aria-live="polite" aria-atomic="true">
           <picture>
             <source srcSet={srcSet} sizes={sizes} />
-            <Image
+            <img
+              decoding="async"
               key={src}
               src={src}
               width={view === "mobil" ? 390 : 1440}
               height={view === "mobil" ? 844 : 960}
               alt={alt[view]}
-              unoptimized
               fetchPriority="high"
               loading="eager"
             />
