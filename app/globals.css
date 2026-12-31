@@ -102,14 +102,6 @@ html, body { background: #06060a; }
   border-top: 1px solid var(--line);
 }
 
-.loading-screen {
-  background: var(--night);
-  min-height: 100vh;
-}
-@supports (height: 100svh) {
-  .loading-screen { min-height: 100svh; }
-}
-
 @keyframes marquee {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }

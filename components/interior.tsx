@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { GlassObject } from "@/components/glass/object";
+import type { Shape } from "@/components/glass/geometry";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { DisclosureIcon } from "@/components/home/icons";
@@ -23,7 +24,7 @@ type HeroProps = {
   titleId?: string;
   accent?: string;
   description?: ReactNode;
-  art: "stack" | "knot" | "orb" | "helix" | "cube" | "loop" | "rings" | "arch";
+  art: Shape;
   compact?: boolean;
   preload?: boolean;
   actions?: ReactNode;
@@ -31,13 +32,9 @@ type HeroProps = {
 };
 
 export function PageHero({ label, title, titleId, accent, description, art, compact, preload = true, actions, children }: HeroProps) {
-  const artwork = `/home/${art}.avif`;
-  const small = art === "loop" || art === "orb" ? `/home/${art}-small.avif` : undefined;
   return (
     <section className="page-hero page-dark" data-scene="hero" data-compact={compact || undefined}>
       <link rel="preload" as="image" href="/home/traces.svg" fetchPriority="high" />
-      {preload && small && <link rel="preload" as="image" href={small} media="(width <= 840px)" fetchPriority="high" />}
-      {preload && <link rel="preload" as="image" href={artwork} media={small ? "(width > 840px)" : undefined} fetchPriority="high" />}
       <div className="home-width">
         <div className="page-message">
           {label && <SectionLabel>{label}</SectionLabel>}
@@ -48,19 +45,9 @@ export function PageHero({ label, title, titleId, accent, description, art, comp
           {children}
           {actions && <div className="page-actions">{actions}</div>}
         </div>
-        <picture className="page-art">
-          {small && <source media="(width <= 840px)" srcSet={small} />}
-          <Image
-            alt=""
-            src={artwork}
-            width={456}
-            height={456}
-            unoptimized
-            fetchPriority="high"
-            decoding="sync"
-            loading="eager"
-          />
-        </picture>
+        <div className="page-art" aria-hidden="true">
+          <GlassObject shape={art} hero preload={preload} />
+        </div>
       </div>
     </section>
   );
