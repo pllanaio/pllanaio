@@ -1,0 +1,111 @@
+/* Preserve the space occupied by desktop scrollbars when the modal locks the page. */
+html:has(.cookie-dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html:has(.cookie-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
+
+.cookie-dialog {
+  --gap: clamp(12px, 2vw, 24px);
+  --bottom: max(var(--gap), env(safe-area-inset-bottom));
+  --top: max(var(--gap), env(safe-area-inset-top));
+  position: fixed;
+  inset: auto max(var(--gap), env(safe-area-inset-right)) var(--bottom) max(var(--gap), env(safe-area-inset-left));
+  margin: 0 auto;
+  width: auto;
+  max-width: 58rem;
+  max-height: calc(100vh - var(--bottom) - var(--top));
+  max-height: calc(100dvh - var(--bottom) - var(--top));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid rgb(255 255 255 / .18);
+  border-radius: var(--radius-card);
+  color: var(--white);
+  background: var(--surface-raised);
+  color-scheme: dark;
+  box-shadow: 0 12px 48px rgb(0 0 0 / .32);
+  overflow-wrap: anywhere;
+}
+
+.cookie-dialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14rem;
+  align-items: center;
+  gap: 32px;
+}
+
+.cookie-dialog::backdrop { background: rgb(4 4 10 / .55); }
+.cookie-dialog #cookie-title {
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  font-weight: 580;
+  line-height: 1.18;
+  letter-spacing: -.035em;
+  outline: none;
+}
+.cookie-dialog p, .cookie-options small {
+  margin-top: 12px;
+  color: #dddce7;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+.cookie-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 8px 0 -8px;
+}
+.cookie-links > * {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--link-on-night);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(197 180 255 / .55);
+}
+.cookie-links > :hover { color: var(--white); }
+.cookie-actions { display: grid; gap: 12px; }
+.cookie-actions .home-action { font-size: 1rem; padding: 12px 16px; }
+.cookie-options { margin-top: 16px; }
+.cookie-options label {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line-strong);
+  font-weight: 550;
+}
+.cookie-options label:has(:enabled) { cursor: pointer; }
+.cookie-options input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 2px;
+  accent-color: var(--action);
+  cursor: inherit;
+}
+.cookie-options small { display: block; margin-top: 4px; font-weight: 400; font-size: .875rem; }
+
+@media (max-width: 48rem) {
+  .cookie-dialog[open] { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cookie-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 34rem) {
+  .cookie-actions { grid-template-columns: minmax(0, 1fr); }
+  .cookie-links { column-gap: 14px; }
+}
+@media (max-width: 27rem) {
+  .cookie-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cookie-links > * { justify-self: start; }
+}
+@media (max-height: 26rem) {
+  .cookie-dialog { padding: 16px; }
+  .cookie-dialog[open] { gap: 12px; }
+  .cookie-dialog p { margin-top: 8px; }
+}

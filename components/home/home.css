@@ -339,36 +339,23 @@
   .hero-switch button[aria-pressed=true] { border-top: 3px solid; }
 }
 
-/* Client strip and in-flow consent */
-.consent-overlay {
-  max-height: 90vh;
+/* The canvas and poster occupy exactly the same square. */
+.glass-object {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
 }
-@supports (height: 100dvh) {
-  .consent-overlay { max-height: 90dvh; }
-}
-.consent-panel {
-  --radius: var(--radius-card);
-  --inset: 1rem;
-  --abstand: calc(var(--inset) + var(--frame));
-  border-radius: var(--radius);
-  padding: var(--inset);
-  border: var(--frame) solid var(--line);
-  background: color-mix(in oklch, var(--surface-raised) 95%, transparent);
-  box-shadow: var(--edge), var(--shadow-premium);
-}
-.consent-panel .consent-options {
-  border-radius: max(0px, calc(var(--radius) - var(--abstand)));
-}
-.dark .consent-panel .consent-options { background: var(--surface-card); }
-@media (min-width: 40rem) {
-  .consent-panel { --radius: 2rem; --inset: 1.5rem; }
-}
-.home-consent { padding-block: 24px; background: var(--muted); border-bottom: 1px solid var(--border); }
-.home-consent-inner { display: grid; align-items: center; gap: 20px; }
-.home-consent-inner button { font-size: 13px; padding-inline: 1.15em; }
-@media (min-width: 1150px) {
-  .home-consent-inner { grid-template-columns: 1fr auto; }
-}
+.glass-object :is(picture, img, canvas) { display: block; width: 100%; height: 100%; }
+.glass-object canvas { position: absolute; inset: 0; visibility: hidden; }
+.glass-object[data-active=true] canvas { visibility: visible; }
+.glass-object[data-active=true] picture { visibility: hidden; }
+html:has(.cookie-dialog[open]) .glass-object canvas { display: none; }
+html:has(.cookie-dialog[open]) .glass-object picture { visibility: visible; }
+
+/* Client strip */
 .home-clients { background: #f3f3f5; color: var(--ink-on-white); }
 .home-clients > div { display: grid; grid-template-columns: 1.4fr 1fr 1.15fr .9fr 1fr; align-items: center; column-gap: min(4vw, 74px); padding-block: 15px; }
 .home-clients h2 { font-size: clamp(21px, 2vw, 36px); }
@@ -388,12 +375,10 @@
 .service-heading h2 { font-size: clamp(40px, 4vw, 69px); }
 .service-story { position: relative; margin-block: 1.6vw 3.4vw; --phase: .5; }
 .service-visual { display: block; position: absolute; inset: -11vw 55% -5vw 0; }
-.service-visual img {
+.service-visual .glass-object {
   position: sticky;
   width: 100%;
   top: max(86px, (100svh - 36vw) / 2);
-  mix-blend-mode: screen;
-  filter: hue-rotate(36deg) saturate(.58);
 }
 
 .service-list { width: 50%; margin-left: auto; }
@@ -434,7 +419,6 @@
 .home-check { background: radial-gradient(ellipse at 74% 65%,#221943,transparent 48%),var(--night); padding: 0; overflow: clip; }
 .home-check > div { display: grid; grid-template-columns: 61% 36%; align-items: center; gap: 3%; }
 .home-check > div > div { padding-block: clamp(58px, 5vw, 90px); }
-.home-check img { width: 100%; filter: hue-rotate(36deg) saturate(.6); mix-blend-mode: screen; }
 .home-check h2 { text-wrap: initial; margin-top: 0; max-width: 13em; }
 .home-check p { color: var(--copy-on-night); margin-top: 1.4em; }
 .home-check .home-action { margin-top: 2em; }
@@ -442,15 +426,6 @@
 .home-contact h2 { max-width: 10em; }
 .home-contact h2 + p { margin: 1.5em 0; max-width: 30em; }
 .home-contact .home-more { font-size: clamp(21px, 1.6vw, 28px); letter-spacing: -.035em; color: inherit; border-bottom: 1.5px solid currentColor; }
-
-/* The unanimated composition above is also the reduced-motion version. */
-@media (prefers-reduced-motion: no-preference) {
-  .service-visual img { transform: rotate(calc(var(--phase) * 110deg)); }
-  .home-check img {
-    --offset: calc(var(--phase, .5) - .5);
-    transform: translateY(calc(-48% * var(--offset))) rotate(calc(150deg * var(--offset)));
-  }
-}
 
 @media (max-width: 1079px) {
   .home-contact { grid-template-columns: 39% 57%; gap: 4%; }
@@ -479,11 +454,11 @@
       z-index: 1;
     }
     .service-story:has(.service-line:focus-visible) .service-visual { position: static; }
-    .service-visual img { width: min(78%, 28svh, 330px); margin-inline: auto; }
+    .service-visual .glass-object { width: min(78%, 28svh, 330px); margin-inline: auto; }
     .service-line { scroll-margin-top: calc(28svh + 140px); }
   }
   .service-visual { position: relative; inset: auto; width: min(78%, 370px); margin: 0 auto; }
-  .service-visual img { position: relative; top: auto; }
+  .service-visual .glass-object { position: relative; top: auto; }
   .service-list { width: 100%; }
   .service-line { padding-block: 25px; }
   .service-line p { max-width: 36em; }
@@ -493,7 +468,7 @@
   .home-contact h2 + p { margin-block: 1em; }
   .home-check > div { grid-template-columns: 1fr; padding-top: var(--section-pad); gap: 0; }
   .home-check > div > div { padding: 0; }
-  .home-check picture { width: min(75%, 350px); justify-self: center; }
+  .home-check .glass-object { width: min(75%, 350px); justify-self: center; }
 }
 
 @media (max-width: 600px) {
@@ -506,7 +481,6 @@
   .home-clients > div { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8vw; }
   .home-clients h2 { font-size: 19px; }
   .home-clients img:has(+ small) { width: 88%; max-width: 142px; }
-  .home-consent-inner button { font-size: 14px; min-height: 44px; }
   .service-line { font-size: max(18px, 5.25vw); }
   .service-line p { font-size: 15px; }
 }

@@ -1,126 +1,137 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/locale-provider";
-import { CONSENT_KEY, hasAnalyticsConsent, readChoice, saveChoice, type Consent } from "@/lib/tracking";
+import { CONSENT_KEY, readChoice, saveChoice, type Consent } from "@/lib/tracking";
+import "./cookie-banner.css";
 
-const choiceStyle = "min-h-11 rounded-full border border-border px-5 text-sm font-medium hover:border-(--line-strong) focus-visible:border-foreground";
-const explanations = {
-  de: ["Erforderlich für Sicherheit, Sprache und Grundfunktionen.", "Hilft uns, die Nutzung mit pseudonymen Kennungen auszuwerten und die Website zu verbessern."],
-  en: ["Required for security, language and basic functions.", "Helps us analyse usage data using pseudonymous identifiers and improve the website."],
-  sq: ["Nevojiten për sigurinë, gjuhën dhe funksionet bazë.", "Na ndihmojnë të analizojmë përdorimin me identifikues pseudonimë dhe të përmirësojmë faqen."],
-};
+const openSettings = "pllana-open-cookie-settings";
+const legalPages = new Set(["/datenschutz", "/cookie-richtlinie", "/impressum", "/agb"]);
 
-export function CookieBanner({ home = false }: { home?: boolean }) {
-  // On the homepage the panel follows the hero. Other pages share a slot above the footer.
-  const isHome = usePathname() === "/";
-  return home === isHome ? <ConsentPanel /> : null;
+function subscribe(update: () => void) {
+  function sync(event: StorageEvent) {
+    if (event.key === CONSENT_KEY || event.key === null) update();
+  }
+  window.addEventListener("storage", sync);
+  window.addEventListener(CONSENT_KEY, update);
+  window.addEventListener("pageshow", update);
+  document.addEventListener("visibilitychange", update);
+  return () => {
+    window.removeEventListener("storage", sync);
+    window.removeEventListener(CONSENT_KEY, update);
+    window.removeEventListener("pageshow", update);
+    document.removeEventListener("visibilitychange", update);
+  };
 }
 
-function ConsentPanel() {
-  const { t, locale } = useLocale();
-  const [necessaryText, analyticsText] = explanations[locale];
-  const cookie = t.cookie;
-  const [visible, setVisible] = useState(false);
-  const [reopened, setReopened] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [analytics, setAnalytics] = useState(false);
-  const preferenceRef = useRef<HTMLInputElement>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
+// An unknown server snapshot must not show the prompt to returning visitors.
+function currentChoice() {
+  return readChoice()?.value ?? null;
+}
+
+export function CookieBanner() {
+  const pathname = usePathname();
+  const choice = useSyncExternalStore(subscribe, currentChoice, () => undefined);
+  // Navigation and decisions in other tabs dismiss any stale, unsaved settings.
+  return <ConsentPanel key={`${pathname}:${choice}`} choice={choice} legal={legalPages.has(pathname)} />;
+}
+
+function ConsentPanel({ choice, legal }: { choice: Consent | null | undefined; legal: boolean }) {
+  const { t } = useLocale();
+  const { cookie } = t;
+  const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
+  const [customize, setCustomize] = useState(false);
+  const [analytics, setAnalytics] = useState(choice === "accepted");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const preference = useRef<HTMLInputElement>(null);
+  const visible = Boolean(trigger) || (choice === null && !legal);
+  const settings = Boolean(trigger) || customize;
 
   useEffect(() => {
-    if (visible && settingsOpen) preferenceRef.current?.focus();
-  }, [visible, settingsOpen, reopened]);
-
-  useEffect(() => {
-    const current = readChoice();
-    let timer: number | undefined;
-
-    if (!current) {
-      timer = window.setTimeout(() => setVisible(true), 0);
+    function open(event: Event) {
+      setAnalytics(currentChoice() === "accepted");
+      setTrigger((event as CustomEvent<HTMLButtonElement>).detail);
     }
-
-    const openSettings = () => {
-      if (timer) window.clearTimeout(timer);
-      triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      setReopened(true);
-      setVisible(true);
-      setSettingsOpen(true);
-      setAnalytics(hasAnalyticsConsent());
-    };
-
-    const sync = (event: StorageEvent) => {
-      if (event.key !== CONSENT_KEY && event.key !== null) return;
-      window.clearTimeout(timer);
-      setAnalytics(hasAnalyticsConsent());
-      setVisible(!readChoice());
-    };
-    window.addEventListener("storage", sync);
-    window.addEventListener("pllana-open-cookie-settings", openSettings);
-    return () => {
-      if (timer) window.clearTimeout(timer);
-      window.removeEventListener("storage", sync);
-      window.removeEventListener("pllana-open-cookie-settings", openSettings);
-    };
+    window.addEventListener(openSettings, open);
+    return () => window.removeEventListener(openSettings, open);
   }, []);
 
-  function saveConsent(value: Consent) {
+  useLayoutEffect(() => {
+    const panel = dialog.current;
+    if (!visible || !panel) return;
+    panel.toggleAttribute("data-gutter", window.innerWidth > document.documentElement.clientWidth);
+    panel.showModal();
+    return () => {
+      panel.close();
+      trigger?.focus({ preventScroll: true });
+    };
+  }, [visible, trigger]);
+
+  useLayoutEffect(() => {
+    if (!visible) return;
+    if (settings) preference.current?.focus();
+    else title.current?.focus();
+  }, [visible, settings]);
+
+  function save(value: Consent) {
+    setTrigger(null);
     saveChoice(value);
-    setVisible(false);
-    triggerRef.current?.focus();
   }
 
   if (!visible) return null;
 
-  const inFlow = !reopened;
   return (
-    <div className={inFlow ? "home-consent" : "fixed inset-x-0 bottom-0 z-[80] consent-overlay overflow-y-auto px-3 pb-3 sm:px-6 sm:pb-6"}>
-      <div className={inFlow ? "home-width" : "mx-auto max-w-4xl consent-panel sm:backdrop-blur-xl"}>
-        <div className={inFlow ? "home-consent-inner" : "grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end"}>
-          <div>
-            <p className="text-base font-semibold tracking-[-0.03em] sm:text-lg">{cookie.title}</p>
-            <p className="mt-2 max-w-3xl text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">{cookie.text}</p>
-            <div className="mt-3 flex flex-wrap gap-3 text-xs text-muted-foreground">
-              <Link prefetch={false} href="/cookie-richtlinie" className="underline-offset-4 hover:text-foreground hover:underline">
-                {t.legal.cookies}
-              </Link>
-              <Link prefetch={false} href="/datenschutz" className="underline-offset-4 hover:text-foreground hover:underline">
-                {t.legal.privacy}
-              </Link>
-            </div>
-            {settingsOpen ? (
-              <div className="consent-options mt-4 grid gap-3 rounded-2xl border border-border bg-muted/30 p-3 text-left sm:p-4">
-                <label className="flex items-start justify-between gap-4 text-sm">
-                  <span>
-                    <span className="font-medium">{cookie.necessary}</span>
-                    <span className="mt-1 block text-muted-foreground">{necessaryText}</span>
-                  </span>
-                  <input type="checkbox" checked readOnly className="mt-1" />
-                </label>
-                <label className="flex items-start justify-between gap-4 text-sm">
-                  <span>
-                    <span className="font-medium">{cookie.analytics}</span>
-                    <span className="mt-1 block text-muted-foreground">{analyticsText}</span>
-                  </span>
-                  <input ref={preferenceRef} type="checkbox" checked={analytics} onChange={(event) => setAnalytics(event.target.checked)} className="mt-1" />
-                </label>
-              </div>
-            ) : null}
+    <dialog
+      ref={dialog}
+      className="cookie-dialog page-dark"
+      aria-labelledby="cookie-title"
+      aria-describedby="cookie-description"
+      onCancel={(event) => {
+        event.preventDefault();
+        if (trigger) setTrigger(null);
+        else save("declined");
+      }}
+    >
+      <div>
+        <h2 id="cookie-title" ref={title} tabIndex={-1}>{settings ? cookie.reopen : cookie.title}</h2>
+        <p id="cookie-description">{settings ? cookie.change : cookie.text}</p>
+        {settings && (
+          <div className="cookie-options">
+            <label>
+              <input type="checkbox" checked disabled />
+              <span>{cookie.necessary}<small>{cookie.necessaryText}</small></span>
+            </label>
+            <label>
+              <input ref={preference} type="checkbox" checked={analytics} onChange={(event) => setAnalytics(event.target.checked)} />
+              <span>{cookie.analytics}<small>{cookie.analyticsText}</small></span>
+            </label>
           </div>
-          <div className={inFlow ? "flex flex-wrap gap-2" : "grid grid-cols-1 gap-2 sm:flex sm:flex-row lg:flex-col"}>
-            <button type="button" className={choiceStyle} onClick={() => saveConsent("accepted")}>{cookie.accept}</button>
-            {settingsOpen ? (
-              <button type="button" className={choiceStyle} onClick={() => saveConsent(analytics ? "accepted" : "declined")}>{cookie.save}</button>
-            ) : (
-              <button type="button" className={choiceStyle} onClick={() => setSettingsOpen(true)}>{cookie.settings}</button>
-            )}
-            <button type="button" className={choiceStyle} onClick={() => saveConsent("declined")}>{cookie.decline}</button>
-          </div>
+        )}
+        <div className="cookie-links">
+          <Link href="/datenschutz" prefetch={false}>{t.legal.privacy}</Link>
+          <Link href="/cookie-richtlinie" prefetch={false}>{cookie.policy}</Link>
+          <Link href="/impressum" prefetch={false}>{t.legal.imprint}</Link>
+          {trigger ? (
+            <button type="button" onClick={() => setTrigger(null)}>{cookie.cancel}</button>
+          ) : (
+            <button type="button" onClick={() => setCustomize(!customize)}>
+              {settings ? cookie.back : cookie.settings}
+            </button>
+          )}
         </div>
       </div>
-    </div>
+      <div className="cookie-actions">
+        <button type="button" className="home-action" onClick={() => save("declined")}>{cookie.decline}</button>
+        {settings ? (
+          <button type="button" className="home-action" onClick={() => save(analytics ? "accepted" : "declined")}>{cookie.save}</button>
+        ) : (
+          <button type="button" className="home-action" onClick={() => save("accepted")}>{cookie.accept}</button>
+        )}
+      </div>
+    </dialog>
   );
 }
 
@@ -129,8 +140,9 @@ export function CookieSettingsButton() {
   return (
     <button
       type="button"
+      aria-haspopup="dialog"
       className="transition hover:text-foreground"
-      onClick={() => window.dispatchEvent(new Event("pllana-open-cookie-settings"))}
+      onClick={(event) => window.dispatchEvent(new CustomEvent(openSettings, { detail: event.currentTarget }))}
     >
       {t.cookie.reopen}
     </button>

@@ -60,14 +60,7 @@
   padding-inline: 1.3em;
 }
 /* A floating glass object on the same optical platform as the homepage. */
-.page-art img {
-  mix-blend-mode: screen;
-  position: relative;
-  width: 73%;
-  margin-inline: auto;
-  height: auto;
-  filter: hue-rotate(36deg) saturate(.58);
-}
+.page-art .glass-object { width: 73%; margin-inline: auto; }
 .page-art::before {
   content: "";
   position: absolute;
@@ -80,8 +73,9 @@
 .page-art::after {
   content: "";
   position: absolute;
-  inset: 48% 9% 2%;
-  background: radial-gradient(closest-side, #a972ff8c, transparent);
+  inset: 56% 13% 4%;
+  background: radial-gradient(closest-side, #ceb6ff90, #914aff59 42%, transparent);
+  transform: translate(var(--spill-x,0%), var(--spill-y,0%));
   mix-blend-mode: screen;
 }
 .page-art {
@@ -193,14 +187,8 @@
     transform: perspective(1100px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
     transition: transform .55s cubic-bezier(.22,.64,.23,1);
   }
-  .page-art img {
-    animation: arrive .85s cubic-bezier(.21,.77,.3,1);
-    translate: 0 calc(var(--phase,0) * -15%);
-    rotate: calc(var(--phase,0) * 48deg);
-  }
   .page-art::before { transform: translateY(calc(var(--phase,0) * 28%)); }
   .page-accordion details[open] .page-copy { animation: emerge .15s ease-out; }
-  @keyframes arrive { from { transform: scale(.78) translateY(12%) rotate(-14deg); } }
 }
 @media (max-width: 1000px) {
   .page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

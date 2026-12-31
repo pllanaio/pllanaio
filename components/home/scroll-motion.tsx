@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { watchGlass } from "@/components/glass/motion";
 
 function clamp(value: number) {
   return Math.max(0, Math.min(1, value));
@@ -13,6 +14,7 @@ export function ScrollMotion() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const header = document.querySelector<HTMLElement>(".home-header");
     const scenes = Array.from(document.querySelectorAll<HTMLElement>(".homepage [data-scene]"));
+    const models = scenes.map((scene) => watchGlass(scene, reduced));
     const tracks = scenes.map((scene) => scene.querySelector(".service-list") ?? scene);
     const stage = document.querySelector<HTMLElement>(".home-hero, .page-hero");
     const art = stage?.querySelector<HTMLElement>(".glass-stack, .page-art");
@@ -62,7 +64,8 @@ export function ScrollMotion() {
             phase = (viewport * 0.62 - top) / (height + viewport * 0.18);
             break;
         }
-        scene.style.setProperty("--phase", clamp(phase).toFixed(4));
+        models[index]?.scroll(clamp(phase));
+        if (scene.dataset.scene === "hero") scene.style.setProperty("--phase", clamp(phase).toFixed(4));
       });
     }
 
@@ -92,6 +95,7 @@ export function ScrollMotion() {
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      models.forEach((model) => model?.dispose());
       stage?.removeEventListener("pointermove", tilt);
       stage?.removeEventListener("pointerleave", center);
       center();

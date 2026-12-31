@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { CookieBanner } from "@/components/cookie-banner";
+import { GlassObject } from "@/components/glass/object";
 import { homeCopy } from "@/components/home/copy";
 import { Hero } from "@/components/home/hero";
 import { ChevronRight } from "lucide-react";
@@ -44,10 +44,7 @@ function Services() {
           <h2>{copy.servicesTitle}</h2>
         </div>
         <div className="service-story" data-scene="services">
-          <picture className="service-visual">
-            <source media="(max-width: 840px)" srcSet="/home/loop-mobile.avif" />
-            <Image src="/home/loop.avif" alt="" width={1060} height={1060} unoptimized />
-          </picture>
+          <div className="service-visual"><GlassObject shape="loop" /></div>
           <div className="service-list">
             {copy.services.map(([title, text], index) => (
               <Link key={title} className="service-line" href={servicePages[index]} prefetch={false}>
@@ -96,10 +93,7 @@ function WebsiteCheck() {
           <p>{copy.checkText}</p>
           <Link className="home-action" href="/website-check" prefetch={false}>{copy.checkCta}</Link>
         </div>
-        <picture>
-          <source media="(max-width: 840px)" srcSet="/home/orb-small.avif" />
-          <Image src="/home/orb.avif" width={896} height={896} alt="" unoptimized />
-        </picture>
+        <GlassObject shape="orb" />
       </div>
     </section>
   );
@@ -141,7 +135,6 @@ export function HomeContent() {
       <ScrollMotion />
       <Hero />
       <References />
-      <CookieBanner home />
       <Services />
       <Approach />
       <WebsiteCheck />
