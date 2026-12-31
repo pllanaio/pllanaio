@@ -1,20 +1,15 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
-import { MotionContext } from "./motion-slot";
+import { useEffect } from "react";
 import { watchGlass } from "@/components/glass/motion";
 
 function clamp(value: number) {
   return Math.max(0, Math.min(1, value));
 }
 
-export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionContext value={<ScrollMotion />}>{children}</MotionContext>;
-}
-
 // Sample the native scroll position once per frame. Read geometry together,
 // then write only on visible scenes, without rerendering their React trees.
-function ScrollMotion() {
+export function ScrollMotion() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const header = document.querySelector<HTMLElement>(".home-header");

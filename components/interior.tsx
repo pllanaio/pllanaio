@@ -3,12 +3,12 @@ import type { Shape } from "@/components/glass/geometry";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { DisclosureIcon } from "@/components/home/icons";
-import { PageMotion } from "@/components/home/motion-slot";
+import { ScrollMotion } from "@/components/home/scroll-motion";
 
 export function PageShell({ children, lang }: { children: ReactNode; lang?: string }) {
   return (
     <main className="interior" lang={lang}>
-      <PageMotion />
+      <ScrollMotion />
       {children}
     </main>
   );
