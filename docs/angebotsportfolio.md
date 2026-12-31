@@ -207,10 +207,10 @@ Lösungszeit getrennt behandeln.
 
 ## Pflege der Website
 
-Numerische Paketwerte liegen zentral in `lib/service-packages.ts`. Derselbe Datensatz
-liefert die deutsch-, englisch- und albanischsprachige Darstellung. Die Komponente
-`components/service-packages.tsx` wird auf der Startseite unter `#pakete` eingebunden.
-Die einmaligen Projektpreise und Texte liegen in `lib/project-offers.ts`; die beiden
+Die Paketwerte und einmaligen Projektpreise stehen in `lib/services/pricing.ts`.
+Die Texte für Deutsch, Englisch und Albanisch liegen in `lib/service-packages.ts`
+und `lib/project-offers.ts`. Die Komponente `components/service-packages.tsx`
+stellt die Paketauswahl auf `/pakete` und den Leistungsseiten dar. Die beiden
 Einrichtungsoptionen werden in die zugehörigen Care-Karten eingebunden. Individual Care
 ist die vierte Karte derselben Auswahloberfläche. Es gibt keine getrennte
 Projektkartenreihe vor den monatlichen Angeboten.

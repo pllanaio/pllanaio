@@ -1,14 +1,9 @@
 import type { Locale } from "@/lib/i18n";
+import { additionalHourlyRate, billingIncrementMinutes, type servicePackages } from "./services/pricing";
 
-// Shared commercial values. Changes should also be reflected in the offer template.
-export const additionalHourlyRate = 100;
-export const billingIncrementMinutes = 15;
+export { additionalHourlyRate, billingIncrementMinutes, servicePackages } from "./services/pricing";
+
 const incrementPrice = additionalHourlyRate * billingIncrementMinutes / 60;
-export const servicePackages = [
-  { id: "web", name: "Web Care", monthlyPrice: 199, serviceHours: 1.5 },
-  { id: "workplace", name: "Workplace Care", monthlyPrice: 399, serviceHours: 3 },
-  { id: "cloud", name: "Cloud & App Care", monthlyPrice: 499, serviceHours: 4 },
-] as const;
 
 type PackageId = (typeof servicePackages)[number]["id"];
 type PackageCopy = {

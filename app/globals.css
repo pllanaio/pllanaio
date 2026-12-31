@@ -95,11 +95,22 @@ html, body { background: #06060a; }
   background: var(--surface-page);
 }
 
+/* Keep the footer in the document, but skip its layout and paint until
+   it approaches the viewport. Reserve its grid height at each breakpoint. */
 .site-footer {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 26.3rem;
   background: var(--footer-night);
   --foreground: var(--white);
   --background: var(--surface-card);
   border-top: 1px solid var(--line);
+}
+
+@media (width < 64rem) {
+  .site-footer { contain-intrinsic-block-size: auto 45.875rem; }
+}
+@media (width < 40rem) {
+  .site-footer { contain-intrinsic-block-size: auto 66.75rem; }
 }
 
 @keyframes marquee {

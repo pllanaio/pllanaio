@@ -46,7 +46,7 @@ export function PageHero({ label, title, titleId, accent, description, art, comp
           {actions && <div className="page-actions">{actions}</div>}
         </div>
         <div className="page-art" aria-hidden="true">
-          <GlassObject shape={art} hero preload={preload} />
+          <GlassObject shape={art} hero preload={preload} compact={compact} />
         </div>
       </div>
     </section>

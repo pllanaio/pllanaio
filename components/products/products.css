@@ -19,13 +19,14 @@
 .product-overview h2 img { width: 1.05em; }
 .product-overview .page-copy { margin-block: 1.4em 1.8em; }
 .product-devices { position: relative; width: 88%; }
-.product-devices img:first-child {
+.product-devices picture { display: contents; }
+.product-devices picture:first-child img {
   width: 100%;
   height: auto;
   border-radius: clamp(9px, 1.1vw, 18px);
   box-shadow: 0 0 0 1px var(--line), 0 16px 48px #0002;
 }
-.product-devices img:last-child {
+.product-devices picture:last-child img {
   position: absolute;
   bottom: -3%;
   right: -13%;

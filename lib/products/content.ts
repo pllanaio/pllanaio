@@ -4,8 +4,20 @@ import type { Locale } from "../i18n";
 export const featureIds = ["angebot", "kalender", "zeiten", "akte", "berichte", "ergebnis"] as const;
 export type FeatureId = typeof featureIds[number];
 
-export function werkfolioImage(locale: Locale, view: "ueberblick" | "mobil" | "ergebnis") {
+type WerkfolioView = "ueberblick" | "mobil" | "ergebnis";
+
+export function werkfolioImage(locale: Locale, view: WerkfolioView) {
   return `/werkfolio/${locale}/${view}.webp`;
+}
+
+// Keep the full-size image available for the zoom link. The German originals
+// also have an intermediate size for high-density phone and tablet screens.
+export function werkfolioSrcSet(locale: Locale, view: WerkfolioView) {
+  const base = `/werkfolio/${locale}/${view}`;
+  const full = werkfolioImage(locale, view);
+  if (view === "mobil") return `${base}-195.webp 195w, ${full} 390w`;
+  const retina = locale === "de" ? `${base}-1080.webp 1080w, ` : "";
+  return `${base}-624.webp 624w, ${base}-small.webp 792w, ${retina}${full} 1440w`;
 }
 
 export const productsCopy = {

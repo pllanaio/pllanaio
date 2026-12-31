@@ -113,7 +113,7 @@ export function SiteHeader() {
                       <ChevronDown className={`h-4 w-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                     </button>
                     <ul id={servicesId} hidden={!servicesOpen} aria-label={t.navigation.serviceList} className="absolute left-0 top-full mt-3 w-64 services-menu">
-                      {services.map((service) => (
+                      {servicesOpen && services.map((service) => (
                         <li key={service.href}>
                           <Link prefetch={false} href={service.href} onClick={closeNavigation} aria-current={pathname === service.href ? "page" : undefined} className={`${linkClass} block px-4 py-3 hover:bg-muted aria-[current=page]:bg-muted`}>
                             {service.name}
@@ -152,29 +152,33 @@ export function SiteHeader() {
       </div>
 
       <nav id={mobileId} hidden={!mobileOpen} aria-label={t.navigation.main} className="mobile-menu overflow-y-auto border-t border-border px-4 py-4 sm:px-6 xl:hidden">
-        <ul className="mx-auto max-w-7xl space-y-1">
-          {items.map((item) => (
-            <li key={item.href}>
-              <MenuLink href={item.href} onClick={closeNavigation} aria-current={current(item.href)} className={`${linkClass} block px-3 py-3 hover:bg-muted`}>
-                {item.label}
-              </MenuLink>
-              {item.href === servicesHref ? (
-                <ul aria-label={t.navigation.serviceList} className="mb-2 ml-3 border-l border-border pl-2">
-                  {services.map((service) => (
-                    <li key={service.href}>
-                      <Link prefetch={false} href={service.href} onClick={closeNavigation} aria-current={pathname === service.href ? "page" : undefined} className={`${linkClass} block px-3 py-3 hover:bg-muted aria-[current=page]:bg-muted`}>
-                        {service.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-        <div className="mx-auto mt-4 max-w-7xl border-t border-border pt-4">
-          <Link href={contactHref} prefetch={false} className="home-action" onClick={closeNavigation}>{t.nav[3]}</Link>
-        </div>
+        {mobileOpen && (
+          <>
+            <ul className="mx-auto max-w-7xl space-y-1">
+              {items.map((item) => (
+                <li key={item.href}>
+                  <MenuLink href={item.href} onClick={closeNavigation} aria-current={current(item.href)} className={`${linkClass} block px-3 py-3 hover:bg-muted`}>
+                    {item.label}
+                  </MenuLink>
+                  {item.href === servicesHref ? (
+                    <ul aria-label={t.navigation.serviceList} className="mb-2 ml-3 border-l border-border pl-2">
+                      {services.map((service) => (
+                        <li key={service.href}>
+                          <Link prefetch={false} href={service.href} onClick={closeNavigation} aria-current={pathname === service.href ? "page" : undefined} className={`${linkClass} block px-3 py-3 hover:bg-muted aria-[current=page]:bg-muted`}>
+                            {service.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+            <div className="mx-auto mt-4 max-w-7xl border-t border-border pt-4">
+              <Link href={contactHref} prefetch={false} className="home-action" onClick={closeNavigation}>{t.nav[3]}</Link>
+            </div>
+          </>
+        )}
       </nav>
     </header>
   );

@@ -1,12 +1,8 @@
 import type { Locale } from "@/lib/i18n";
 import { selectionCopy } from "./offer-selection-copy";
+import type { projectOffers } from "./services/pricing";
 
-// Fixed project prices specified by Leon; independent of recurring care fees.
-export const projectOffers = [
-  { id: "website", fixedPrice: 1500 },
-  { id: "microsoft365", fixedPrice: 1000 },
-  { id: "software", fixedPrice: null },
-] as const;
+export { projectOffers } from "./services/pricing";
 
 type ProjectId = (typeof projectOffers)[number]["id"];
 type ProjectCopy = {

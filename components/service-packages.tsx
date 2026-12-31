@@ -9,8 +9,9 @@ import { useLocale } from "@/components/locale-provider";
 import { useOfferSelection } from "@/components/offer-selection-provider";
 import { ServicePricePreview } from "@/components/services/service-price-preview";
 import { ServiceContact } from "@/components/services/service-contact";
-import { additionalHourlyRate, portfolioCopy, servicePackages } from "@/lib/service-packages";
-import { projectCopy, projectOffers } from "@/lib/project-offers";
+import { portfolioCopy } from "@/lib/service-packages";
+import { projectCopy } from "@/lib/project-offers";
+import { additionalHourlyRate, formatEuro, projectOffers, servicePackages } from "@/lib/services/pricing";
 import { selectionCopy, type OfferMode } from "@/lib/offer-selection-copy";
 import type { OfferId } from "@/lib/offer-validation";
 import { serviceLinks } from "@/lib/services/catalog";
@@ -90,7 +91,6 @@ function CareCard({ service, showDetailLink }: { service: (typeof servicePackage
   const nextSelection = setupId ? mode === "bundle" ? group : [mode === "setup" ? setupId : careId] : group;
   const hasCare = !setupId || mode !== "setup";
   const hasSetup = !!setupId && mode !== "care";
-  const euro = (value: number) => `${new Intl.NumberFormat(locale).format(value)} €`;
   const modes: { value: OfferMode; label: string }[] = [
     { value: "care", label: choice.careOnly },
     { value: "bundle", label: service.id === "web" ? choice.websiteBundle : choice.workplaceBundle },
@@ -123,13 +123,13 @@ function CareCard({ service, showDetailLink }: { service: (typeof servicePackage
             {hasSetup && setupPrice !== null && (
               <div>
                 <p>{choice.once}</p>
-                <strong>{euro(setupPrice)}</strong>
+                <strong>{formatEuro(locale, setupPrice)}</strong>
               </div>
             )}
             {hasCare ? (
               <div>
                 <p>{copy.careTitle}</p>
-                <strong><small>{copy.from}</small> {euro(service.monthlyPrice)} <small>{copy.monthly}</small></strong>
+                <strong><small>{copy.from}</small> {formatEuro(locale, service.monthlyPrice)} <small>{copy.monthly}</small></strong>
               </div>
             ) : <p>{choice.noMonthly}</p>}
           </div>

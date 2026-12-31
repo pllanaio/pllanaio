@@ -34,11 +34,12 @@ function currentChoice() {
 export function CookieBanner() {
   const pathname = usePathname();
   const choice = useSyncExternalStore(subscribe, currentChoice, () => undefined);
+  if (choice === undefined) return null;
   // Navigation and decisions in other tabs dismiss any stale, unsaved settings.
   return <ConsentPanel key={`${pathname}:${choice}`} choice={choice} legal={legalPages.has(pathname)} />;
 }
 
-function ConsentPanel({ choice, legal }: { choice: Consent | null | undefined; legal: boolean }) {
+function ConsentPanel({ choice, legal }: { choice: Consent | null; legal: boolean }) {
   const { t } = useLocale();
   const { cookie } = t;
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
