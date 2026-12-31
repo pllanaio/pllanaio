@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { PageHero, PageShell } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
-import { productsCopy, werkfolioImage } from "@/lib/products/content";
+import { productsCopy, werkfolioImage, werkfolioSrcSet } from "@/lib/products/content";
 import "./products.css";
 
 export function ProductsOverview() {
@@ -28,8 +28,14 @@ export function ProductsOverview() {
         </div>
         <figure>
           <div className="product-devices">
-            <Image src={werkfolioImage(locale, "ueberblick")} width={1440} height={960} alt={copy.overviewAlt} unoptimized loading="eager" />
-            <Image src={werkfolioImage(locale, "mobil")} width={390} height={844} alt={copy.mobileAlt} unoptimized />
+            <picture>
+              <source srcSet={werkfolioSrcSet(locale, "ueberblick")} sizes="(max-width: 840px) 78.4vw, (max-width: 1000px) 42.3vw, min(45.5vw, 756px)" />
+              <Image src={werkfolioImage(locale, "ueberblick")} width={1440} height={960} alt={copy.overviewAlt} unoptimized loading="eager" />
+            </picture>
+            <picture>
+              <source srcSet={werkfolioSrcSet(locale, "mobil")} sizes="(max-width: 840px) 20.4vw, min(11.9vw, 197px)" />
+              <Image src={werkfolioImage(locale, "mobil")} width={390} height={844} alt={copy.mobileAlt} unoptimized />
+            </picture>
           </div>
           <figcaption>{copy.caption}</figcaption>
         </figure>

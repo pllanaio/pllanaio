@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { DeferredContactForm } from "@/components/deferred-contact-form";
 import { GlassObject } from "@/components/glass/object";
 import { homeCopy } from "@/components/home/copy";
 import { Hero } from "@/components/home/hero";
@@ -99,32 +98,17 @@ function WebsiteCheck() {
   );
 }
 
-const ContactForm = dynamic(() => import("@/components/contact-form").then(module => module.ContactForm));
-
 function Contact() {
-  const section = useRef<HTMLElement>(null);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      setReady(true);
-      observer.disconnect();
-    }, { rootMargin: "1000px" });
-    if (section.current) observer.observe(section.current);
-    return () => observer.disconnect();
-  }, []);
   const { locale } = useLocale();
   const copy = homeCopy[locale];
   return (
-    <section ref={section} onFocus={() => setReady(true)} id="kontakt" className="home-width home-contact">
+    <section id="kontakt" className="home-width home-contact">
       <div>
         <h2>{copy.contactTitle}</h2>
         <p>{copy.contactText}</p>
         <a className="home-more" href={`mailto:${contactEmail}`}>{contactEmail}</a>
       </div>
-      <div className="min-h-96 min-w-0">
-        {ready && <ContactForm home />}
-      </div>
+      <DeferredContactForm title={copy.contactTitle} />
     </section>
   );
 }

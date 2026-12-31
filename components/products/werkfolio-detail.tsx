@@ -6,7 +6,7 @@ import { Maximize2 } from "lucide-react";
 import { NorthEast } from "@/components/home/icons";
 import { Callout, PageShell } from "@/components/interior";
 import { useLocale } from "@/components/locale-provider";
-import { featureIds, productsCopy, werkfolioCopy, werkfolioImage } from "@/lib/products/content";
+import { featureIds, productsCopy, werkfolioCopy, werkfolioImage, werkfolioSrcSet } from "@/lib/products/content";
 import { werkfolioUrls } from "@/lib/site-content";
 import "./products.css";
 
@@ -24,9 +24,17 @@ function ProductPreview() {
   const { caption, overviewAlt, mobileAlt } = productsCopy[locale];
   const alt = { ergebnis: werkfolioCopy[locale].resultAlt, ueberblick: overviewAlt, mobil: mobileAlt };
   const src = werkfolioImage(locale, view);
+  const srcSet = werkfolioSrcSet(locale, view);
+  // The phone view uses object-fit: contain in the same 3:2 frame.
+  const sizes = view === "mobil"
+    ? "(max-width: 840px) 27.5vw, min(14.6vw, 242px)"
+    : "(max-width: 840px) calc(89vw - 14px), (max-width: 1000px) 44vw, min(47vw, 785px)";
 
   return (
     <figure className="product-preview">
+      {view === "ergebnis" && (
+        <link rel="preload" as="image" imageSrcSet={srcSet} imageSizes={sizes} fetchPriority="high" />
+      )}
       <div className="product-window">
         <div className="product-toolbar" role="group" aria-label={caption}>
           {views.map((id) => (
@@ -40,9 +48,7 @@ function ProductPreview() {
         </div>
         <div className="product-screen" aria-live="polite" aria-atomic="true">
           <picture>
-            {view === "ergebnis" && locale === "de" && (
-              <source media="(max-width: 640px)" srcSet="/werkfolio/de/ergebnis-small.webp" />
-            )}
+            <source srcSet={srcSet} sizes={sizes} />
             <Image
               key={src}
               src={src}

@@ -5,8 +5,9 @@ layout(location=0) in vec3 position;
 layout(location=1) in vec3 normal;
 uniform mat3 model;
 uniform vec4 deformation; // size, height, twist, waist
-out vec3 surface;
-out vec3 direction;
+// Interpolate on the covered part of thin triangles at multisampled edges.
+centroid out vec3 surface;
+centroid out vec3 direction;
 void main() {
   float y = position.y;
   float angle = deformation.z * y;
@@ -29,8 +30,8 @@ void main() {
 
 export const fragment = `#version 300 es
 precision highp float;
-in vec3 surface;
-in vec3 direction;
+centroid in vec3 surface;
+centroid in vec3 direction;
 uniform mat3 lights;
 uniform bool interior;
 out vec4 pixel;
@@ -39,7 +40,13 @@ const vec3 violet = vec3(.5, .23, 1.);
 const vec3 lilac = vec3(.74, .56, 1.);
 const vec3 cool = vec3(.28, .68, 1.);
 
-float bell(float x) { return 1. / (1. + x * x); }
+// Broaden highlights that are narrower than one pixel, reducing their
+// peak in proportion so they don't sparkle as the surface moves.
+float bell(float x) {
+  float footprint = min(.26 * fwidth(x), 5.);
+  float width2 = 1. + footprint*footprint;
+  return sqrt(width2) / (width2 + x*x);
+}
 
 // Softboxes with a broad bloom and a sharper core. Their falloff along
 // the second axis keeps reflections from forming rings around the object.
@@ -69,18 +76,17 @@ void main() {
   vec3 n = normalize(direction);
   vec3 eye = normalize(vec3(-surface.xy, 4.8-surface.z));
   n = faceforward(n, -eye, n);
-  float facing = dot(n,eye);
+  float facing = clamp(dot(n,eye),0.,1.);
   float edge = 1.-facing;
   float fresnel = edge*edge*edge;
   vec3 ray = reflect(-eye,n);
   vec3 reflected = studio(ray,surface);
 
-  // The depth prepass separates the outermost interface from the surfaces
-  // visible through it. Accumulate transmitted highlights in any draw order.
+  // Transmitted highlights are attenuated before screen blending.
   if (interior) {
     vec3 glow = reflected * vec3(.23,.18,.51) + fresnel * lilac * .87;
     glow = glow/(1.+glow*.85);
-    pixel = vec4(glow,1.);
+    pixel = vec4(glow * .58, 1.);
     return;
   }
 
@@ -94,7 +100,7 @@ void main() {
   color += lilac * fresnel * (.55+edge*edge*1.2);
   // Split the narrow caustic at the critical angle into its spectral edges.
   vec3 arc = 56. * (vec3(.311,.324,.338) - facing);
-  color += vec3(.27,.19,.48) / (1. + arc*arc);
+  color += vec3(.27,.19,.48) * vec3(bell(arc.r), bell(arc.g), bell(arc.b));
   color += violet * .12 * bell((facing-.32)*8.);
   float caustic = (lights * through).x + .56 * surface.y - .28 * surface.x;
   color += vec3(.55,.22,1.) * bell((caustic-.2)*12.) * (.22+edge);
@@ -102,5 +108,5 @@ void main() {
   color += vec3(1.,.27,.83)*bell((caustic+.55)*18.)*edge;
   color = 1.-exp(-color * vec3(1.52,1.32,1.68));
   color *= smoothstep(vec3(-.27),vec3(.47),color);
-  pixel = vec4(color,.54 + .34*edge);
+  pixel = vec4(color,1.);
 }`;

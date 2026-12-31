@@ -66,8 +66,8 @@ export function createRenderer(canvas: HTMLCanvasElement, shape: Shape) {
   const lights = gl.getUniformLocation(program, "lights");
   const interior = gl.getUniformLocation(program, "interior");
   const count = indices.length;
-  gl.enable(gl.DEPTH_TEST);
-  gl.enable(gl.BLEND);
+  gl.enable(gl.CULL_FACE);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR);
   const draw = () => {
     gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
   };
@@ -92,21 +92,22 @@ export function createRenderer(canvas: HTMLCanvasElement, shape: Shape) {
       gl.uniform4f(deformation, scale, 1+height*morph, twist*morph, waist*morph);
       gl.uniformMatrix3fv(model, false, turnMatrix(yaw, pitch));
       gl.uniformMatrix3fv(lights, false, turnMatrix(lightX, lightY));
-      gl.depthMask(true);
+      // Write the nearest front face and its depth in the same pass. A
+      // separate depth-only draw followed by EQUAL can lose individual
+      // samples when a mobile GPU rounds the two draws differently.
+      gl.cullFace(gl.BACK);
+      gl.enable(gl.DEPTH_TEST);
+      gl.disable(gl.BLEND);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      // Record the nearest surface before shading the layers behind it.
-      gl.colorMask(false, false, false, false);
-      gl.depthFunc(gl.LESS);
-      draw();
-      gl.colorMask(true, true, true, true);
-      gl.depthMask(false);
-      gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_COLOR, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.depthFunc(gl.GREATER);
-      gl.uniform1i(interior, 1);
-      draw();
-      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.depthFunc(gl.EQUAL);
       gl.uniform1i(interior, 0);
+      draw();
+
+      // Each closed, counterclockwise mesh has a back surface behind its
+      // visible front. Screen these highlights together in any order.
+      gl.cullFace(gl.FRONT);
+      gl.disable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.uniform1i(interior, 1);
       draw();
       const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
       if (fence) pending.push(fence);

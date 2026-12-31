@@ -1,4 +1,4 @@
-import { ContactForm } from "@/components/contact-form";
+import { DeferredContactForm } from "@/components/deferred-contact-form";
 
 export function ServiceContact({ title, text }: { title: string; text: string }) {
   return (
@@ -7,7 +7,7 @@ export function ServiceContact({ title, text }: { title: string; text: string })
         <h2 className="page-title">{title}</h2>
         <p className="page-copy">{text}</p>
       </div>
-      <ContactForm home />
+      <DeferredContactForm title={title} />
     </section>
   );
 }

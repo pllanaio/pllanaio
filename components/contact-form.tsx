@@ -314,7 +314,7 @@ export function ContactForm({ home = false }: { home?: boolean }) {
 
   if (status === "success") {
     return (
-      <section ref={successRef} id="angebotsanfrage" tabIndex={-1} className="mx-auto max-w-3xl scroll-mt-24 rounded-[2rem] border border-border contact-success p-8 text-left outline-none sm:p-12">
+      <section ref={successRef} id={home ? undefined : "angebotsanfrage"} tabIndex={-1} className="mx-auto max-w-3xl scroll-mt-24 rounded-[2rem] border border-border contact-success p-8 text-left outline-none sm:p-12">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border status-success"><Check className="size-5" strokeWidth="var(--icon-strong)" /></div>
         <h3 className="mt-6 text-3xl font-semibold tracking-[-0.04em]">{t.successTitle}</h3>
         <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{t.success}</p>
@@ -325,7 +325,7 @@ export function ContactForm({ home = false }: { home?: boolean }) {
   const stepTitles = [t.goalTitle, t.situationTitle, t.aboutTitle, t.contactTitle];
 
   return (
-    <form ref={formRef} id="angebotsanfrage" tabIndex={-1} aria-labelledby="contact-form-title" onSubmit={handleSubmit} noValidate className={home ? "contact-panel @container min-w-0 scroll-mt-24 text-left focus:outline-none" : "@container mx-auto max-w-3xl scroll-mt-24 rounded-[2rem] border border-border bg-card p-6 text-left shadow-premium focus:outline-none sm:p-10"}>
+    <form ref={formRef} id={home ? undefined : "angebotsanfrage"} tabIndex={-1} aria-labelledby="contact-form-title" onSubmit={handleSubmit} noValidate className={home ? "contact-panel @container min-w-0 scroll-mt-24 text-left focus:outline-none" : "@container mx-auto max-w-3xl scroll-mt-24 rounded-[2rem] border border-border bg-card p-6 text-left shadow-premium focus:outline-none sm:p-10"}>
       <div className={home ? "sr-only" : "text-center"}>
         <h3 id="contact-form-title" className="text-3xl font-semibold tracking-[-0.04em]">{t.title}</h3>
       </div>
