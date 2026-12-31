@@ -1,9 +1,11 @@
-/* Preserve the space occupied by desktop scrollbars when the modal locks the page. */
+/* Keep the content width and viewport units unchanged while the modal
+   locks scrolling. Overlay scrollbars need no extra space. */
 html:has(.cookie-dialog[open]) {
   overflow: hidden;
   overscroll-behavior: none;
+  padding-inline-end: var(--cookie-gutter, 0px);
 }
-html:has(.cookie-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
+html:has(.cookie-dialog[open]) .home-header { inset-inline-end: var(--cookie-gutter, 0px); }
 
 .cookie-dialog {
   --gap: clamp(12px, 2vw, 24px);

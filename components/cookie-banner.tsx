@@ -62,10 +62,13 @@ function ConsentPanel({ choice, legal }: { choice: Consent | null | undefined; l
   useLayoutEffect(() => {
     const panel = dialog.current;
     if (!visible || !panel) return;
-    panel.toggleAttribute("data-gutter", window.innerWidth > document.documentElement.clientWidth);
+    const root = document.documentElement;
+    const gutter = window.innerWidth - root.clientWidth;
+    if (gutter > 0) root.style.setProperty("--cookie-gutter", `${gutter}px`);
     panel.showModal();
     return () => {
       panel.close();
+      root.style.removeProperty("--cookie-gutter");
       trigger?.focus({ preventScroll: true });
     };
   }, [visible, trigger]);
