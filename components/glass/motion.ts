@@ -14,9 +14,13 @@ export function watchGlass(scene: HTMLElement, reduced: MediaQueryList) {
 
   const shape = object.dataset.shape as Shape;
   const hero = scene.dataset.scene === "hero";
+  // Keep legal documents still until the reader moves the model. The
+  // initial frame already matches the mesh at rest.
+  const autoplay = !scene.closest(".legal-heading");
   const stage = scene.closest("section") ?? scene;
   const base = object.closest<HTMLElement>(".page-art");
   let renderer: ReturnType<typeof createRenderer> = null;
+  let activated = autoplay;
   let visible = false;
   let disposed = false;
   let loading = false;
@@ -50,7 +54,7 @@ export function watchGlass(scene: HTMLElement, reduced: MediaQueryList) {
 
     // One finite sweep on entry. The mesh settles after the user's last
     // input instead of running a continuous draw loop while they read.
-    const t = Math.min(1, (now - start) / 3400);
+    const t = autoplay ? Math.min(1, (now - start) / 3400) : 1;
     const sweep = Math.sin(t * Math.PI) ** 2;
     const ripple = sweep * Math.sin(t * Math.PI * 2);
     const morph = limit(phase * .85 + x * .42 - y * .34 + ripple * .86);
@@ -78,6 +82,7 @@ export function watchGlass(scene: HTMLElement, reduced: MediaQueryList) {
       }
       return;
     }
+    if (!activated) return;
     if (!renderer && !loading) {
       loading = true;
       try {
@@ -93,12 +98,18 @@ export function watchGlass(scene: HTMLElement, reduced: MediaQueryList) {
     requestFrame();
   }
 
+  function onInput() {
+    if (activated) return requestFrame();
+    activated = true;
+    void refresh();
+  }
+
   function point(event: PointerEvent) {
     if (!canDraw()) return;
     const rect = stage.getBoundingClientRect();
     targetX = limit(2 * (event.clientX - rect.left) / rect.width - 1);
     targetY = limit(2 * event.clientY / innerHeight - 1);
-    requestFrame();
+    onInput();
   }
 
   function center() {
@@ -141,7 +152,7 @@ export function watchGlass(scene: HTMLElement, reduced: MediaQueryList) {
       const next = hero ? progress : progress * 2 - 1;
       if (targetPhase === next) return;
       targetPhase = next;
-      requestFrame();
+      onInput();
     },
     dispose() {
       disposed = true;

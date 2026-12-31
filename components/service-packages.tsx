@@ -17,6 +17,7 @@ import type { OfferId } from "@/lib/offer-validation";
 import { serviceLinks } from "@/lib/services/catalog";
 import { servicesUiCopy } from "@/lib/services/ui-copy";
 import type { ServicePackageId } from "@/lib/services/types";
+import "./forms.css";
 import "./services/services.css";
 
 const careGroups = {
