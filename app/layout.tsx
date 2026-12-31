@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { berlinYear } from "@/lib/copyright-year";
 import { homeDescription, homeTitle } from "@/lib/home-structured-data";
 import { businessName, publisher, serializeJsonLd, siteUrl, website } from "@/lib/page-seo";
 import { contactEmail, socialLinks } from "@/lib/site-content";
@@ -165,7 +166,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <SiteHeader />
               <OfferSelectionProvider>{children}</OfferSelectionProvider>
               <CookieBanner />
-              <SiteFooter />
+              <SiteFooter buildYear={berlinYear()} />
             </div>
             <Analytics />
           </LocaleProvider>

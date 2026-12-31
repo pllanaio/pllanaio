@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { LogoScroller } from "@/components/logo-scroller";
 import { PartnerSwipeHint } from "@/components/partner-swipe-hint";
 import { partnerCompanies, type PartnerCompany } from "@/lib/site-content";
@@ -11,8 +10,11 @@ function PartnerItem({ partner, duplicate = false }: { partner: PartnerCompany; 
   const content = (
     <>
       {partner.logo ? (
-        <Image
+        // eslint-disable-next-line @next/next/no-img-element -- Reuse the same static logo files as the homepage.
+        <img
           src={partner.logo}
+          srcSet={partner.logoSrcSet}
+          decoding="async"
           alt={partner.name}
           width={logoWidth}
           height={logoHeight}
@@ -22,7 +24,7 @@ function PartnerItem({ partner, duplicate = false }: { partner: PartnerCompany; 
             transform: `translateY(${offsetY}px)`,
           }}
           loading="lazy"
-          sizes="(max-width: 768px) 240px, 280px"
+          sizes={partner.logoSrcSet && "(max-width: 768px) 240px, 280px"}
         />
       ) : (
         <span className="text-xl font-semibold tracking-[-0.04em] text-foreground/70 transition group-hover:text-foreground">

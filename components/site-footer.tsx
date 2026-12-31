@@ -1,5 +1,7 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
+import { berlinYear, subscribeYear } from "@/lib/copyright-year";
 import { Brand } from "./brand";
 import Link from "next/link";
 import { Instagram, Linkedin, MessageCircle, Music2 } from "@/components/brand-icons";
@@ -57,7 +59,11 @@ const socials = [
 const headingClass = "mb-3 text-lg font-semibold tracking-tight text-white";
 const linkClass = "transition hover:text-white hover:underline underline-offset-4";
 
-export function SiteFooter() {
+function CopyrightYear({ buildYear }: { buildYear: number }) {
+  return useSyncExternalStore(subscribeYear, berlinYear, () => buildYear);
+}
+
+export function SiteFooter({ buildYear }: { buildYear: number }) {
   const { t, locale } = useLocale();
   const headings = footerHeadings[locale];
 
@@ -123,7 +129,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="home-width mt-10 border-t border-border pt-6 text-xs">
-        © {new Date().getFullYear()} Leon Pllana IT-Solutions
+        © <CopyrightYear buildYear={buildYear} /> Leon Pllana IT-Solutions
       </div>
     </footer>
   );

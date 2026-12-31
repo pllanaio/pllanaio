@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, CodeXml, ShieldCheck } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
@@ -18,7 +17,7 @@ export function GlassStack({ index = 0, eager = false }: {index?: number; eager?
         <div className="plate" key={layer}>
           <picture>
             <source media="(max-width: 640px)" srcSet="/home/glass-700.avif" />
-            <Image alt="" src="/home/glass-1280.avif" width={1280} height={720} unoptimized
+            <img decoding="async" alt="" src="/home/glass-1280.avif" width={1280} height={720}
               fetchPriority={eager ? "high" : "auto"} loading={eager ? "eager" : "lazy"} />
           </picture>
           {layer === 0 && <div className="chip-mark"><span key={index}><Symbol /></span></div>}

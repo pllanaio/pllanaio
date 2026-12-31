@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { DeferredContactForm } from "@/components/deferred-contact-form";
 import { GlassObject } from "@/components/glass/object";
@@ -21,7 +20,11 @@ function References() {
         </Link>
         {partnerCompanies.map((partner) => (
           <a key={partner.name} href={partner.url} target="_blank" rel="noreferrer" aria-label={`${partner.name} – Website öffnen`}>
-            {partner.logo && <Image src={partner.logo} alt={partner.name} width={partner.width} height={partner.height} sizes="(max-width: 600px) 40vw, 185px" />}
+            {partner.logo && (
+              // eslint-disable-next-line @next/next/no-img-element -- The browser selects a pre-sized WebP or the original SVG.
+              <img src={partner.logo} srcSet={partner.logoSrcSet} alt={partner.name} width={partner.width} height={partner.height}
+                loading="lazy" decoding="async" sizes={partner.logoSrcSet && "(max-width: 600px) 42vw, 190px"} />
+            )}
             {partner.credit && <small>{partner.credit}</small>}
           </a>
         ))}

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { Shape } from "./geometry";
 
 // A rendered first frame reserves the same space before hydration, when
@@ -22,7 +21,7 @@ export function GlassObject({ shape, hero = false, preload = true, compact = fal
       {hero && preload && <link rel="preload" as="image" href={src} media={small ? "(width > 840px)" : media} fetchPriority="high" />}
       <picture>
         {small && <source media="(width <= 840px)" srcSet={small} />}
-        <Image src={src} alt="" width={512} height={512} unoptimized
+        <img decoding="async" src={src} alt="" width={512} height={512}
           loading={hero && !compact ? "eager" : "lazy"} fetchPriority={hero ? "high" : "auto"} />
       </picture>
       <canvas width={1} height={1} />

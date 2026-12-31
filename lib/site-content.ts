@@ -19,6 +19,7 @@ export const socialLinks = {
 export type PartnerCompany = {
   name: string;
   logo?: string;
+  logoSrcSet?: string;
   credit?: string;
   url?: string;
   width?: number;
@@ -27,9 +28,9 @@ export type PartnerCompany = {
 };
 
 export const partnerCompanies: PartnerCompany[] = [
-  { name: "Segnitz Bau", logo: "/partners/segnitz-bau.png", url: "https://segnitzbau.de", width: 260, height: 150, offsetY: 0 },
-  { name: "HVAC Chicago LLC", logo: "/partners/hvac-chicago.jpg", url: "https://chicago-hvac.biz", width: 300, height: 150, offsetY: 0 },
-  { name: "LeCom Sh.p.k", logo: "/partners/lecom.png", url: "https://lecom-ks.com", width: 250, height: 150, offsetY: 0 },
+  { name: "Segnitz Bau", logo: "/partners/segnitz-bau.png", logoSrcSet: "/partners/segnitz-bau-384.webp 384w, /partners/segnitz-bau-595.webp 595w", url: "https://segnitzbau.de", width: 260, height: 150, offsetY: 0 },
+  { name: "HVAC Chicago LLC", logo: "/partners/hvac-chicago.jpg", logoSrcSet: "/partners/hvac-chicago-384.webp 384w, /partners/hvac-chicago-640.webp 640w", url: "https://chicago-hvac.biz", width: 300, height: 150, offsetY: 0 },
+  { name: "LeCom Sh.p.k", logo: "/partners/lecom.png", logoSrcSet: "/partners/lecom-384.webp 384w, /partners/lecom-510.webp 510w", url: "https://lecom-ks.com", width: 250, height: 150, offsetY: 0 },
   {
     name: "Night62 by SB Plotting Solutions",
     logo: "/partners/night62.svg",
